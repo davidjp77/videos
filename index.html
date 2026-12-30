@@ -182,6 +182,7 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .campo label{flex:1;min-width:0;display:flex;align-items:center;gap:14px;height:64px;border-radius:32px;background:var(--panel);padding:0 20px}
 .campo label:focus-within{box-shadow:inset 0 0 0 2px var(--texto)}
 .campo label svg.i{width:28px;height:28px;color:var(--suave)}
+.campo input::placeholder{color:var(--suave);opacity:1}
 .campo input{flex:1;height:100%;font-size:22px;width:100%;-webkit-appearance:none;appearance:none}
 .temas-grandes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sep);padding:4px var(--m) 24px}
 .temas-grandes button{height:160px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px;line-height:26px;font-weight:600}
@@ -529,13 +530,13 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 <script nonce="mv1">
 'use strict';
 // ---- constantes
-const VERSION_APP = '1.0.1';
+const VERSION_APP = '1.0.2';
 const CERRAR_SALIDAS = true;
 const T = { LISTO: 20000, ARRANQUE: 15000, LARGA: 180000, TRABADO: 20000, PAUSA: 350, GUARDIAN: 300, RAYA: 5000, SYNC: 120000, TOQUES: 400, CANDADO: 1200, PAPAS: 600000, PAPAS_QUIETO: 180000, PAPAS_VIDEO: 60000, ABIERTO: 600000, RECARGA: 21600000 };
 if (location.hostname === 'localhost' && window.__MV_TIEMPOS) Object.assign(T, window.__MV_TIEMPOS);
 const EN_PRUEBA = location.hostname === 'localhost';
 const SEG = 1000, MIN = 60 * SEG, DIA = 24 * 60 * MIN;
-const TANDA = 24, LARGO_TODO = 96, LARGO_TEMA = 48, TARDA = 8 * SEG, CORTE = 20 * SEG, BAJADA = 60 * SEG;
+const TANDA = 24, LARGO_TODO = 96, LARGO_TEMA = 48, ALGUNOS = 48, MUCHOS = 480, TARDA = 8 * SEG, CORTE = 20 * SEG, BAJADA = 60 * SEG;
 const FABRICA = {
   v: ['PBKeZ8u29-s', 'SI7LVwVR_7Y', 'oIeCE8H8vTI', 'icmkLpQNeFY', 'SaLIG34Bm1c'],
   c: ['UCPwqZsIDvxh7GcSZIc3vDKQ', 'UCVz-GlQUoNsEo1T-QK6gRLQ', 'UCqB5yD5LkIDz40SzqnZUWQw', 'UCQW8tWGYajwUv6jdQ2kmsRw', 'UCdyPMacBvFeWVKxbXVCUe5g']
@@ -1152,6 +1153,14 @@ function listaDe(t) {
   return suyo.listas[clave] || [];
 }
 
+// Para que ninguna lista quede vacía ni corta: atrás de lo que haya, otros videos aprobados. Los mismos todo el día.
+function conOtros(l, clave, cuantos, t) {
+  const faltan = cuantos - l.length; if (faltan <= 0) return l;
+  const ya = new Set(l.filter(Boolean).map(v => v.id)), semilla = Mezcla.hash(dia(hora()) + '|' + (config ? config.ap : '') + '|otros ' + clave + colaDeCuenta());
+  const otros = Mezcla.lista(laMezcla(), { semilla, tema: t || '', largo: cuantos + l.length, sePuede }).map(x => videos.get(x[0])).filter(v => v && !ya.has(v.id));
+  return l.concat(otros.slice(0, faltan).map(v => Object.assign({}, v, { otro: true })));
+}
+
 // ---- corazones: la lista del programa más lo que todavía está en la cola
 function corazones() {
   const m = new Map((reglas ? reglas.favoritos : []).map(f => [f[0], { id: f[0], c: f[1], cuando: f[2] }]));
@@ -1752,7 +1761,7 @@ const NAV = [['inicio', 'casa', 'Inicio'], ['canales', 'canales', 'Canales'], ['
 const yo = el('span', { cl: 'yo' }); let caraDeYo = null; // la foto de la cuenta elegida: cambia al cambiar de pantalla
 function pintarNav() {
   if (!nav.childElementCount) {
-    const bs = NAV.map(x => el('button', { p: 'nav-' + x[0], 'aria-label': x[2] ? null : 'Buscar', toca: () => { if (vista.p === x[0] && !vista.id && actual === 'pantalla-' + x[0]) scrollTo(0, 0); else ir(x[0]); } }, x[1] ? ic(x[1]) : yo, x[2]));
+    const bs = NAV.map(x => el('button', { p: 'nav-' + x[0], 'aria-label': x[2] ? null : 'Buscar', toca: () => { if (vista.p === x[0] && !vista.id && actual === 'pantalla-' + x[0]) scrollTo(0, 0); else ir(x[0]); if (x[0] === 'buscar') escribirYa(); } }, x[1] ? ic(x[1]) : yo, x[2]));
     // La entrada de los papás: el ícono de arriba a la izquierda, apretado un rato. Un toque corto no hace nada.
     const c = el('button', { p: 'candado', cl: 'candado', 'aria-label': 'Papás' }, marcaPropia('marca')); let t = 0; const soltarlo = () => clearTimeout(t);
     c.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(tocarCandado, T.CANDADO); });
@@ -1806,7 +1815,7 @@ function tocarVideo(v) {
 const letrasDe = (tipo, ti, nc) => tipo === 'fila' || tipo === 'sug' ? el('span', { cl: 'tt' }, ti) : el('span', { cl: 'letras' }, el('span', { cl: 'tt' }, ti), el('span', { cl: 'nc' }, nc));
 function tarjeta(v, tipo, op) {
   const titulo = letrasDe(tipo, v.ti, nombreDeCanal(v.c));
-  const a = el('article', { cl: 'tarjeta ' + tipo, p: 'tarjeta', 'data-id': v.id, 'data-c': v.c },
+  const a = el('article', { cl: 'tarjeta ' + tipo, p: 'tarjeta', 'data-id': v.id, 'data-c': v.c, 'data-otro': !!v.otro },
     el('button', { cl: 'abrir', p: 'tarjeta-abrir', 'aria-label': v.ti, toca: () => tocarVideo(v) }, min(v, { grande: tipo === 'grande' && innerHeight >= 480, tarde: op.tarde }), titulo),
     tipo === 'grande' ? el('button', { cl: 'tcanal', p: 'tarjeta-canal', 'aria-label': nombreDeCanal(v.c), toca: () => ir('canal', v.c) }, foto(fotoDeCanal(v.c), v.c)) : null);
   ponerSacar(a, v); return a;
@@ -1844,13 +1853,14 @@ function grillaConMas(l, ver, alCambiarVer) { // l = [[video, tema]]: de a 24, y
 const ULTIMO = '*ultimo', CORAZON = '*corazon'; // las dos listas propias, al lado de los temas
 const losCorazones = () => corazones().map(x => videos.get(x.id)).filter(sePuede), loUltimo = () => ultimos().filter(sePuede);
 const conTema = l => l.map(v => [v, temaDelVideo(v)]), vacia = () => el('div', { cl: 'grilla', p: 'grilla' }, punteado(), punteado(), punteado());
+const masLargo = l => l.concat(conTema(conOtros(l.map(x => x[0]), 'mas ' + tema, MUCHOS, tema).slice(l.length))); // detrás de la lista del día, para que pueda bajar mucho más
 let corrida = 0; // cuánto se deslizó la fila de temas: al volver sigue igual
 function pintarInicio(st, op) {
   if (faltaCatalogo()) return;
   const temas = temasALaVista(); if (tema && tema !== ULTIMO && tema !== CORAZON && !temas.some(t => t.id === tema)) tema = '';
   mostrados = op.volver && st.m ? st.m : TANDA;
   const lugar = el('div', {}), armarGrilla = () => {
-    const l = tema === ULTIMO ? conTema(loUltimo()) : tema === CORAZON ? conTema(losCorazones()) : listaDe(tema).map(x => [videos.get(x[0]), x[1]]);
+    const l = tema === ULTIMO ? conTema(conOtros(loUltimo(), 'ultimo', ALGUNOS)) : tema === CORAZON ? conTema(conOtros(losCorazones(), 'corazon', ALGUNOS)) : masLargo(listaDe(tema).map(x => [videos.get(x[0]), x[1]]));
     lugar.replaceChildren(...l.length ? grillaConMas(l, mostrados, n => { mostrados = n; }) : [vacia()]);
   };
   const boton = (id, icono, palabra) => el('button', { cl: 'tema', p: 'tema-' + (id.replace('*', '') || 'todo'), 'aria-pressed': String(tema === id), toca: ev => {
@@ -1882,7 +1892,7 @@ function pintarCanal(st, op) {
 }
 function pintarTu(st, op) { // la cuenta elegida, lo que miró y los corazones; con st.id, una de esas dos listas entera
   if (faltaCatalogo()) return;
-  const listas = { historial: ['banda-ultimo', 'reloj', 'Historial', loUltimo()], corazon: ['banda-corazon', 'corazon', 'Corazón', losCorazones()] }, x = listas[st.id], c = cuentaActual();
+  const listas = { historial: ['banda-ultimo', 'reloj', 'Historial', conOtros(loUltimo(), 'ultimo', ALGUNOS)], corazon: ['banda-corazon', 'corazon', 'Corazón', conOtros(losCorazones(), 'corazon', ALGUNOS)] }, x = listas[st.id], c = cuentaActual();
   if (x) {
     mostrados = op.volver && st.m ? st.m : TANDA;
     return mostrar('pantalla-corazon', el('div', { cl: 'ficha entera' }, botonVolver(), ic(x[1]), el('h1', { p: 'tu-lista' }, x[2])), x[3].length ? grillaConMas(conTema(x[3]), mostrados, n => { mostrados = n; }) : vacia());
@@ -1893,12 +1903,14 @@ function pintarTu(st, op) { // la cuenta elegida, lo que miró y los corazones; 
 }
 
 // ---- buscar, solo adentro de lo guardado
+// El teclado sale solo si se lo pide adentro del mismo toque: por eso se llama desde la lupa y no al dibujar la pantalla.
+function escribirYa() { const c = Q('buscar-campo'); if (!c) return; c.focus({ preventScroll: true }); c.setSelectionRange(c.value.length, c.value.length); }
 const busq = { q: '', hecha: '', reg: null, larga: null, t: 0, t5: 0 }; // larga: lo que había escrito antes de empezar a borrar letra por letra
 function pintarBuscar(st, op) {
   if (faltaCatalogo()) return;
   if ((op.volver || op.inicial) && st.q && !busq.q) busq.q = st.q;
-  const campo = el('input', { p: 'buscar-campo', type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Buscar', maxlength: 80 }); campo.value = busq.q;
-  const salida = el('div', {}), borrar = el('button', { cl: 'volver', p: 'buscar-borrar', 'aria-label': 'Borrar', toca: () => { campo.value = ''; escribir(); scrollTo(0, 0); } }, ic('cruz'));
+  const campo = el('input', { p: 'buscar-campo', type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Buscar', placeholder: 'Buscar en ' + nombreVisible(), maxlength: 80 }); campo.value = busq.q;
+  const salida = el('div', {}), borrar = el('button', { cl: 'volver', p: 'buscar-borrar', 'aria-label': 'Borrar', toca: () => { campo.value = ''; escribir(); scrollTo(0, 0); escribirYa(); } }, ic('cruz'));
   const escribir = () => {
     clearTimeout(busq.t); clearTimeout(busq.t5); busq.q = campo.value; borrar.disabled = !busq.q;
     if (Mezcla.limpiar(busq.q).length < 2) { terminarBusqueda(); busq.reg = null; resultados(salida); } else busq.t = setTimeout(() => resultados(salida), 400); // seguir escribiendo no termina la búsqueda; borrar todo, sí
@@ -1906,22 +1918,25 @@ function pintarBuscar(st, op) {
   borrar.disabled = !busq.q;
   campo.addEventListener('input', escribir);
   campo.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); clearTimeout(busq.t); resultados(salida); campo.blur(); });
+  salida.addEventListener('touchmove', () => campo.blur(), { passive: true }); // al deslizar los videos, el teclado se va
   mostrar('pantalla-buscar', el('div', { cl: 'campo' }, el('label', {}, ic('lupa'), campo), borrar), salida);
   resultados(salida);
 }
 function resultados(salida) {
   const q = Mezcla.limpiar(busq.q), temas = () => el('div', { cl: 'temas-grandes' }, temasALaVista().map(t => el('button', { p: 'buscar-tema', 'data-t': t.id, toca: () => { tema = t.id; ir('inicio'); } }, ic(iconoDeTema(t.id)), t.n)));
   clearTimeout(busq.t5);
-  if (q.length < 2) { busq.hecha = ''; salida.replaceChildren(temas()); return; }
+  const otros = (l, t) => { const o = conOtros(l, 'buscar', TANDA, t).slice(l.length); return o.length ? el('div', { cl: 'grilla arriba', p: 'buscar-otros' }, o.map((v, i) => ranura(v, 'grande', { tarde: i >= 12 }))) : null; }; // nunca queda sin videos
+  if (q.length < 2) { busq.hecha = ''; salida.replaceChildren(...[temas(), otros([])].filter(Boolean)); return; }
   const r = Mezcla.buscar(laMezcla(), busq.q, sePuede, 60), hay = r.videos.length || r.canales.length;
   if (busq.hecha !== q) {
     const era = busq.reg; busq.larga = era && !era.r && Mezcla.limpiar(era.q).startsWith(q) ? busq.larga || era : null;
     busq.hecha = q; busq.reg = conPapas() ? null : { n: nuevoN(), r: 0, q: busq.q.trim(), ini: hora(), hay: r.total || r.canales.length, toco: false };
   }
   busq.t5 = setTimeout(mandarBusqueda, 5 * SEG);
-  if (!hay) return salida.replaceChildren(el('div', { cl: 'nada', p: 'buscar-nada' }, lupaVacia(), 'No hay'), temas());
+  if (!hay) return salida.replaceChildren(otros([]) || el('div', { cl: 'nada', p: 'buscar-nada' }, lupaVacia(), 'No hay')); // no estaba lo que escribió: se le ofrecen otros
   salida.replaceChildren(...[r.canales.length ? el('div', { cl: 'canales', p: 'buscar-canales' }, r.canales.map(c => botonCanal(c.id))) : null,
-    r.videos.length ? el('div', { cl: 'grilla arriba', p: 'buscar-videos' }, r.videos.map((v, i) => ranura(v, 'grande', { tarde: i >= 12 }))) : null].filter(Boolean));
+    r.videos.length ? el('div', { cl: 'grilla arriba', p: 'buscar-videos' }, r.videos.map((v, i) => ranura(v, 'grande', { tarde: i >= 12 }))) : null,
+    otros(r.videos, r.videos.length ? temaDelVideo(r.videos[0]) : '')].filter(Boolean));
 }
 function mandarBusqueda(toco) { // una sola vez por búsqueda terminada; si después abre algo, se corrige la misma
   const b = busq.reg; toco = toco === true; if (!b || conPapas() || b.r && (!toco || b.toco)) return;
