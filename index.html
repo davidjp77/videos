@@ -14,17 +14,18 @@
 <link rel="icon" href="icono-192.png">
 <style>
 /* Medidas: A tablet acostada (la de base) · B tablet parada · C celular parado · D celular acostado */
-:root{--fondo:#0f0f0f;--texto:#f1f1f1;--suave:#aaa;--panel:#272727;--panel2:#3a3a3a;--panel3:#505050;--linea:#272727;--hoja:#212121;--lineah:#444;--marca:#e8202a;--papas:#ffb35c;--sobrepapas:#2a1900;--alerta:#ffb35c;
- --nav:0px;--tope:60px;--pie:64px;--cinta:0px;--m:20px;--sep:16px;--n:4;--cols:3;--ftemas:56px;--der:400px;--alto:100vh;--alto:100dvh;
- --cajaw:min(calc(100vw - var(--der) - 56px),calc((var(--alto) - var(--cinta) - var(--tope) - var(--pie) - 206px) * 16 / 9));--cajah:calc(var(--cajaw) * 9 / 16);--cajax:20px;--cajay:8px;
+:root{--pie:56px;--lugar:120px;--raya:#f03;--azul:#3ea6ff; /* lo que se parece a la otra: se cambia acá y en 1a-parecido.js. --marca queda solo para el ícono */
+ --fondo:#0f0f0f;--texto:#f1f1f1;--suave:#aaa;--panel:#272727;--panel2:#3a3a3a;--panel3:#505050;--linea:#272727;--hoja:#212121;--lineah:#444;--marca:#e8202a;--papas:#ffb35c;--sobrepapas:#2a1900;--alerta:#ffb35c;
+ --nav:0px;--tope:60px;--cinta:0px;--m:20px;--sep:16px;--n:4;--cols:3;--ftemas:56px;--der:400px;--alto:100vh;--alto:100dvh;
+ --cajaw:min(calc(100vw - var(--der) - 40px),calc((var(--alto) - var(--cinta) - var(--tope) - var(--pie) - 144px) * 16 / 9));--cajah:calc(var(--cajaw) * 9 / 16);--cajax:0px;--cajay:0px;
  --ai:env(safe-area-inset-left,0px);--ad:env(safe-area-inset-right,0px);--aa:env(safe-area-inset-top,0px);--ab:env(safe-area-inset-bottom,0px);color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--fondo:#fff;--texto:#0f0f0f;--suave:#606060;--panel:#f0f0f0;--panel2:#e5e5e5;--panel3:#cfcfcf;--linea:#e5e5e5;--hoja:#fff;--lineah:#e5e5e5;--alerta:#8a4b00;color-scheme:light}}
+@media (prefers-color-scheme:light){:root{--azul:#065fd4;--fondo:#fff;--texto:#0f0f0f;--suave:#606060;--panel:#f0f0f0;--panel2:#e5e5e5;--panel3:#cfcfcf;--linea:#e5e5e5;--hoja:#fff;--lineah:#e5e5e5;--alerta:#8a4b00;color-scheme:light}}
 /* el reproductor y lo que lo reemplaza, siempre sobre negro */
 #caja{--fondo:#0f0f0f;--texto:#f1f1f1;--suave:#aaa;--panel:#272727;--panel2:#3a3a3a;--panel3:#505050;--alerta:#ffb35c;color:var(--texto);color-scheme:dark}
 @media (max-width:1299px){:root{--der:320px}}
-@media (max-width:999px) and (min-height:480px){:root{--n:3;--cols:2;--cajaw:100vw;--cajax:0px;--cajay:0px}}
-@media (max-width:599px) and (min-height:480px){:root{--tope:52px;--n:2;--cols:1;--m:12px;--sep:12px;--cajah:max(200px,56.25vw)}}
-@media (max-height:479px){:root{--nav:72px;--tope:0px;--pie:0px;--m:12px;--sep:12px;--n:3;--cols:3;--ftemas:52px;--der:200px;--cajax:12px;--cajay:12px;--cajah:calc(var(--alto) - var(--cinta) - 116px);--cajaw:min(calc(var(--cajah) * 16 / 9),calc(100vw - var(--nav) - 236px))}}
+@media (max-width:999px) and (min-height:480px){:root{--n:3;--cols:2;--cajaw:100vw}}
+@media (max-width:599px) and (min-height:480px){:root{--lugar:1fr;--tope:52px;--n:2;--cols:1;--m:12px;--sep:12px;--cajah:max(200px,56.25vw)}}
+@media (max-height:479px){:root{--nav:72px;--tope:0px;--pie:0px;--m:12px;--sep:12px;--n:3;--cols:3;--ftemas:52px;--der:200px;--cajah:calc(var(--alto) - var(--cinta) - 92px);--cajaw:min(calc(var(--cajah) * 16 / 9),calc(100vw - var(--nav) - 236px))}}
 body.sin-nav{--nav:0px;--tope:0px;--pie:0px}
 :root:has(>body.papas){--cinta:56px}
 
@@ -49,25 +50,25 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .corre::-webkit-scrollbar{display:none}
 
 /* arriba, el ícono, el nombre y la lupa; abajo, los tres lugares */
-.tope{position:fixed;z-index:30;left:0;right:0;top:var(--cinta);height:calc(var(--tope) + var(--aa));padding:var(--aa) calc(10px + var(--ad)) 0 calc(18px + var(--ai));background:var(--fondo);display:flex;align-items:center;gap:6px}
+.tope{position:fixed;z-index:30;left:0;right:0;top:var(--cinta);height:calc(var(--tope) + var(--aa));padding:var(--aa) calc(10px + var(--ad)) 0 calc(12px + var(--ai));background:var(--fondo);display:flex;align-items:center}
 .tope button{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 .tope .candado{border-radius:0;touch-action:none}
-.tope .marca{width:44px;height:44px;display:block;pointer-events:none}
-.tope .nombre{flex:1;font-size:23px;line-height:28px;font-weight:700;letter-spacing:-.6px}
-.tope svg.i{width:28px;height:28px;stroke-width:1.8}
-.tope button[aria-current] svg.i{stroke-width:2.9}
+.tope .marca{width:34px;height:34px;display:block;pointer-events:none}
+.tope .nombre{flex:1;margin-left:-4px;font-family:"Roboto Condensed",sans-serif-condensed,Roboto,sans-serif;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.8px}
+.tope.buscando .nombre{visibility:hidden}
+.tope svg.i{width:26px;height:26px}
 .tope button:not(.candado):active{background:var(--panel)}
-.nav{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--pie) + var(--ab));padding:0 var(--ad) var(--ab) var(--ai);background:var(--fondo);border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.nav button{margin-top:-1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;line-height:14px}
-.nav svg.i{width:28px;height:28px;stroke-width:1.8}
+.nav{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--pie) + var(--ab));padding:0 var(--ad) var(--ab) var(--ai);background:var(--fondo);border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(3,var(--lugar));justify-content:center}
+.nav button{margin-top:-1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;font-size:11px;line-height:13px}
+.nav svg.i{stroke-width:1.8}
 .nav button:active{background:var(--panel)}
-.nav button[aria-current]{font-weight:700}
 .nav button[aria-current] svg.i>*{fill:currentColor}
-.nav .yo .foto{width:28px;height:28px;font-size:15px;background:var(--panel2)}
+.nav button[aria-current] svg.i>.hueca{fill:var(--fondo);stroke:var(--fondo)}
+.nav .yo .foto{width:24px;height:24px;font-size:13px;background:var(--panel2)}
 .nav .yo .foto:has(svg){background:none}
-.nav .yo .foto svg.i{width:28px;height:28px;color:var(--texto)}
-.nav .yo{width:28px;height:28px;display:grid;place-items:center}
-.nav button[aria-current] .yo .foto:not(:has(svg)){width:23px;height:23px;box-shadow:0 0 0 1.5px var(--fondo),0 0 0 3.5px var(--texto)}
+.nav .yo .foto svg.i{width:24px;height:24px;color:var(--texto)}
+.nav .yo{width:24px;height:24px;display:grid;place-items:center}
+.nav button[aria-current] .yo .foto:not(:has(svg)){width:20px;height:20px;box-shadow:0 0 0 1.5px var(--fondo),0 0 0 3.5px var(--texto)}
 
 /* cinta de los papás */
 .cinta{position:fixed;z-index:40;left:0;right:0;top:0;height:calc(56px + var(--aa));padding:var(--aa) calc(8px + var(--ad)) 0 calc(20px + var(--ai));background:var(--papas);color:var(--sobrepapas);display:flex;align-items:center;gap:8px;font-weight:700}
@@ -76,10 +77,10 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .cinta button:active,.cinta button[aria-current]{background:var(--sobrepapas);color:var(--papas)}
 
 /* temas */
-.temas{position:sticky;z-index:20;top:calc(var(--cinta) + var(--tope) + var(--aa));height:var(--ftemas);background:var(--fondo);gap:10px;align-items:flex-start;padding:0 var(--m)}
-.tema{position:relative;z-index:0;flex:none;height:48px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:500;white-space:nowrap}
-.tema::before{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:9px;background:var(--panel)}
-.tema svg.i{width:20px;height:20px}
+.temas{position:sticky;z-index:20;top:calc(var(--cinta) + var(--tope) + var(--aa));height:var(--ftemas);background:var(--fondo);gap:8px;align-items:flex-start;padding:0 var(--m)}
+.tema{position:relative;z-index:0;flex:none;height:48px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+.tema::before{content:"";position:absolute;z-index:-1;inset:8px 0;border-radius:8px;background:var(--panel)}
+.tema svg.i{width:18px;height:18px}
 .tema:active::before{background:var(--panel2)}
 .tema[aria-pressed=true]{color:var(--fondo)}
 .tema[aria-pressed=true]::before{background:var(--texto)}
@@ -93,9 +94,10 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .cambiar svg.i{width:22px;height:22px}
 .cambiar:active{background:var(--panel2)}
 .tira{min-width:0;padding:4px var(--m) 8px}
-.tira>button{height:48px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:0 10px 0 0;border-radius:12px}
+.tira>button{width:100%;height:48px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-align:left;border-radius:12px}
 .tira>button:active{background:var(--panel)}
-.tira .mira{width:20px;height:20px;color:var(--suave);margin-left:-4px}
+.tira .dice{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tira .ver{flex:none;height:32px;padding:0 12px;border:1px solid var(--panel2);border-radius:16px;font-size:14px;line-height:30px;font-weight:500}
 .tira .corre{gap:12px;margin:0 calc(-1 * var(--m));padding:0 var(--m)}
 .tira .corre>*{flex:0 0 calc((100% - 12px * var(--n)) / (var(--n) + .4))}
 .letra{font-weight:500;line-height:1}
@@ -129,17 +131,25 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .min img{width:100%;height:100%;object-fit:cover}
 .min.sinfoto{display:grid;place-items:center}
 .min.sinfoto>svg.i{width:34%;height:auto;aspect-ratio:1;max-width:96px;color:var(--panel3)}
-.dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:13px;line-height:18px;font-weight:500;border-radius:4px;padding:0 6px;font-variant-numeric:tabular-nums}
-.parte{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff8c}
-.parte i{display:block;height:100%;background:var(--marca)}
+.dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:12px;line-height:16px;font-weight:500;border-radius:4px;padding:0 4px;font-variant-numeric:tabular-nums}
+.parte{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffffb3}
+.parte i{display:block;height:100%;background:var(--raya)}
 .abrir:active .min{filter:brightness(.7)}
 .tt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:500}
-.letras{display:block;min-height:66px}
-.nc{display:block;color:var(--suave);font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.letras{display:block;min-height:62px}
+/* el renglón gris: uno solo, y si no entra se corta el canal, nunca la fecha. En las bandas, en la lista de al lado y en D son dos: el canal, y abajo las vistas y la fecha.
+   Si ahí no entran las dos cosas, .b queda de un renglón con lo último a la vista: se ve solo la fecha, entera y sin el punto */
+.nc{display:flex;color:var(--suave);font-size:13px;line-height:18px;font-weight:400;white-space:pre}
+.nc span{flex:none}
+.nc .a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.banda .nc,.fila .nc{display:block}
+.banda .nc span,.fila .nc span{display:block;overflow:hidden;text-overflow:ellipsis}
+.banda .nc .p,.fila .nc .p{display:none}
+.banda .nc .b,.fila .nc .b{display:flex;flex-direction:column;justify-content:flex-end;height:18px;white-space:normal}
 .tarjeta.grande .letras{margin:10px 4px 0 52px}
-.banda .letras{margin:8px 4px 0 0;min-height:60px}
-.banda .tt{font-size:15px;line-height:20px}
-.banda .nc{line-height:20px}
+.sin-canal.grande .letras{margin-left:0}
+.banda .letras{margin:8px 4px 0 0;min-height:76px}
+.banda .tt,.fila .tt{font-size:15px;line-height:20px}
 .foto{border-radius:50%;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--suave);flex:none}
 .foto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .foto svg.i{width:55%;height:55%}
@@ -150,50 +160,63 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .sacar:active{filter:brightness(.8)}
 .hueco{min-width:0}
 .hueco .tt{visibility:hidden}
-.hueco .min{background:var(--panel)}
-.hueco.punteado .min{background:none;border:2px dashed var(--panel2)}
-.mas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:96px;height:96px;margin:4px auto 24px;border-radius:24px;background:var(--panel);font-weight:600}
-.mas svg.i{width:36px;height:36px}
-.mas:active{background:var(--panel2)}
+.fin-de-lista{height:1px}
 .fila .abrir{display:flex;gap:12px;align-items:flex-start}
-.fila .min{width:168px;flex:none;border-radius:10px}
-.fila .tt{flex:1;font-size:15px;line-height:20px;-webkit-line-clamp:3;padding-top:2px;height:auto;margin:0}
-.fila .dur{right:6px;bottom:6px;font-size:12px;line-height:17px;padding:0 5px}
+.fila .min{width:168px;flex:none}
+.fila .letras{flex:1;min-width:0;min-height:76px}
+.grande .fila .abrir{display:block}
+.grande .fila .min{width:100%}
+.grande .fila .letras{margin-top:8px}
 
-/* canales */
+/* suscripciones: arriba los canales, abajo lo nuevo de cada uno */
+.sus{display:flex;height:120px}
+.sus .corre{flex:1;min-width:0;padding:0 0 0 calc(var(--m) - 8px)}
+.sus .canal{flex:none;width:88px;padding:8px 4px 0;gap:6px;border-radius:12px;font-size:13px;line-height:18px}
+.sus .canal .foto{width:72px;height:72px}
+.sus .canal span.tt{display:block;height:18px;padding:0;white-space:nowrap;text-overflow:ellipsis;font-weight:400}
+.sus-todos{flex:none;width:80px;color:var(--azul);font-size:14px;line-height:20px;font-weight:500}
+.sus-todos:active{background:var(--panel)}
+
+/* los canales por tema, y un canal */
 .cabeza{display:flex;align-items:center;gap:12px;font-size:20px;line-height:26px;font-weight:700;padding:16px var(--m) 10px}
 .cabeza svg.i{width:28px;height:28px}
 .canales{display:grid;grid-template-columns:repeat(auto-fill,160px);gap:16px 0;padding:0 calc(var(--m) - 8px)}
 .canal{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 8px 4px;border-radius:16px;min-width:0;font-size:15px;line-height:20px;font-weight:500}
 .canal .foto{width:96px;height:96px}
-.canal span.tt{height:40px;width:100%;text-align:center}
+.canal span.tt{height:40px;width:100%;padding:0 4px;text-align:center}
 .canal:active{background:var(--panel)}
-.ficha{display:flex;align-items:center;gap:18px;padding:8px var(--m) 16px}
-.entera{gap:14px}
-.entera>svg.i{width:28px;height:28px}
-.ficha .foto{width:96px;height:96px}
-.ficha h1{font-size:24px;line-height:30px;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ficha{display:flex;align-items:center;gap:12px;padding:8px var(--m) 16px calc(var(--m) - 12px)}
+.ficha>.volver{align-self:flex-start} /* a la misma altura con foto y sin foto */
+.ficha .foto{width:72px;height:72px}
+.ficha .datos{flex:1;min-width:0;margin-left:4px}
+.ficha .gris{font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ficha h1{font-size:24px;line-height:30px;padding-bottom:2px;margin-bottom:-2px;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .volver{width:64px;height:64px;border-radius:50%;background:var(--panel);display:grid;place-items:center;flex:none}
 .volver svg.i{width:32px;height:32px}
 .volver:active{background:var(--panel2)}
+:is(.ficha,.vtitulo,.campo)>.volver{width:48px;height:48px}
+:is(.ficha,.vtitulo,.campo)>.volver:not(:active){background:none}
+:is(.ficha,.vtitulo,.campo)>.volver svg.i{width:24px;height:24px}
 
 /* buscar */
-.campo{display:flex;gap:12px;padding:4px var(--m) 12px;position:sticky;top:calc(var(--cinta) + var(--tope) + var(--aa));background:var(--fondo);z-index:20}
-.campo label{flex:1;min-width:0;display:flex;align-items:center;gap:14px;height:64px;border-radius:32px;background:var(--panel);padding:0 20px}
-.campo label:focus-within{box-shadow:inset 0 0 0 2px var(--texto)}
-.campo label svg.i{width:28px;height:28px;color:var(--suave)}
+.campo{position:fixed;z-index:31;top:calc(var(--cinta) + var(--aa));left:calc(60px + var(--ai));right:calc(58px + var(--ad));height:var(--tope);display:flex;align-items:center;background:var(--fondo)}
+.campo label{position:relative;z-index:0;flex:1;min-width:0;height:48px;padding:0 16px}
+.campo label::before{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:20px;background:var(--panel)}
+.campo:has(>.cruz:not(:disabled)) label::before{right:-48px}
+.campo .cruz{position:relative}
+.campo .cruz:disabled{display:none}
 .campo input::placeholder{color:var(--suave);opacity:1}
-.campo input{flex:1;height:100%;font-size:22px;width:100%;-webkit-appearance:none;appearance:none}
-.temas-grandes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sep);padding:4px var(--m) 24px}
-.temas-grandes button{height:160px;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px;line-height:26px;font-weight:600}
-.temas-grandes svg.i{width:64px;height:64px;stroke-width:1.5}
+.campo input{display:block;height:100%;font-size:16px;width:100%;-webkit-appearance:none;appearance:none}
+.temas-grandes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px var(--sep);padding:8px var(--m) 20px}
+.temas-grandes button{min-width:0;height:56px;padding:0 16px;border-radius:12px;background:var(--panel);display:flex;align-items:center;gap:14px;font-weight:500;text-align:left}
+.temas-grandes svg.i{width:28px;height:28px;stroke-width:1.8}
 .temas-grandes button:active{background:var(--panel2)}
 .nada{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0 24px;font-size:24px;line-height:30px;font-weight:600}
 .nada svg{width:96px;height:96px;color:var(--suave)}
 
 /* video */
-[data-prueba=pantalla-video]{display:grid;height:calc(var(--alto) - var(--cinta) - var(--tope) - var(--pie) - var(--aa) - var(--ab));grid-template-columns:minmax(0,1fr) var(--der);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"caja sig" "raya sig" "tit sig" "bot sig";column-gap:16px;padding:0 var(--m);overflow:hidden}
-#caja{grid-area:caja;position:relative;width:var(--cajaw);height:var(--cajah);margin-top:var(--cajay);background:#000;overflow:hidden;border-radius:12px}
+[data-prueba=pantalla-video]{display:grid;height:calc(var(--alto) - var(--cinta) - var(--tope) - var(--pie) - var(--aa) - var(--ab));grid-template-columns:minmax(0,1fr) var(--der);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"caja sig" "raya sig" "tit sig" "bot sig";column-gap:24px;padding:0 16px 0 0;overflow:hidden}
+#caja{grid-area:caja;position:relative;width:var(--cajaw);height:var(--cajah);background:#000;overflow:hidden}
 #marco,#propia{position:absolute;inset:0}
 #marco{background:#000 center/cover no-repeat}
 #marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -202,7 +225,7 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 #caja:is([data-estado=pausa],[data-estado=fin],[data-estado=error],[data-estado=sacado],[data-estado=sininternet],[data-estado=permiso]) #marco{display:none}
 #caja:is([data-estado=pausa],[data-estado=fin],[data-estado=error],[data-estado=sacado],[data-estado=sininternet],[data-estado=permiso]) #propia{display:grid}
 .franja{display:none}
-#caja:fullscreen{width:100vw;height:100vh;margin:0;display:grid;background:#000;border-radius:0}
+#caja:fullscreen{width:100vw;height:100vh;display:grid;background:#000}
 #caja:fullscreen #marco,#caja:fullscreen #propia{position:relative;inset:auto;grid-area:v;min-width:0;min-height:0}
 #caja:fullscreen .franja{display:flex;grid-area:f;background:#000;align-items:center;justify-content:center;gap:16px;padding:0 16px;min-width:0;min-height:0}
 #caja:fullscreen{grid-template:"v" minmax(0,56.25vw) "f" minmax(72px,1fr)/minmax(0,1fr)}
@@ -210,45 +233,52 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
  #caja:fullscreen{grid-template:"v f" minmax(0,1fr)/minmax(0,177.78vh) minmax(72px,1fr)}
  #caja:fullscreen .franja{flex-direction:column;padding:16px 0}
  #caja:fullscreen .franja .raya{width:8px;height:auto}
+ #caja:fullscreen .franja .raya::after{inset:0 -20px}
  #caja:fullscreen .franja .raya i{width:100%!important;height:var(--va)}
 }
-.franja button{flex:none;width:72px;height:72px;border-radius:18px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;line-height:18px;font-weight:600}
+.franja button{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center}
 .franja button svg.i{width:32px;height:32px}
 .franja button:active{background:var(--panel2)}
-.franja .raya{flex:1;margin:0}
-.raya{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
-.raya i{display:block;height:100%;width:var(--va);background:var(--marca);--va:0%}
-[data-prueba=pantalla-video]>.raya{grid-area:raya;width:var(--cajaw);margin:8px 0}
-.vtitulo{grid-area:tit;width:var(--cajaw);height:64px;display:flex;align-items:center;gap:14px}
-.vtitulo .vcanal{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
-.vtitulo .vcanal .foto{width:48px;height:48px}
+.raya{height:8px;border-radius:4px;background:var(--panel2)}
+.raya i{display:block;height:100%;width:var(--va);border-radius:inherit;background:var(--raya);--va:0%}
+/* la de pantalla completa se toca en 48, siempre adentro de la franja */
+.franja .raya{flex:1;position:relative;touch-action:none;cursor:pointer}
+.franja .raya::after{content:"";position:absolute;inset:-20px 0;touch-action:none}
+/* se toca en la raya y en los 28 libres de abajo, nunca encima del reproductor */
+[data-prueba=pantalla-video]>.raya{grid-area:raya;position:relative;width:var(--cajaw);height:4px;margin-bottom:28px;border-radius:0;touch-action:pan-y;cursor:pointer}
+[data-prueba=pantalla-video]>.raya::after{content:"";position:absolute;inset:100% 0 -28px;touch-action:pan-y}
+.vtitulo{grid-area:tit;width:var(--cajaw);height:48px;padding-left:8px;display:flex;align-items:center;gap:4px}
+.vtitulo .vcanal{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.vtitulo .vcanal .foto{width:40px;height:40px}
 .vtitulo .vcanal:active .foto{filter:brightness(.6)}
-.vtitulo h1{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.vbotones{grid-area:bot;width:var(--cajaw);display:flex;gap:12px;padding-top:12px;align-self:start}
-.vbotones button{flex:1 1 0;min-width:0;max-width:250px;height:88px;border-radius:44px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;line-height:22px;font-weight:500}
-.vbotones button svg.i{width:34px;height:34px}
-.vbotones button:active:not(:disabled){background:var(--panel2)}
-.vbotones button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--panel);color:var(--suave)}
-.vbotones .vsacar{background:var(--papas);color:var(--sobrepapas)}
-.vbotones .vsacar:disabled{background:none;color:var(--suave)}
-.lleno{color:var(--marca)}
+.vletras{flex:1;min-width:0;margin-left:8px}
+.vtitulo h1{font-size:18px;line-height:24px;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.vbotones{grid-area:bot;width:var(--cajaw);display:flex;gap:8px;padding:8px 0 0 16px;align-self:start}
+.vbotones button{position:relative;z-index:0;flex:none;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+.vbotones button::before{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:20px;background:var(--panel)}
+.vbotones button:active:not(:disabled)::before{background:var(--panel2)}
+.vbotones button:disabled::before{background:none;box-shadow:inset 0 0 0 2px var(--panel)}
+[data-prueba=boton-corazon]{width:116px}
+[data-prueba=boton-pausa]{width:104px}
+[data-prueba=boton-otra]{width:112px}
+.vbotones .vsacar{width:104px}
+.vbotones [data-prueba=boton-grande]{width:48px;margin-left:auto}
+.vbotones [data-prueba=boton-grande]::before{inset:4px}
+.vbotones .vsacar:not(:disabled){color:var(--sobrepapas)}
+.vbotones .vsacar:not(:disabled)::before,.vbotones .vsacar:active:not(:disabled)::before{background:var(--papas)}
 .lleno path{fill:currentColor}
-.sigue{grid-area:sig;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:8px 0 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sigue{grid-area:sig;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sigue.grande{gap:20px}
 .sigue::-webkit-scrollbar{display:none}
-.sigue .cab{font-size:17px;line-height:24px;display:flex;align-items:center;gap:10px;font-weight:600;min-height:36px;margin-top:6px}
-.sigue .cab .foto{width:36px;height:36px}
-.sigue .cab svg.i{width:26px;height:26px}
-.sigue .cab .foto svg.i{width:20px;height:20px;color:var(--suave)}
-.sigue .cab .tt{-webkit-line-clamp:1}
-.sigue .cab:first-child{margin-top:0}
 .prueba{grid-column:1/-1;color:var(--alerta);font-weight:600;padding:8px 0}
 
 /* pantalla propia (reemplaza al reproductor, nunca lo tapa) */
 .redondo{width:clamp(64px,31cqh,160px);height:clamp(64px,31cqh,160px);border-radius:50%;background:var(--texto);color:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:clamp(12px,4cqh,20px);line-height:1.2}
 .redondo svg.i{width:42%;height:auto;aspect-ratio:1}
 .redondo:active{background:var(--suave)}
-.redondo.r144{width:clamp(64px,28cqh,144px);height:clamp(64px,28cqh,144px)}
-.p-pausa{place-self:center;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,4cqh,24px)}
+.negro{place-self:center;width:clamp(64px,20cqh,88px);height:clamp(64px,20cqh,88px);border-radius:50%;background:#000000b3;color:#fff;display:grid;place-items:center}
+.negro svg.i{width:50%;height:50%}
+.negro:active{background:#000}
 .pastilla{min-height:48px;height:clamp(48px,12cqh,64px);padding:0 24px;border-radius:32px;background:var(--panel);font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
 .pastilla:active{background:var(--panel2)}
 .p-fin{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
@@ -409,41 +439,41 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 
 @media (max-width:999px) and (min-height:480px){
  [data-prueba=pantalla-video]{display:block;height:auto;overflow:visible;padding:0}
- #caja{margin-top:0;border-radius:0}
- [data-prueba=pantalla-video]>.raya{width:auto;margin:12px var(--m) 8px}
  .vtitulo,.vbotones{width:auto;padding-left:var(--m);padding-right:var(--m)}
- .vtitulo{height:72px}
+ .vtitulo{padding-left:12px}
  .v-cuentas .cuentas{width:100%}
- .sigue{overflow:visible;padding:20px var(--m) 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--sep)}
- .sigue .cab{grid-column:1/-1}
- .sigue .fila .abrir{display:block}
- .sigue .fila .min{width:100%}
- .sigue .fila .tt{margin-top:8px;-webkit-line-clamp:2;min-height:42px}
+ .sigue{overflow:visible;padding:20px var(--m) 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--sep)}
  .prueba{padding:8px var(--m)}
 }
+@media (max-width:999px) and (min-height:480px) and (max-aspect-ratio:1/1){ /* parado, tablet o celular: el reproductor y su raya quedan arriba y solo se mueve la lista. Más ancho que alto no: no quedaría lugar */
+ #caja{position:sticky;top:calc(var(--cinta) + var(--tope) + var(--aa));z-index:15}
+ [data-prueba=pantalla-video]>.raya{position:sticky;top:calc(var(--cinta) + var(--tope) + var(--aa) + var(--cajah));z-index:15}
+ [data-prueba=pantalla-video]>.raya::after{background:var(--fondo)} /* lo que pasa por abajo no se ve ni se toca a través */
+}
 @media (max-width:599px) and (min-height:480px){
- .tope{padding-left:calc(8px + var(--ai));padding-right:calc(4px + var(--ad))}
- .tope .marca{width:40px;height:40px}
- .tope .nombre{font-size:21px}
- .temas{gap:8px}
+ .tope{padding-left:calc(4px + var(--ai));padding-right:calc(4px + var(--ad))}
+ .campo{left:calc(52px + var(--ai));right:calc(52px + var(--ad))}
  .cambiar{width:100%;justify-content:center}
  .canales{grid-template-columns:repeat(3,minmax(0,1fr))}
  .canal{padding:8px 4px 4px}
  .canal .foto{width:72px;height:72px}
- .ficha{gap:14px}
- .ficha .foto{width:72px;height:72px}
+ .ficha{gap:4px}
+ .ficha>svg.i{margin-right:8px}
+ .ficha .datos{margin-left:8px}
  .temas-grandes{grid-template-columns:repeat(2,minmax(0,1fr))}
- #caja{position:sticky;top:calc(var(--cinta) + var(--tope) + var(--aa));z-index:15}
- .vbotones{gap:8px;padding-top:4px}
- .vbotones button{height:72px;border-radius:20px;font-size:14px;line-height:18px}
- .vbotones button svg.i{width:28px;height:28px}
- .sigue{display:flex;gap:14px}
- .sigue .fila .abrir{display:flex}
- .sigue .fila .min{width:160px}
- .sigue .fila .tt{margin:0;-webkit-line-clamp:3}
+ .vtitulo{height:68px;padding-left:4px}
+ .vtitulo h1{-webkit-line-clamp:2;font-size:17px;line-height:22px}
+ .vbotones{flex-wrap:wrap}
+ .vbotones [data-prueba=boton-corazon]{width:108px}
+ .vbotones [data-prueba=boton-pausa]{width:100px}
+ .vbotones :is([data-prueba=boton-otra],.vsacar){width:48px}
+ .vbotones :is([data-prueba=boton-otra],.vsacar)::before{inset:4px}
+ .vbotones :is([data-prueba=boton-otra],.vsacar) .palabra-boton{display:none}
+ .sigue{display:flex}
  [data-prueba=clave]:not([hidden]){justify-content:flex-start;gap:0}
- [data-prueba=clave]>.volver{top:calc(var(--cajah) + 12px)}
- .sin-nav [data-prueba=clave]>.volver{top:12px}
+ [data-prueba=clave]>.volver{left:0;top:8px;width:48px;height:48px} /* como la de las otras pantallas */
+ [data-prueba=clave]>.volver:not(:active){background:none}
+ [data-prueba=clave]>.volver svg.i{width:24px;height:24px}
  .c-arriba{height:calc(var(--cajah) + 12px);justify-content:center}
  .teclas{margin-top:76px}
  .c-espera{margin-top:40px}
@@ -472,19 +502,26 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
  .perfil .datos{flex:0 1 auto}
  .perfil .cambiar{margin-left:8px}
  .tarjeta.grande .tt{font-size:14px;line-height:18px}
- .nc{font-size:13px;line-height:18px}
- .letras{min-height:54px}
- [data-prueba=pantalla-video]{grid-template-columns:var(--cajaw) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"caja tit" "caja sig" "raya sig" "bot sig";column-gap:12px;padding:0 12px}
+ .nc{display:block}
+ .nc span{display:block;overflow:hidden;text-overflow:ellipsis}
+ .nc .p{display:none}
+ .nc .b{display:flex;flex-direction:column;justify-content:flex-end;height:18px;white-space:normal}
+ .letras{min-height:72px}
+ .campo{position:sticky;z-index:20;top:var(--cinta);left:auto;right:auto;height:52px;padding:0 var(--m)}
+
+ [data-prueba=pantalla-video]{grid-template-columns:var(--cajaw) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"caja tit" "caja sig" "raya sig" "bot sig";padding:0 12px 0 0}
  #caja{grid-row:1/3}
- .vtitulo{width:auto;height:auto;flex-wrap:wrap;gap:4px 10px;padding-top:12px}
- .vtitulo h1{flex:1 0 100%;font-size:16px;line-height:20px}
- .vbotones{padding-top:0;gap:8px}
- .vbotones button{height:64px;border-radius:20px;font-size:14px;line-height:18px;gap:2px}
- .vbotones button svg.i{width:28px;height:28px}
- .sigue{padding-top:8px}
+ .vtitulo{width:auto;height:auto;flex-wrap:wrap;padding:8px 0 0}
+ .vletras{flex:1 0 100%;margin:0}
+ .vtitulo h1{font-size:16px;line-height:20px;-webkit-line-clamp:2}
+ .vbotones{padding:4px 0 0 12px}
+ .vbotones .vsacar{width:48px}
+ .vbotones .vsacar::before{inset:4px}
+ .vbotones .vsacar .palabra-boton{display:none}
+ .sigue{padding-top:12px}
  .sigue .fila .abrir{display:block}
  .sigue .fila .min{width:100%}
- .sigue .fila .tt{margin-top:6px;-webkit-line-clamp:2}
+ .sigue .fila .letras{margin-top:8px}
  .canal .foto{width:72px;height:72px}
  .estado{padding:12px 24px}
  .estado .medio{gap:10px}
@@ -493,6 +530,11 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
  [data-prueba=clave]>.volver{left:auto;right:12px;top:12px}
  .c-arriba{width:220px;padding:0}
  .c-espera{flex-direction:row;max-width:520px;text-align:left}
+}
+@media (max-height:479px) and (max-width:799px){ /* celular chico acostado: los botones, sin palabras */
+ .vbotones button{width:48px!important}
+ .vbotones button::before{inset:4px!important}
+ .palabra-boton{display:none}
 }
 </style>
 </head>
@@ -530,7 +572,7 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 <script nonce="mv1">
 'use strict';
 // ---- constantes
-const VERSION_APP = '1.0.2';
+const VERSION_APP = '1.1.0';
 const CERRAR_SALIDAS = true;
 const T = { LISTO: 20000, ARRANQUE: 15000, LARGA: 180000, TRABADO: 20000, PAUSA: 350, GUARDIAN: 300, RAYA: 5000, SYNC: 120000, TOQUES: 400, CANDADO: 1200, PAPAS: 600000, PAPAS_QUIETO: 180000, PAPAS_VIDEO: 60000, ABIERTO: 600000, RECARGA: 21600000 };
 if (location.hostname === 'localhost' && window.__MV_TIEMPOS) Object.assign(T, window.__MV_TIEMPOS);
@@ -1035,7 +1077,7 @@ const fallos = {
   }
 };
 
-// v: { id, c, ti, et, seg, dia, m }.  canales: Map de los registros guardados, con ok como Set.
+// v: { id, c, ti, et, seg, dia, m, vi }.  canales: Map de los registros guardados, con ok como Set.
 function prohibido(v) {                                  // le gana a todo
   return FABRICA.v.includes(v.id) || FABRICA.c.includes(v.c) || sacados.v.has(v.id) || sacados.c.has(v.c);
 }
@@ -1063,13 +1105,13 @@ function ordenarPaquete(id, d) {
   const e = lista(d.e).map(texto);
   return {
     i: id, n: texto(d.n), u: texto(d.u), f: ES_FOTO.test(d.f) ? d.f : '', t: texto(d.t), g: texto(d.g), z: ['normal', 'a_prueba', 'oficial'].includes(d.z) ? d.z : 'a_prueba', w: lista(d.w).filter(x => typeof x === 'string' && x), e,
-    v: lista(d.v).filter(v => Array.isArray(v) && ES_VIDEO.test(v[0]) && typeof v[1] === 'string' && !(v[4] & 2)).map(v => [v[0], v[1], numero(v[2]), numero(v[3]), numero(v[4]), lista(v[5]).filter(k => e[k] !== undefined)])
+    v: lista(d.v).filter(v => Array.isArray(v) && ES_VIDEO.test(v[0]) && typeof v[1] === 'string' && !(v[4] & 2)).map(v => [v[0], v[1], numero(v[2]), numero(v[3]), numero(v[4]), lista(v[5]).filter(k => e[k] !== undefined), Math.max(0, Math.floor(numero(v[6])))])
   };
 }
 function ponerCanal(reg) { // pone en memoria un canal guardado o recién llegado
   sacarCanal(reg.i);
   const d = reg.d; reg.ok = new Set(reg.ok);
-  reg.vs = d.v.map(v => ({ id: v[0], c: d.i, ti: v[1], et: v[5].map(k => d.e[k]), seg: v[2], dia: v[3], m: v[4] }));
+  reg.vs = d.v.map(v => ({ id: v[0], c: d.i, ti: v[1], et: v[5].map(k => d.e[k]), seg: v[2], dia: v[3], m: v[4], vi: v[6] || 0 }));
   reg.vs.forEach(v => { videos.set(v.id, v); memo.delete(v.id); });
   canales.set(reg.i, reg); mezcla = null; vueltaCatalogo++;
 }
@@ -1142,7 +1184,8 @@ function listaDe(t) {
   const op = k => ({ semilla: Mezcla.hash(hoy + '|' + (config ? config.ap : '') + '|' + k + de), tema: k === 'todo' ? '' : k, largo: k === 'todo' ? LARGO_TODO : LARGO_TEMA, sePuede });
   const poner = (k, l) => { if (l && l.length) suyo.listas[k] = l; else delete suyo.listas[k]; };
   if (suyo.dia !== hoy) {
-    const nuevos = Array.from(canales.values()).filter(c => c.desde && hora() - c.desde < 7 * DIA).map(c => c.i);
+    // Un canal que se apagó y se volvió a prender, o que se devolvió, también entra de nuevo: primero van los que agregó un papá, y de esos el último.
+    const deLink = c => c.d.z === 'a_prueba' ? 1 : 0, nuevos = Array.from(canales.values()).filter(c => c.desde && hora() - c.desde < 7 * DIA).sort((x, y) => deLink(y) - deLink(x) || y.desde - x.desde).map(c => c.i);
     Object.keys(suyo.listas).forEach(k => poner(k, Mezcla.delDia(b, suyo.listas[k], Object.assign(op(k), { N, nuevos }))));
     suyo.dia = hoy;
   }
@@ -1186,6 +1229,26 @@ function anotarVisto(v, seg, dur, nuevo) {
 }
 const parteVista = id => { const x = vistos[id]; const p = x && x.d ? x.s / x.d : 0; return p > .05 && p < .95 ? p : 0; };
 const ultimos = () => Object.keys(vistos).sort((a, b) => vistos[b].u - vistos[a].u).map(id => videos.get(id));
+
+// ---- lo que se parece a la app que el chico ya conoce. Si cambia una palabra o una costumbre, se cambia solo acá (diseno\DOBLE.md).
+const DICE = { inicio: 'Principal', canales: 'Suscripciones', tu: 'Tú', todos: 'Todos', vistos: 'Vistos', gusta: 'Me gusta', gustan: 'Videos que me gustan',
+  historial: 'Historial', verTodo: 'Ver todo', pausa: 'Pausa', seguir: 'Seguir', otra: 'Otra vez', grande: 'Pantalla completa', achicar: 'Salir de pantalla completa' };
+const PARECIDO = { dibujosEnTemas: true, vistas: true, listaGrande: true }; // listaGrande: pone la clase "grande" en .sigue
+
+// El renglón gris de abajo de cada título: «Canal · 123 k vistas · hace 2 años». Siempre para abajo, y lo que no se sabe no se dice.
+function haceCuanto(d) {
+  if (!d) return ''; const n = numeroDeDia(dia(hora())) - d, hace = (k, uno, varios) => 'hace ' + cuantos(k, uno, varios);
+  return n < 1 ? 'hoy' : n < 7 ? hace(n, 'día', 'días') : n < 30 ? hace(Math.floor(n / 7), 'semana', 'semanas') : n < 365 ? hace(Math.min(11, Math.floor(n / 30)), 'mes', 'meses') : hace(Math.floor(n / 365), 'año', 'años');
+}
+function cuantasVistas(n) {
+  const corto = u => n < 10 * u ? Math.floor(n / (u / 10)) / 10 : Math.floor(n / u);
+  return !(n > 0) ? '' : n < 1000 ? cuantos(n, 'vista', 'vistas') : n < 1e6 ? corto(1000) + ' k vistas' : corto(1e6) + ' M de vistas';
+}
+function gris(v, sinCanal) {
+  const b = [PARECIDO.vistas ? cuantasVistas(v.vi) : '', haceCuanto(v.dia)].filter(Boolean).map(x => x.replace(/ /g, '\u00a0')).join('\u00a0· '), // se parte solo detrás del punto: donde no entra en un renglón queda a la vista la fecha (estilo.css, .nc .b)
+    a = sinCanal ? '' : nombreDeCanal(v.c) || v.nc || '';
+  return el('span', { cl: 'nc' }, a ? el('span', { cl: 'a' }, a) : null, a && b ? el('span', { cl: 'p' }, ' · ') : null, b ? el('span', { cl: 'b' }, b) : null);
+}
 
 // ---- hablar con el programa de Google
 const seVe = () => document.visibilityState === 'visible' && !ventanita;
@@ -1559,7 +1622,7 @@ function mirar() { // cada 300 ms, solo mientras anda
   const s = llamar('getCurrentTime'), d = llamar('getDuration'); if (s > 0) R.seg = s; if (d > 0) R.dur = d;
   if (cortarYa(R.v)) aSacado();
 }
-function moverRaya() { if (R.estado === 'andando' && R.dur) { pintarRaya(R.seg / R.dur); anotarVisto(R.v, R.seg, R.dur); } }
+function moverRaya() { if (R.estado === 'andando' && R.dur) { if (!dedo) pintarRaya(R.seg / R.dur); anotarVisto(R.v, R.seg, R.dur); } }
 
 // ---- el vigía: cuando no arranca
 const vigia = { turno: 0, relojes: [] };
@@ -1658,8 +1721,8 @@ function achicar() { if (document.fullscreenElement) document.exitFullscreen().c
 // ---- dibujos propios, de trazo
 const IC = {
   casa: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
-  canales: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M6 5h12M8 2.5h8"/>',
-  corazon: '<path d="M12 20S4 15 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15 12 20 12 20z"/>',
+  canales: '<rect x="3.5" y="7.5" width="17" height="13" rx="2.5"/><path d="M6 4h12"/><path class="hueca" d="M10.3 11l4.6 3-4.6 3z" fill="currentColor" stroke-width="1"/>',
+  gusta: '<path d="M7 10.5l4.2-7c1.6 0 2.6 1.2 2.3 2.8l-.7 3.2h5.4c1.3 0 2.2 1.2 1.9 2.4l-1.6 6.3c-.3 1.1-1.2 1.8-2.3 1.8H7z"/><path d="M7 10.5H3.5V20H7"/>',
   lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
   persona: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.9 3.3-6 7.5-6s7.5 2.1 7.5 6z"/>',
   personas: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c0-3.5 2.9-5.5 6.5-5.5s6.5 2 6.5 5.5zM15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.5 3.5 4.9"/>',
@@ -1671,7 +1734,6 @@ const IC = {
   otra: '<path d="M4 12a8 8 0 1 1 2.5 5.8M4 20v-5h5"/>',
   grande: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', achicar: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   cruz: '<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>', mas: '<path d="M12 5v14M5 12h14"/>', listo: '<path d="M5 12.5l5 5L19.5 7"/>',
-  todo: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
   sacar: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>',
   sinwifi: '<path d="M2.5 9.5a14 14 0 0 1 5-3M12 5.5a14 14 0 0 1 9.5 4M5.8 13a9 9 0 0 1 4.2-2.3M14.5 11a9 9 0 0 1 3.7 2M9 16.3a4.5 4.5 0 0 1 6 0M4 3l16 18"/><circle cx="12" cy="19.5" r=".6" fill="currentColor"/>',
@@ -1757,11 +1819,11 @@ function mostrar(nombre, ...hijos) {
 document.addEventListener('click', e => { if (Math.abs(Date.now() - cambio) < T.TOQUES) { e.stopPropagation(); e.preventDefault(); } }, true);
 
 // Arriba, el ícono y la lupa; abajo, los tres lugares (acostado en un celular, todo en una columna a la izquierda).
-const NAV = [['inicio', 'casa', 'Inicio'], ['canales', 'canales', 'Canales'], ['corazon', '', 'Tú'], ['buscar', 'lupa', '']];
+const NAV = [['inicio', 'casa', DICE.inicio], ['canales', 'canales', DICE.canales], ['corazon', '', DICE.tu], ['buscar', 'lupa', '']];
 const yo = el('span', { cl: 'yo' }); let caraDeYo = null; // la foto de la cuenta elegida: cambia al cambiar de pantalla
 function pintarNav() {
   if (!nav.childElementCount) {
-    const bs = NAV.map(x => el('button', { p: 'nav-' + x[0], 'aria-label': x[2] ? null : 'Buscar', toca: () => { if (vista.p === x[0] && !vista.id && actual === 'pantalla-' + x[0]) scrollTo(0, 0); else ir(x[0]); if (x[0] === 'buscar') escribirYa(); } }, x[1] ? ic(x[1]) : yo, x[2]));
+    const bs = NAV.map(x => el('button', { p: 'nav-' + x[0], 'aria-label': x[2] ? null : 'Buscar', toca: () => { if (vista.p === x[0] && !vista.id && actual === 'pantalla-' + x[0]) scrollTo(0, 0); else ir(x[0], '', { barra: true }); if (x[0] === 'buscar') escribirYa(); } }, x[1] ? ic(x[1]) : yo, x[2]));
     // La entrada de los papás: el ícono de arriba a la izquierda, apretado un rato. Un toque corto no hace nada.
     const c = el('button', { p: 'candado', cl: 'candado', 'aria-label': 'Papás' }, marcaPropia('marca')); let t = 0; const soltarlo = () => clearTimeout(t);
     c.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(tocarCandado, T.CANDADO); });
@@ -1770,7 +1832,7 @@ function pintarNav() {
   }
   const cu = cuentaActual(); if (caraDeYo !== (cu || 0)) { caraDeYo = cu || 0; yo.replaceChildren(retrato(cu)); }
   const sin = !config || ['estado-sin-configurar', 'bienvenida', 'samsung', 'instalar'].includes(actual) || enTelefonoDePapas() && ['pantalla-papas', 'clave', 'link-viejo'].includes(actual);
-  nav.hidden = tope.hidden = sin; document.body.classList.toggle('sin-nav', sin);
+  nav.hidden = tope.hidden = sin; document.body.classList.toggle('sin-nav', sin); tope.classList.toggle('buscando', actual === 'pantalla-buscar'); // ahí el campo ocupa el lugar del nombre
   const elegido = vista.p === 'canal' ? 'canales' : vista.p;
   NAV.forEach(x => { const b = Q('nav-' + x[0]); if (x[0] === elegido) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   pintarCinta();
@@ -1781,8 +1843,10 @@ const nuevaVista = (p, id) => ({ p, id: id || '', y: 0, q: '', m: 0, n: nuevoN()
 function guardarAltura() { const st = history.state; if (st && st.n === vista.n) history.replaceState(Object.assign({}, st, { y: scrollY, m: mostrados, q: busq.q }), ''); }
 let yendo = false; // un "atrás" por vez, aunque toquen dos veces
 function atras() { if (yendo) return; yendo = true; setTimeout(() => { yendo = false; }, SEG); history.back(); }
-function ir(p, id, op) { // op: { reemplazar, arranca }
-  op = op || {}; const st = nuevaVista(p, id);
+let lugares = {}; // de cada solapa, hasta dónde había bajado y cuántos iban: con la barra vuelve ahí, igual que con la flecha
+function guardarLugar() { if (!vista.id && NAV.slice(0, 3).some(x => x[0] === vista.p) && actual === 'pantalla-' + vista.p) lugares[vista.p] = { y: scrollY, m: mostrados }; }
+function ir(p, id, op) { // op: { reemplazar, arranca, barra }
+  op = op || {}; const st = nuevaVista(p, id), ahi = op.barra && lugares[p]; if (ahi) { Object.assign(st, ahi); op = { volver: true }; }
   if (op.reemplazar) { if (history.state && history.state.primera) st.primera = true; history.replaceState(st, ''); } else { guardarAltura(); history.pushState(st, ''); }
   ruta(st, op);
 }
@@ -1794,7 +1858,7 @@ function ruta(st, op) {
   op = op || {}; if (hoja) quitarHoja();
   if (vista.p === 'buscar' && st.p !== 'buscar') clearTimeout(busq.t), terminarBusqueda(op.arranca || st.p === 'canal');
   if (!PINTAR[st.p] || st.p === 'papas' && !conPapas() || op.inicial && ['clave', 'link-viejo'].includes(st.p)) { const era = st; st = nuevaVista(enTelefonoDePapas() ? 'papas' : 'inicio'); if (era.primera) st.primera = true; history.replaceState(st, ''); }
-  if (actual === 'pantalla-video') guardarSegundo(); // antes de dibujar lo que sigue, así su raya ya sale bien
+  guardarLugar(); if (actual === 'pantalla-video') guardarSegundo(); // antes de dibujar lo que sigue, así su raya ya sale bien
   vista = st; PINTAR[st.p](st, op);
   scrollTo(0, op.volver || op.inicial ? st.y || 0 : 0);
 }
@@ -1812,12 +1876,13 @@ function tocarVideo(v) {
   if (R.v && R.v.id === v.id && R.estado === 'cargando') return;
   ir('video', v.id, { arranca: true, reemplazar: vista.p === 'video' });
 }
-const letrasDe = (tipo, ti, nc) => tipo === 'fila' || tipo === 'sug' ? el('span', { cl: 'tt' }, ti) : el('span', { cl: 'letras' }, el('span', { cl: 'tt' }, ti), el('span', { cl: 'nc' }, nc));
+const letrasDe = (tipo, ti, nc) => tipo === 'sug' ? el('span', { cl: 'tt' }, ti) : el('span', { cl: 'letras' }, el('span', { cl: 'tt' }, ti), nc);
+const claseDe = (tipo, op) => 'tarjeta ' + tipo + (op.sinCanal ? ' sin-canal' : ''); // sinCanal: adentro de un canal, sin su foto ni su nombre
 function tarjeta(v, tipo, op) {
-  const titulo = letrasDe(tipo, v.ti, nombreDeCanal(v.c));
-  const a = el('article', { cl: 'tarjeta ' + tipo, p: 'tarjeta', 'data-id': v.id, 'data-c': v.c, 'data-otro': !!v.otro },
-    el('button', { cl: 'abrir', p: 'tarjeta-abrir', 'aria-label': v.ti, toca: () => tocarVideo(v) }, min(v, { grande: tipo === 'grande' && innerHeight >= 480, tarde: op.tarde }), titulo),
-    tipo === 'grande' ? el('button', { cl: 'tcanal', p: 'tarjeta-canal', 'aria-label': nombreDeCanal(v.c), toca: () => ir('canal', v.c) }, foto(fotoDeCanal(v.c), v.c)) : null);
+  const titulo = letrasDe(tipo, v.ti, gris(v, op.sinCanal)), ancha = tipo === 'grande' || tipo === 'fila' && PARECIDO.listaGrande;
+  const a = el('article', { cl: claseDe(tipo, op), p: 'tarjeta', 'data-id': v.id, 'data-c': v.c, 'data-otro': !!v.otro },
+    el('button', { cl: 'abrir', p: 'tarjeta-abrir', 'aria-label': v.ti, toca: () => tocarVideo(v) }, min(v, { grande: ancha && innerHeight >= 480, tarde: op.tarde }), titulo),
+    tipo === 'grande' && !op.sinCanal ? el('button', { cl: 'tcanal', p: 'tarjeta-canal', 'aria-label': nombreDeCanal(v.c), toca: () => ir('canal', v.c) }, foto(fotoDeCanal(v.c), v.c)) : null);
   ponerSacar(a, v); return a;
 }
 function ponerSacar(a, v) {
@@ -1827,10 +1892,10 @@ function ponerSacar(a, v) {
 function ranura(v, tipo, op) { // el lugar de un video: si no se puede ver, queda el hueco quieto
   op = op || {}; let e;
   if (v && sePuede(v)) e = tipo === 'sug' ? sugerido(v) : tarjeta(v, tipo, op);
-  else e = el('div', { cl: (tipo === 'sug' ? 'sug' : 'tarjeta ' + tipo) + ' hueco', p: 'hueco' }, el('span', { cl: 'abrir' }, min(v, { hueco: true, tema: op.tema }), letrasDe(tipo, '\u00a0', '\u00a0')));
+  else e = el('div', { cl: (tipo === 'sug' ? 'sug' : claseDe(tipo, op)) + ' hueco', p: 'hueco' }, el('span', { cl: 'abrir' }, min(v, { hueco: true, tema: op.tema }), letrasDe(tipo, '\u00a0', el('span', { cl: 'nc' }, '\u00a0'))));
   e.ranura = { v, tipo, op }; e.dataset.ranura = ''; return e;
 }
-const punteado = () => el('div', { cl: 'hueco punteado', p: 'hueco' }, el('span', { cl: 'min' }));
+const liso = () => el('div', { cl: 'hueco', p: 'hueco' }, el('span', { cl: 'min' }));
 function repasar() { // con la pantalla a la vista no entra ni sale nada: lo que ya no se puede ver pasa a ser un hueco, y al revés
   const s = seccion(actual); if (!s) return;
   s.querySelectorAll('[data-ranura]').forEach(e => { const x = e.ranura, hueco = e.dataset.prueba === 'hueco'; if (!!(x.v && sePuede(x.v)) === hueco) e.replaceWith(ranura(x.v, x.tipo, x.op)); });
@@ -1840,21 +1905,26 @@ function repasar() { // con la pantalla a la vista no entra ni sale nada: lo que
 }
 const caraDeCanal = (id, si) => [foto(si ? fotoDeCanal(id) : '', id), el('span', { cl: 'tt', p: 'canal-nombre' }, si ? nombreDeCanal(id) : '\u00a0')];
 const botonCanal = id => el('button', { cl: 'canal', p: 'canal', 'data-c': id, 'aria-label': nombreDeCanal(id), toca: () => ir('canal', id) }, caraDeCanal(id, true));
-function grillaConMas(l, ver, alCambiarVer) { // l = [[video, tema]]: de a 24, y el botón agrega sin mover lo que ya está
-  const g = el('div', { cl: 'grilla', p: 'grilla' }), pie = el('div', {});
-  const llenar = desde => {
-    g.append(...l.slice(desde, ver).map((x, i) => ranura(x[0], 'grande', { tema: x[1], tarde: desde + i >= 12 })));
-    pie.replaceChildren(); if (ver < l.length) pie.append(el('button', { cl: 'mas', p: 'mas', toca: () => { const d = ver; ver += TANDA; llenar(d); alCambiarVer(ver); } }, ic('mas'), 'Más'));
-  };
-  llenar(0); return [g, pie];
+function grillaConMas(l, ver, alCambiarVer, op) { // l = [[video, tema]]: de a 24. Al acercarse al final suma otros 24 abajo, siempre fuera de la vista y sin mover lo que ya está
+  const g = el('div', { cl: 'grilla', p: 'grilla' }), fin = el('div', { cl: 'fin-de-lista', p: 'fin-de-lista' });
+  const llenar = desde => g.append(...l.slice(desde, ver).map((x, i) => ranura(x[0], 'grande', Object.assign({ tema: x[1], tarde: desde + i >= 12 }, op))));
+  llenar(0); if (ver >= l.length) return [g];
+  const ojo = new IntersectionObserver(ve => {
+    if (!fin.isConnected) return ojo.disconnect(); // se fue de esa pantalla
+    if (!ve.some(x => x.isIntersecting)) return;
+    const desde = ver; ver += TANDA; llenar(desde); alCambiarVer(ver); ojo.unobserve(fin);
+    if (ver < l.length) ojo.observe(fin); else { ojo.disconnect(); fin.remove(); }
+  }, { rootMargin: '0px 0px 150% 0px' });
+  ojo.observe(fin); return [g, fin];
 }
 
 // ---- inicio: los temas arriba, fijos, y la grilla
 const ULTIMO = '*ultimo', CORAZON = '*corazon'; // las dos listas propias, al lado de los temas
 const losCorazones = () => corazones().map(x => videos.get(x.id)).filter(sePuede), loUltimo = () => ultimos().filter(sePuede);
-const conTema = l => l.map(v => [v, temaDelVideo(v)]), vacia = () => el('div', { cl: 'grilla', p: 'grilla' }, punteado(), punteado(), punteado());
+const conTema = l => l.map(v => [v, temaDelVideo(v)]), vacia = () => el('div', { cl: 'grilla', p: 'grilla' }, liso(), liso(), liso());
 const masLargo = l => l.concat(conTema(conOtros(l.map(x => x[0]), 'mas ' + tema, MUCHOS, tema).slice(l.length))); // detrás de la lista del día, para que pueda bajar mucho más
-let corrida = 0; // cuánto se deslizó la fila de temas: al volver sigue igual
+let corridas = {}; // cuánto se deslizó cada fila (la de temas, la de canales y las de «Tú»): al volver sigue igual
+function recordarFila(fila, clave) { fila.scrollLeft = corridas[clave] || 0; fila.addEventListener('scroll', () => { if (fila.isConnected) corridas[clave] = fila.scrollLeft; }, { passive: true }); }
 function pintarInicio(st, op) {
   if (faltaCatalogo()) return;
   const temas = temasALaVista(); if (tema && tema !== ULTIMO && tema !== CORAZON && !temas.some(t => t.id === tema)) tema = '';
@@ -1865,21 +1935,27 @@ function pintarInicio(st, op) {
   };
   const boton = (id, icono, palabra) => el('button', { cl: 'tema', p: 'tema-' + (id.replace('*', '') || 'todo'), 'aria-pressed': String(tema === id), toca: ev => {
     tema = id; mostrados = TANDA; Array.from(fila.children).forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); armarGrilla(); scrollTo(0, 0);
-  } }, ic(icono), palabra);
-  const fila = el('div', { cl: 'temas corre', p: 'temas' }, boton('', 'todo', 'Todo'), boton(ULTIMO, 'reloj', 'Lo último'), boton(CORAZON, 'corazon', 'Corazón'), temas.map(t => boton(t.id, iconoDeTema(t.id), t.n)));
+  } }, icono && PARECIDO.dibujosEnTemas ? ic(icono) : null, palabra);
+  const fila = el('div', { cl: 'temas corre', p: 'temas' }, boton('', '', DICE.todos), temas.map(t => boton(t.id, iconoDeTema(t.id), t.n)), boton(ULTIMO, 'reloj', DICE.vistos), boton(CORAZON, 'gusta', DICE.gusta));
   armarGrilla(); mostrar('pantalla-inicio', fila, lugar);
-  fila.scrollLeft = corrida; const b = fila.querySelector('[aria-pressed=true]'); if (b.offsetLeft < fila.scrollLeft || b.offsetLeft + b.offsetWidth > fila.scrollLeft + fila.clientWidth) fila.scrollLeft = b.offsetLeft - 20;
-  corrida = fila.scrollLeft; fila.addEventListener('scroll', () => { if (fila.isConnected) corrida = fila.scrollLeft; }, { passive: true });
+  recordarFila(fila, 'temas'); const b = fila.querySelector('[aria-pressed=true]'); if (b.offsetLeft < fila.scrollLeft || b.offsetLeft + b.offsetWidth > fila.scrollLeft + fila.clientWidth) fila.scrollLeft = b.offsetLeft - 20;
 }
 function banda(p, icono, palabra, vs, alTocar) {
-  return el('div', { cl: 'tira', p }, el('button', { toca: alTocar }, ic(icono), palabra, ic('despues', 'mira')), el('div', { cl: 'corre' }, vs.map(v => ranura(v, 'banda')), Array.from({ length: Math.max(0, 5 - vs.length) }, punteado)));
+  return el('div', { cl: 'tira', p }, el('button', { toca: alTocar }, ic(icono), el('span', { cl: 'dice' }, palabra), el('span', { cl: 'ver' }, DICE.verTodo)), el('div', { cl: 'corre' }, vs.map(v => ranura(v, 'banda')), Array.from({ length: Math.max(0, 5 - vs.length) }, liso)));
 }
 
-// ---- canales, un canal y los corazones
-function pintarCanales() {
+// ---- los canales, un canal y los corazones
+function pintarCanales(st, op) { // arriba, todos los canales; abajo, lo más nuevo de cada uno. Con st.id 'todos', los canales por tema
   if (faltaCatalogo()) return;
   const todos = Array.from(canales.values()).filter(canalSeVe).sort((a, b) => a.d.n.localeCompare(b.d.n, 'es'));
-  mostrar('pantalla-canales', temasALaVista().map(t => [el('h2', { cl: 'cabeza' }, ic(iconoDeTema(t.id)), t.n), el('div', { cl: 'canales' }, todos.filter(c => c.d.t === t.id).map(c => botonCanal(c.i)))]));
+  if (st.id !== 'todos') {
+    mostrados = op.volver && st.m ? st.m : TANDA;
+    const nuevos = todos.map(c => c.vs.slice().sort((a, b) => b.dia - a.dia).find(sePuede)).sort((a, b) => b.dia - a.dia); // se para en el primero que se puede: con el filtro sin hacer, mirarlos todos traba. Si empatan, queda el orden por nombre
+    const fila = el('div', { cl: 'corre', p: 'fila-canales' }, todos.map(c => botonCanal(c.i)));
+    mostrar('pantalla-canales', el('div', { cl: 'sus' }, fila, el('button', { cl: 'sus-todos', p: 'canales-todos', toca: () => ir('canales', 'todos') }, DICE.todos)), grillaConMas(nuevos.map(v => [v, temaDelVideo(v)]), mostrados, n => { mostrados = n; }));
+    return recordarFila(fila, 'canales');
+  }
+  mostrar('pantalla-canales', el('div', { cl: 'ficha entera' }, botonVolver(), el('h1', {}, DICE.todos)), temasALaVista().map(t => [el('h2', { cl: 'cabeza' }, ic(iconoDeTema(t.id)), t.n), el('div', { cl: 'canales' }, todos.filter(c => c.d.t === t.id).map(c => botonCanal(c.i)))]));
 }
 const botonVolver = () => el('button', { cl: 'volver', p: 'volver', 'aria-label': 'Volver', toca: () => volver() }, ic('volver'));
 function volver() { if (history.length > 1 && history.state && !history.state.primera) atras(); else ir('inicio', '', { reemplazar: true }); }
@@ -1887,19 +1963,20 @@ function pintarCanal(st, op) {
   if (faltaCatalogo()) return;
   const c = canales.get(st.id); if (!c || !canalSeVe(c)) return ir('inicio', '', { reemplazar: true });
   mostrados = op.volver && st.m ? st.m : TANDA;
-  mostrar('pantalla-canal', el('div', { cl: 'ficha' }, botonVolver(), foto(c.d.f, c.i), el('h1', { p: 'canal-nombre' }, c.d.n)),
-    grillaConMas(c.vs.filter(sePuede).sort((a, b) => b.dia - a.dia).map(v => [v, c.d.t]), mostrados, n => { mostrados = n; }));
+  mostrar('pantalla-canal', el('div', { cl: 'ficha' }, botonVolver(), foto(c.d.f, c.i), el('div', { cl: 'datos' }, el('h1', { p: 'canal-nombre' }, c.d.n), c.d.u ? el('p', { cl: 'gris', p: 'canal-usuario' }, '@' + c.d.u.replace(/^@/, '')) : null)),
+    grillaConMas(c.vs.filter(sePuede).sort((a, b) => b.dia - a.dia).map(v => [v, c.d.t]), mostrados, n => { mostrados = n; }, { sinCanal: true }));
 }
 function pintarTu(st, op) { // la cuenta elegida, lo que miró y los corazones; con st.id, una de esas dos listas entera
   if (faltaCatalogo()) return;
-  const listas = { historial: ['banda-ultimo', 'reloj', 'Historial', conOtros(loUltimo(), 'ultimo', ALGUNOS)], corazon: ['banda-corazon', 'corazon', 'Corazón', conOtros(losCorazones(), 'corazon', ALGUNOS)] }, x = listas[st.id], c = cuentaActual();
+  const listas = { historial: ['banda-ultimo', 'reloj', DICE.historial, conOtros(loUltimo(), 'ultimo', ALGUNOS)], corazon: ['banda-corazon', 'gusta', DICE.gustan, conOtros(losCorazones(), 'corazon', ALGUNOS)] }, x = listas[st.id], c = cuentaActual();
   if (x) {
     mostrados = op.volver && st.m ? st.m : TANDA;
     return mostrar('pantalla-corazon', el('div', { cl: 'ficha entera' }, botonVolver(), ic(x[1]), el('h1', { p: 'tu-lista' }, x[2])), x[3].length ? grillaConMas(conTema(x[3]), mostrados, n => { mostrados = n; }) : vacia());
   }
-  mostrar('pantalla-corazon', el('div', { cl: 'perfil', p: 'perfil' }, retrato(c), el('div', { cl: 'datos' }, el('h1', { p: 'perfil-nombre' }, c ? c.n : 'Tú'), c && c.s ? el('p', { cl: 'gris', p: 'perfil-renglon' }, c.s) : null),
+  mostrar('pantalla-corazon', el('div', { cl: 'perfil', p: 'perfil' }, retrato(c), el('div', { cl: 'datos' }, el('h1', { p: 'perfil-nombre' }, c ? c.n : DICE.tu), c && c.s ? el('p', { cl: 'gris', p: 'perfil-renglon' }, c.s) : null),
     cuentas.d.length > 1 ? el('button', { cl: 'cambiar', p: 'cambiar-cuenta', toca: abrirCuentas }, ic('personas'), 'Cambiar de cuenta') : null),
     Object.keys(listas).map(k => banda(...listas[k].slice(0, 3), listas[k][3].slice(0, 24), () => ir('corazon', k))));
+  Object.keys(listas).forEach(k => recordarFila(Q(listas[k][0]).querySelector('.corre'), k));
 }
 
 // ---- buscar, solo adentro de lo guardado
@@ -1910,7 +1987,7 @@ function pintarBuscar(st, op) {
   if (faltaCatalogo()) return;
   if ((op.volver || op.inicial) && st.q && !busq.q) busq.q = st.q;
   const campo = el('input', { p: 'buscar-campo', type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Buscar', placeholder: 'Buscar en ' + nombreVisible(), maxlength: 80 }); campo.value = busq.q;
-  const salida = el('div', {}), borrar = el('button', { cl: 'volver', p: 'buscar-borrar', 'aria-label': 'Borrar', toca: () => { campo.value = ''; escribir(); scrollTo(0, 0); escribirYa(); } }, ic('cruz'));
+  const salida = el('div', {}), borrar = el('button', { cl: 'volver cruz', p: 'buscar-borrar', 'aria-label': 'Borrar', toca: () => { campo.value = ''; escribir(); scrollTo(0, 0); escribirYa(); } }, ic('cruz'));
   const escribir = () => {
     clearTimeout(busq.t); clearTimeout(busq.t5); busq.q = campo.value; borrar.disabled = !busq.q;
     if (Mezcla.limpiar(busq.q).length < 2) { terminarBusqueda(); busq.reg = null; resultados(salida); } else busq.t = setTimeout(() => resultados(salida), 400); // seguir escribiendo no termina la búsqueda; borrar todo, sí
@@ -1919,7 +1996,7 @@ function pintarBuscar(st, op) {
   campo.addEventListener('input', escribir);
   campo.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); clearTimeout(busq.t); resultados(salida); campo.blur(); });
   salida.addEventListener('touchmove', () => campo.blur(), { passive: true }); // al deslizar los videos, el teclado se va
-  mostrar('pantalla-buscar', el('div', { cl: 'campo' }, el('label', {}, ic('lupa'), campo), borrar), salida);
+  mostrar('pantalla-buscar', el('div', { cl: 'campo' }, botonVolver(), el('label', {}, campo), borrar), salida); // la cruz queda adentro del campo, a la derecha
   resultados(salida);
 }
 function resultados(salida) {
@@ -1949,29 +2026,57 @@ document.addEventListener('selectionchange', () => { // sin nada seleccionado no
 });
 
 // ---- la página de video
-const bPausa = el('button', { p: 'boton-pausa', toca: tocarPausa }), bOtra = el('button', { p: 'boton-otra', toca: tocarOtra }, ic('otra'), 'Otra vez');
-const bCorazon = el('button', { p: 'boton-corazon', toca: () => { if (R.v) { tocarCorazon(R.v); pintarBotones(); } } }), bGrande = el('button', { p: 'boton-grande', toca: agrandar }, ic('grande'), 'Grande');
-const gPausa = el('button', { p: 'grande-pausa', toca: tocarPausa }), gRaya = el('div', { cl: 'raya', p: 'grande-raya' }, el('i', {})), gAchicar = el('button', { p: 'grande-achicar', toca: achicar }, ic('achicar'), 'Achicar');
-vbotones.append(bPausa, bOtra, bCorazon, bGrande); franja.append(gPausa, gRaya, gAchicar);
+const palabraDe = t => el('span', { cl: 'palabra-boton' }, t);
+const bPausa = el('button', { p: 'boton-pausa', toca: tocarPausa }), bOtra = el('button', { p: 'boton-otra', 'aria-label': DICE.otra, toca: tocarOtra }, ic('otra'), palabraDe(DICE.otra));
+const bCorazon = el('button', { p: 'boton-corazon', 'aria-label': DICE.gusta, toca: () => { if (R.v) { tocarCorazon(R.v); pintarBotones(); } } }), bGrande = el('button', { p: 'boton-grande', 'aria-label': DICE.grande, toca: agrandar }, ic('grande'));
+const gPausa = el('button', { p: 'grande-pausa', toca: tocarPausa }), gRaya = el('div', { cl: 'raya', p: 'grande-raya' }, el('i', {})), gAchicar = el('button', { p: 'grande-achicar', 'aria-label': DICE.achicar, toca: achicar }, ic('achicar'));
+vbotones.append(bCorazon, bPausa, bOtra, bGrande); franja.append(gPausa, gRaya, gAchicar);
 const raya = Q('raya', secVideo);
-function pintarRaya(p) { const n = Math.max(0, Math.min(100, Math.round((p || 0) * 100))); raya.dataset.parte = gRaya.dataset.parte = n; [raya, gRaya].forEach(r => r.firstElementChild.style.setProperty('--va', n + '%')); }
+function pintarRaya(p) {
+  const n = Math.max(0, Math.min(100, Math.round((p || 0) * 100))); raya.dataset.parte = gRaya.dataset.parte = n;
+  [raya, gRaya].forEach(r => { r.setAttribute('aria-valuenow', n); r.firstElementChild.style.setProperty('--va', n + '%'); });
+}
 function pintarBotones() {
-  const e = R.estado, sigueEl = e === 'quieto' || e === 'pausa', cara = (b, clave, ...que) => { if (b.dataset.cara !== clave) { b.dataset.cara = clave; b.replaceChildren(...que); } };
-  [bPausa, gPausa].forEach(b => { cara(b, sigueEl ? 's' : 'p', ic(sigueEl ? 'seguir' : 'pausa'), sigueEl ? 'Seguir' : 'Pausa'); b.disabled = !(sigueEl || e === 'andando'); });
+  const e = R.estado, sigueEl = e === 'quieto' || e === 'pausa', cara = (b, clave, ...que) => { if (b.dataset.cara !== clave) { b.dataset.cara = clave; b.replaceChildren(...que); } }, dice = sigueEl ? DICE.seguir : DICE.pausa;
+  cara(bPausa, dice, ic(sigueEl ? 'seguir' : 'pausa'), palabraDe(dice)); cara(gPausa, dice, ic(sigueEl ? 'seguir' : 'pausa')); [bPausa, gPausa].forEach(b => b.setAttribute('aria-label', dice));
+  [bPausa, gPausa].forEach(b => { b.disabled = !(sigueEl || e === 'andando'); });
   bOtra.disabled = !R.v || ['nada', 'cargando', 'toca', 'sacado'].includes(e) || errorSinVuelta();
-  const si = !!R.v && tieneCorazon(R.v.id); cara(bCorazon, si ? 's' : 'n', ic('corazon', si ? 'lleno' : ''), 'Corazón'); bCorazon.setAttribute('aria-pressed', String(si)); bCorazon.disabled = !R.v || e === 'nada' || e === 'sacado';
+  const si = !!R.v && tieneCorazon(R.v.id); cara(bCorazon, si ? 's' : 'n', ic('gusta', si ? 'lleno' : ''), palabraDe(DICE.gusta)); bCorazon.setAttribute('aria-pressed', String(si)); bCorazon.disabled = !R.v || e === 'nada' || e === 'sacado';
   bGrande.disabled = e === 'nada' || e === 'sacado' || errorSinVuelta();
   let s = Q('boton-sacar', vbotones);
-  if (!conPapas()) { if (s) s.remove(); } else { if (!s) { s = el('button', { cl: 'vsacar', p: 'boton-sacar', toca: () => { if (R.v) sacarVideo(R.v); } }, ic('sacar'), 'Sacar'); vbotones.append(s); } s.disabled = !R.v || prohibido(R.v); }
+  if (!conPapas()) { if (s) s.remove(); } else { if (!s) { s = el('button', { cl: 'vsacar', p: 'boton-sacar', 'aria-label': 'Sacar', toca: () => { if (R.v) sacarVideo(R.v); } }, ic('sacar'), palabraDe('Sacar')); bGrande.before(s); } s.disabled = !R.v || prohibido(R.v); }
 }
+// Las dos rayas, la de siempre y la de pantalla completa, se tocan o se arrastran para ir a otra parte del video. Su lugar es lo libre de al lado: nunca el reproductor.
+let dedo = null; // { id, v, r, x, y }: el que está arrastrando, sobre qué video, en cuál de las dos y dónde empezó
+const rayaAnda = () => !!R.v && R.dur > 0 && ['andando', 'quieto', 'pausa'].includes(R.estado), rayaPropia = () => pintarRaya(R.dur ? R.seg / R.dur : 0);
+const parteDe = e => { const r = dedo.r.getBoundingClientRect(); return Math.max(0, Math.min(1, r.height > r.width ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width)); }; // en el celular acostado, la grande va parada
+const soltarRaya = () => { dedo = null; rayaPropia(); }; // el gesto se cortó: vuelve a donde iba
+function irA(parte) { // no arranca solo, y saltar no cuenta como mirado
+  const s = R.seg = Math.max(0, Math.floor(Math.min(R.dur - 1, parte * R.dur)));
+  if (J.listo && J.id === R.v.id && !J.parado) { llamar('seekTo', s, true); if (R.estado !== 'andando') llamar('pauseVideo'); }
+  rayaPropia();
+}
+const suDedo = e => { if (!dedo || e.pointerId !== dedo.id) return false; if (rayaAnda() && dedo.v === R.v && dedo.r.getClientRects().length) return true; soltarRaya(); return false; }; // si mientras tanto terminó, lo sacaron o se achicó, no salta
+[raya, gRaya].forEach(r => {
+  [['role', 'slider'], ['aria-label', 'Por dónde va'], ['aria-valuemin', 0], ['aria-valuemax', 100], ['aria-valuenow', 0]].forEach(x => r.setAttribute(...x));
+  r.addEventListener('pointerdown', e => {
+    if (dedo || !e.isPrimary || !rayaAnda() || Math.abs(Date.now() - cambio) < T.TOQUES) return;
+    dedo = { id: e.pointerId, v: R.v, r, x: e.clientX, y: e.clientY }; try { r.setPointerCapture(e.pointerId); } catch (x) { /* ya lo soltó */ } pintarRaya(parteDe(e));
+  });
+  r.addEventListener('pointermove', e => { if (suDedo(e)) pintarRaya(parteDe(e)); });
+  r.addEventListener('pointerup', e => { if (suDedo(e)) { const p = parteDe(e); dedo = null; irA(p); } });
+  r.addEventListener('pointercancel', e => { if (dedo && e.pointerId === dedo.id) soltarRaya(); });
+  r.addEventListener('touchmove', e => { // sin esto, al soltar en movimiento Chrome se traga el toque que sigue, y Pausa no responde. Para arriba o para abajo, la página se sigue deslizando
+    const t = e.touches[0]; if (dedo && e.cancelable && (r === gRaya || Math.abs(t.clientX - dedo.x) > Math.abs(t.clientY - dedo.y))) e.preventDefault();
+  }, { passive: false });
+});
+document.addEventListener('fullscreenchange', () => { cambio = Date.now(); }); // agrandar y achicar también cambian lo que hay abajo del dedo
 function pintarVideo(st, op) {
   if (faltaCatalogo()) return;
   const v = completo(videos.get(st.id)), id = st.id, a = Mezcla.abajoDe(laMezcla(), v || { id, c: '', ti: '', dia: 0 }, { semilla: Mezcla.hash(dia(hora()) + '|' + id + colaDeCuenta()), tema: v ? v.t : '', sePuede });
   const sacado = !v || !sePuede(v);
-  vtitulo.replaceChildren(botonVolver(), v && !prohibido(v) ? el('button', { cl: 'vcanal', p: 'video-canal', 'data-c': v.c, 'aria-label': v.nc, toca: () => { const c = canales.get(v.c); if (c && canalSeVe(c)) ir('canal', v.c); } }, foto(v.f, v.c)) : '', el('h1', { p: 'titulo' }, sacado ? '' : v.ti));
-  const grupo = (l, ...cabeza) => l.length ? [el('h2', { cl: 'cab' }, ...cabeza), l.map(x => ranura(x, 'fila'))] : [];
-  const t = v && temaDe(v.t);
-  sigue.replaceChildren(...[grupo(a.canal, foto(v ? v.f : '', v ? v.c : ''), el('span', { cl: 'tt' }, v ? v.nc : '')), grupo(a.tema, ic(t ? iconoDeTema(t.id) : 't-estrella'), t ? t.n : ''), grupo(a.otra, ic('todo'), 'Todo')].flat(3));
+  vtitulo.replaceChildren(botonVolver(), v && !prohibido(v) ? el('button', { cl: 'vcanal', p: 'video-canal', 'data-c': v.c, 'aria-label': v.nc, toca: () => { const c = canales.get(v.c); if (c && canalSeVe(c)) ir('canal', v.c); } }, foto(v.f, v.c)) : '', el('div', { cl: 'vletras' }, el('h1', { p: 'titulo' }, sacado ? '' : v.ti), sacado ? null : gris(v)));
+  sigue.classList.toggle('grande', PARECIDO.listaGrande); sigue.replaceChildren(...[a.canal, a.tema, a.otra].flat().map((x, i) => ranura(x, 'fila', { tarde: i >= 4 }))); // sin encabezados: son una sola lista
   const nota = secVideo.querySelector('.prueba'); if (nota) nota.remove();
   R.sigue = [a.canal, a.tema, a.otra]; mostrar('pantalla-video'); sigue.scrollTop = 0;
   if (op.arranca && !sacado) ponerVideo(v); else restaurarVideo(v);
@@ -1984,15 +2089,15 @@ function tresSugeridos() { // el primero de cada grupo; si un grupo quedó vací
 function sugerido(v) { return el('button', { cl: 'sug', p: 'propia-sugerido', 'data-id': v.id, 'aria-label': v.ti, toca: () => { if (Math.abs(Date.now() - R.aparecio) >= T.TOQUES) tocarVideo(v); } }, min(v), el('span', { cl: 'tt' }, v.ti)); }
 function pintarPropia() {
   const e = R.estado, tres = () => el('div', { cl: 'p-tres' }, tresSugeridos().map(v => ranura(v, 'sug')));
-  const redondo = (p, icono, palabra, toca, clase) => el('button', { cl: 'redondo ' + (clase || ''), p, toca }, ic(icono), palabra);
+  const negro = (p, icono, palabra, toca) => el('button', { cl: 'negro', p, 'aria-label': palabra, toca }, ic(icono));
   propia.replaceChildren(); R.aparecio = Date.now(); if (!PROPIAS.includes(e)) { propia.style.backgroundImage = ''; return; }
   const conFoto = e === 'pausa' || e === 'fin' || e === 'error' && !errorSinVuelta();
   propia.style.backgroundImage = conFoto && R.v ? 'url("' + miniatura(R.v.id, true) + '")' : '';
-  if (e === 'pausa') propia.append(el('div', { cl: 'p-pausa' }, redondo('propia-seguir', 'seguir', 'Seguir', tocarSeguir), el('button', { cl: 'pastilla', p: 'propia-otra', toca: tocarOtra }, ic('otra'), 'Otra vez')));
-  else if (conFoto) propia.append(el('div', { cl: 'p-fin' }, redondo('propia-otra', 'otra', 'Otra vez', tocarOtra, 'r144'), tres()));
+  if (e === 'pausa') propia.append(negro('propia-seguir', 'seguir', DICE.seguir, tocarSeguir));
+  else if (conFoto) propia.append(el('div', { cl: 'p-fin' }, e === 'fin' ? negro('propia-otra', 'otra', DICE.otra, tocarOtra) : el('button', { cl: 'redondo', p: 'propia-otra', toca: tocarOtra }, ic('otra'), DICE.otra), tres()));
   else if (e === 'error' || e === 'sacado') propia.append(el('div', { cl: 'p-solo' }, tres()));
   else propia.append(el('div', { cl: 'p-aviso', p: e === 'permiso' ? 'estado-permiso' : null }, e === 'permiso' ? mano() : ic('sinwifi'), e === 'permiso' ? 'Con papá' : 'Sin internet',
-    el('button', { cl: 'pastilla', p: 'propia-reintentar', toca: tocarOtra }, ic('otra'), 'Otra vez'), e === 'permiso' ? el('p', {}, R.aviso) : null));
+    el('button', { cl: 'pastilla', p: 'propia-reintentar', toca: tocarOtra }, ic('otra'), DICE.otra), e === 'permiso' ? el('p', {}, R.aviso) : null));
 }
 
 // ---- el panel para cambiar de cuenta. Cambia la foto, el nombre y el orden de las listas; nada más.
@@ -2005,7 +2110,7 @@ function abrirCuentas() {
   hoja = { nodo, pintar: () => {}, t: 0 };
   guardarAltura(); history.pushState(nuevaVista('cuentas'), ''); document.body.append(nodo); cambio = Date.now();
 }
-function elegirCuenta(id) { elegida = id; guardar('cuenta', id); tema = ''; corrida = 0; ir('inicio'); }
+function elegirCuenta(id) { elegida = id; guardar('cuenta', id); tema = ''; corridas = {}; ir('inicio'); lugares = {}; } // otra cuenta: todo empieza arriba
 
 // ---- en el teléfono de papás: cargarlas, ordenarlas y borrarlas
 async function achicarFoto(archivo) { // recorta al centro y la deja en 96 × 96, acá mismo: la foto entera no sale del teléfono
@@ -2429,7 +2534,7 @@ function probarReproductor(decir) {
 
 // ---- pantallas de estado: cada una con su dibujo
 const plantilla = (nombre, dibujo, medio, adulto, antes) => mostrar(nombre, antes, el('div', { cl: 'medio' }, dibujo, medio), el('div', { cl: 'adulto' }, adulto));
-const reintentar = () => el('button', { cl: 'principal', p: 'reintentar', toca: () => { if (link) return saludar(); intento = null; faltaCatalogo(); sincronizar(); } }, 'Otra vez');
+const reintentar = () => el('button', { cl: 'principal', p: 'reintentar', toca: () => { if (link) return saludar(); intento = null; faltaCatalogo(); sincronizar(); } }, DICE.otra);
 const cuadritoPegar = aviso => {
   const campo = el('input', { p: 'pegar-link', type: 'url', 'aria-label': 'El link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }), usar = () => { campo.blur(); tomarLink(campo.value, true); };
   campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); usar(); } });
