@@ -529,7 +529,7 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 <script nonce="mv1">
 'use strict';
 // ---- constantes
-const VERSION_APP = '1.0.0';
+const VERSION_APP = '1.0.1';
 const CERRAR_SALIDAS = true;
 const T = { LISTO: 20000, ARRANQUE: 15000, LARGA: 180000, TRABADO: 20000, PAUSA: 350, GUARDIAN: 300, RAYA: 5000, SYNC: 120000, TOQUES: 400, CANDADO: 1200, PAPAS: 600000, PAPAS_QUIETO: 180000, PAPAS_VIDEO: 60000, ABIERTO: 600000, RECARGA: 21600000 };
 if (location.hostname === 'localhost' && window.__MV_TIEMPOS) Object.assign(T, window.__MV_TIEMPOS);
@@ -949,6 +949,12 @@ const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem('mv_' + k)); return v == null ? d : v; } catch (e) { return d; } };
 const guardar = (k, v) => { try { if (v == null) localStorage.removeItem('mv_' + k); else localStorage.setItem('mv_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 let config = leer('config', null); if (!config || !config.p || !config.k) config = null;
+// El nombre que se ve lo elige el papá y llega en su link (&n=): acá no va ninguna marca.
+const limpiarNombre = s => String(s || '').replace(/[^\p{L}\p{N} .-]/gu, '').trim().slice(0, 20), nombreVisible = () => config && limpiarNombre(config.n) || 'Videos';
+function ponerNombre() {
+  const n = nombreVisible(), s = document.querySelector('.tope .nombre'), m = document.querySelector('link[rel="manifest"]'); if (s) s.textContent = n; document.title = n;
+  const h = n === 'Videos' ? 'manifest.webmanifest' : 'manifest.webmanifest?n=' + encodeURIComponent(n); if (m && m.getAttribute('href') !== h) m.setAttribute('href', h);
+}
 let meta = Object.assign({ sello: '', ult: 0, dif: 0, faltan: 0, errClave: false, anduvo: false }, leer('meta', {}));
 let reglas = ordenarReglas(leer('reglas', null));
 let palabras = leer('palabras', null); if (!palabras || !palabras.d || !palabras.d.normalizacion) palabras = null;
@@ -1751,7 +1757,7 @@ function pintarNav() {
     const c = el('button', { p: 'candado', cl: 'candado', 'aria-label': 'Papás' }, marcaPropia('marca')); let t = 0; const soltarlo = () => clearTimeout(t);
     c.addEventListener('pointerdown', () => { clearTimeout(t); t = setTimeout(tocarCandado, T.CANDADO); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(x => c.addEventListener(x, soltarlo));
-    nav.append(...bs.slice(0, 3)); tope.append(c, el('span', { cl: 'nombre' }, 'Videos'), bs[3]);
+    nav.append(...bs.slice(0, 3)); tope.append(c, el('span', { cl: 'nombre' }, nombreVisible()), bs[3]);
   }
   const cu = cuentaActual(); if (caraDeYo !== (cu || 0)) { caraDeYo = cu || 0; yo.replaceChildren(retrato(cu)); }
   const sin = !config || ['estado-sin-configurar', 'bienvenida', 'samsung', 'instalar'].includes(actual) || enTelefonoDePapas() && ['pantalla-papas', 'clave', 'link-viejo'].includes(actual);
@@ -2208,7 +2214,7 @@ function pintarPapas(st, op) {
   const botones = SOLAPAS.map(x => el('button', { p: 'solapa-' + x[0], role: 'tab', toca: () => { solapa = x[0]; scrollTo(0, 0); marcar(); cargarSolapa(true); } }, x[1]));
   const marcar = () => botones.forEach((b, i) => b.setAttribute('aria-selected', String(SOLAPAS[i][0] === solapa)));
   marcar();
-  mostrar('pantalla-papas', el('div', { cl: 'zona' }, el('div', { cl: 'z-tope' }, el('h1', {}, enTelefonoDePapas() ? 'Videos' : 'Zona de papás'), enTelefonoDePapas() ? el('button', { cl: 'chico', p: 'ver-app', toca: () => { tema = ''; ir('inicio'); } }, 'Ver la app') : null),
+  mostrar('pantalla-papas', el('div', { cl: 'zona' }, el('div', { cl: 'z-tope' }, el('h1', {}, enTelefonoDePapas() ? nombreVisible() : 'Zona de papás'), enTelefonoDePapas() ? el('button', { cl: 'chico', p: 'ver-app', toca: () => { tema = ''; ir('inicio'); } }, 'Ver la app') : null),
     el('div', { cl: 'solapas', role: 'tablist' }, botones), zona.cuerpo));
   cargarSolapa(true);
 }
@@ -2449,7 +2455,7 @@ function terminoVuelta() {
 }
 
 // ---- el link: lo que va después de # no viaja al servidor de la página
-let link = null, apNuevo = ''; // link: { p, k, quien, pantalla, pegado }
+let link = null, apNuevo = ''; // link: { p, k, n, quien, pantalla, pegado }
 const miAp = () => config ? config.ap : apNuevo = apNuevo || nuevoN(8, 'abcdefghijklmnopqrstuvwxyz0123456789');
 const pedidoDeLink = (a, datos) => JSON.stringify(Object.assign({ v: 1, k: link.k, a, ap: miAp() }, datos));
 function avisoLink(t) {
@@ -2458,9 +2464,9 @@ function avisoLink(t) {
 }
 const linkMalo = () => avisoLink('Ese link ya no sirve. Hace falta el nuevo.');
 function tomarLink(t, pegado) {
-  let p = '', k = ''; try { const q = new URLSearchParams(t.trim().replace(/^[^#]*#/, '')); p = q.get('p') || ''; k = (q.get('k') || '').trim(); } catch (e) { /* queda vacío */ }
+  let p = '', k = '', n = ''; try { const q = new URLSearchParams(t.trim().replace(/^[^#]*#/, '')); p = q.get('p') || ''; k = (q.get('k') || '').trim(); n = limpiarNombre(q.get('n')); } catch (e) { /* queda vacío */ }
   if (!ES_CLAVE.test(k) || !(ES_PROGRAMA.test(p) || EN_PRUEBA && ES_PROGRAMA_LOCAL.test(p))) { if (pegado || !config) avisoLink('Ese link llegó cortado. Copialo entero y pegalo acá.'); return; }
-  link = { p, k, quien: '', pantalla: null, pegado: !!pegado }; saludar();
+  link = { p, k, n, quien: '', pantalla: null, pegado: !!pegado }; saludar();
 }
 async function saludar() {
   const l = link, verlo = f => { l.pantalla = f; f(); };
@@ -2471,7 +2477,7 @@ async function saludar() {
   if (!r.ok || r.quien !== 'chico' && r.quien !== 'papas') return linkMalo();
   l.quien = r.quien;
   if (config && config.q === r.quien) { // clave renovada: se cambia sin preguntar
-    if (config.p !== l.p) meta.sello = ''; config.p = l.p; config.k = l.k; guardar('config', config); meta.errClave = false; guardarMeta(); const visto = l.pantalla; link = null;
+    if (config.p !== l.p) meta.sello = ''; config.p = l.p; config.k = l.k; if (l.n) config.n = l.n; guardar('config', config); ponerNombre(); meta.errClave = false; guardarMeta(); const visto = l.pantalla; link = null;
     if (visto || vista.p === 'link-viejo') { if (config.q === 'papas' || !history.state || history.state.primera) ir(enTelefonoDePapas() ? 'papas' : 'inicio', '', { reemplazar: true }); else if (vista.p === 'link-viejo') atras(); else ruta(vista, { volver: true }); }
     intento = null; return sincronizar();
   }
@@ -2480,7 +2486,7 @@ async function saludar() {
 function pantallaBienvenida() {
   const l = link, papa = l.quien === 'papas';
   if (/SamsungBrowser/.test(navigator.userAgent)) {
-    const dice = el('p', { cl: 'alerta', 'aria-live': 'polite' }), entero = location.origin + location.pathname + '#p=' + encodeURIComponent(l.p) + '&k=' + l.k;
+    const dice = el('p', { cl: 'alerta', 'aria-live': 'polite' }), entero = location.origin + location.pathname + '#p=' + encodeURIComponent(l.p) + '&k=' + l.k + (l.n ? '&n=' + encodeURIComponent(l.n) : '');
     const copiar = async () => { try { await navigator.clipboard.writeText(entero); } catch (e) { const c = el('input', { style: 'user-select:text;-webkit-user-select:text' }); c.value = entero; document.body.append(c); c.select(); document.execCommand('copy'); c.remove(); } dice.textContent = 'Copiado. Ahora abrí Chrome y pegalo arriba, donde va la dirección.'; };
     return plantilla('samsung', marcaPropia(), [el('p', { cl: 'frase' }, 'Abrí este link con Chrome.'), el('button', { cl: 'principal', p: 'copiar-link', toca: copiar }, 'Copiar el link'), dice]);
   }
@@ -2489,9 +2495,12 @@ function pantallaBienvenida() {
 }
 function quedarse(q) { // recién acá el aparato queda configurado
   const otroPrograma = !config || config.p !== link.p, l = link;
-  config = { v: 1, p: l.p, k: l.k, q, ap: miAp(), tipo: tipoDeAparato(), desde: hora() }; guardar('config', config);
+  config = Object.assign({ v: 1, p: l.p, k: l.k, q, ap: miAp(), tipo: tipoDeAparato(), desde: hora() }, l.n ? { n: l.n } : {}); guardar('config', config); ponerNombre();
   meta.errClave = false; if (otroPrograma) meta.sello = ''; guardarMeta(); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* no se puede: sigue igual */ }
   if (matchMedia('(display-mode: standalone)').matches) return empezar();
+  // Con nombre propio se vuelve a abrir la página antes de instalar: Chrome ya había leído el otro.
+  if (l.n && 'serviceWorker' in navigator) { l.pantalla = pantallaCargando; pantallaCargando(); try { sessionStorage.setItem('mv_instalar', '1'); } catch (e) { /* sigue sin eso */ }
+    Promise.race([navigator.serviceWorker.ready, new Promise(f => setTimeout(f, 6000))]).then(() => location.reload()); return; }
   l.pantalla = pantallaInstalar; pantallaInstalar();
 }
 function empezar() { link = null; intento = null; const st = nuevaVista(enTelefonoDePapas() ? 'papas' : 'inicio'); st.primera = true; history.replaceState(st, ''); ruta(st); sincronizar(); }
@@ -2526,6 +2535,9 @@ addEventListener('hashchange', () => { const h = sacarHash(); if (h) tomarLink(h
     estado: () => ({ pantalla: hoja ? 'hoja' : secciones.some(s => s.classList.contains('estado') && s.dataset.prueba === actual) ? actual : vista.p, caja: R.estado, video: R.v ? R.v.id : '', papas: !!papas, videos: videos.size, canales: canales.size, cola: cola.size, pendientes: pendientes.length, sello: meta.sello })
   };
   if (!config) return h ? tomarLink(h) : sinConfigurar();
+  ponerNombre();
+  let recien = false; try { recien = !h && sessionStorage.getItem('mv_instalar') === '1'; sessionStorage.removeItem('mv_instalar'); } catch (e) { /* no estaba */ }
+  if (recien) return pantallaInstalar();
   let st = history.state && history.state.p ? history.state : null;
   if (enTelefonoDePapas() && meta.errClave) st = nuevaVista('link-viejo');
   if (!st) { st = nuevaVista(enTelefonoDePapas() ? 'papas' : 'inicio'); st.primera = true; }
