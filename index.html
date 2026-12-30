@@ -88,7 +88,7 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 /* tú: la cuenta elegida, lo que miró y los corazones */
 .perfil{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px var(--m) 8px}
 .perfil .foto{width:72px;height:72px;font-size:34px}
-.perfil .datos{flex:1 1 calc(100% - 88px);min-width:0}
+.perfil .datos{flex:1 1 calc(100% - 88px);min-width:0;overflow-wrap:anywhere}
 .perfil h1{font-size:24px;line-height:30px;font-weight:700;overflow-wrap:anywhere}
 .cambiar{height:48px;padding:0 20px;border-radius:24px;background:var(--panel);font-weight:500;display:flex;align-items:center;gap:9px}
 .cambiar svg.i{width:22px;height:22px}
@@ -159,6 +159,7 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .sacar{display:flex;width:100%;height:48px;margin-top:8px;border-radius:12px;background:var(--papas);color:var(--sobrepapas);font-weight:700;align-items:center;justify-content:center;gap:8px}
 .sacar:active{filter:brightness(.8)}
 .hueco{min-width:0}
+.papas .tarjeta.hueco::after{content:"";display:block;height:48px;margin-top:8px}
 .hueco .tt{visibility:hidden}
 .fin-de-lista{height:1px}
 .fila .abrir{display:flex;gap:12px;align-items:flex-start}
@@ -349,14 +350,15 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 
 /* hoja de sacar */
 .velo{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center}
-.hoja{scrollbar-width:none;width:100%;max-width:900px;max-height:70%;overflow-y:auto;overscroll-behavior:contain;background:var(--hoja);border-radius:24px 24px 0 0;padding:20px 24px 0;font-size:16px;display:flex;flex-direction:column;gap:14px}
+.hoja{scrollbar-width:none;width:100%;max-width:900px;height:70%;overflow-y:auto;overscroll-behavior:contain;background:var(--hoja);border-radius:24px 24px 0 0;padding:20px 24px 0;font-size:16px;display:flex;flex-direction:column;gap:14px}
 .hoja .principal-texto{font-size:19px;line-height:26px;font-weight:600}
 .hoja .gris{color:var(--suave)}
 .hoja .botones{display:flex;gap:10px;flex-wrap:wrap}
 .hoja .chico{background:var(--panel2)}
 .hoja .chico:active:not(:disabled){background:var(--panel3)}
 .hoja .chico.ambar{background:var(--papas)}
-.hoja .pie{position:sticky;bottom:0;background:var(--hoja);display:flex;gap:10px;padding:12px 0 calc(16px + var(--ab));margin-top:2px}
+.hoja .pie{position:sticky;bottom:0;background:var(--hoja);display:flex;gap:10px;padding:12px 0 calc(16px + var(--ab));margin-top:auto}
+[data-prueba=hoja-estado]{min-height:24px}
 .hoja .pie .chico,.hoja .pie .corto{flex:1;height:56px;border-radius:16px}
 .palabra{display:flex;gap:10px;align-items:stretch}
 .palabra>button:first-child{flex:1;min-width:0;min-height:56px;padding:6px 8px 6px 16px;border-radius:14px;background:var(--panel2);display:flex;align-items:center;gap:12px;text-align:left}
@@ -384,6 +386,7 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .solapas button[aria-selected=true]{color:var(--texto);border-color:var(--alerta)}
 .solapas button:active{background:var(--panel)}
 .z-cuerpo{display:flex;flex-direction:column;gap:16px;padding-top:16px}
+.z-cuerpo p{overflow-wrap:anywhere}
 .z-cuerpo h2{font-size:20px;line-height:26px;margin-top:8px}
 .msj{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--alerta);font-weight:600;min-height:48px}
 .cuadro{background:var(--panel);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -393,6 +396,8 @@ main{margin-left:var(--nav);padding-top:calc(var(--cinta) + var(--tope));padding
 .lado{flex:none;align-self:center}
 .ambar{color:var(--alerta)}
 .gris{color:var(--suave)}
+.encima{height:0;position:sticky;top:calc(var(--cinta) + var(--tope) + var(--aa) + 64px);z-index:19;pointer-events:none}
+.encima .msj{background:var(--panel2);border-radius:0 0 14px 14px;padding:0 16px}
 .frenados{flex-direction:column;gap:8px;padding:4px 0 8px}
 .agregar-vista{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--panel2);padding-top:16px}
 svg.gr{width:36px;height:36px;stroke-width:1.8}
@@ -427,6 +432,8 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 .cuadro a{color:var(--texto)}
 .botones{display:flex;gap:10px;flex-wrap:wrap}
 .cu-edita{display:flex;flex-direction:column;gap:16px}
+.cu-edita>.botones{position:sticky;bottom:0;padding:10px 0;background:var(--panel)}
+.cu-edita>.botones p{width:100%}
 .cu-fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-top:1px solid var(--panel2);padding-top:16px}
 .cu-foto{flex:none;border-radius:50%}
 .cu-foto .foto{width:72px;height:72px;font-size:32px}
@@ -478,6 +485,9 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
  .teclas{margin-top:76px}
  .c-espera{margin-top:40px}
  .hoja{padding:18px 16px 0}
+ [data-prueba=hoja-estado]{min-height:48px}
+ .linea-campo.larga{flex-wrap:wrap}
+ .linea-campo.larga input{flex:1 0 100%}
  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .minis.chicas{grid-template-columns:repeat(4,minmax(0,1fr))}
  .renglon .min{width:132px}
@@ -572,7 +582,7 @@ svg.gr{width:36px;height:36px;stroke-width:1.8}
 <script nonce="mv1">
 'use strict';
 // ---- constantes
-const VERSION_APP = '1.1.0';
+const VERSION_APP = '1.2.0';
 const CERRAR_SALIDAS = true;
 const T = { LISTO: 20000, ARRANQUE: 15000, LARGA: 180000, TRABADO: 20000, PAUSA: 350, GUARDIAN: 300, RAYA: 5000, SYNC: 120000, TOQUES: 400, CANDADO: 1200, PAPAS: 600000, PAPAS_QUIETO: 180000, PAPAS_VIDEO: 60000, ABIERTO: 600000, RECARGA: 21600000 };
 if (location.hostname === 'localhost' && window.__MV_TIEMPOS) Object.assign(T, window.__MV_TIEMPOS);
@@ -990,7 +1000,22 @@ const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
 
 // ---- lo que se guarda en el aparato
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem('mv_' + k)); return v == null ? d : v; } catch (e) { return d; } };
-const guardar = (k, v) => { try { if (v == null) localStorage.removeItem('mv_' + k); else localStorage.setItem('mv_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const escribirEnLs = (k, v) => { try { if (v == null) localStorage.removeItem('mv_' + k); else localStorage.setItem('mv_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+// Sin lugar, se tira lo que se vuelve a armar solo; y si ni así entra, lo que hace falta para no mostrar algo sacado va a una copia en IndexedDB (canales, «mv_…»).
+const CON_COPIA = ['config', 'meta', 'reglas', 'palabras', 'pendientes'], enCopia = new Set();
+function guardar(k, v) {
+  let bien = escribirEnLs(k, v); if (!CON_COPIA.includes(k)) return bien;
+  ['inicio', 'vistos'].forEach(x => { if (!bien) { escribirEnLs(x, null); bien = escribirEnLs(k, v); } });
+  if (!bien) { if (k === 'reglas' || k === 'palabras') escribirEnLs(k, null); enCopia.add(k); enBd('canales', s => s.put({ i: 'mv_' + k, valor: v })); } // unas reglas viejas mostrarían lo que ya se sacó: mejor ninguna
+  else if (enCopia.delete(k)) enBd('canales', s => s.delete('mv_' + k));
+  return bien;
+}
+const limpio = (o, sirve) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, x]) => ES_VIDEO.test(k) && x && typeof x === 'object' && sirve(x)));
+const ordenarDia = x => { // las listas de un día, y las del día de antes por si el reloj del aparato va y vuelve
+  const l = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).map(([k, y]) => [k, lista(y).filter(z => Array.isArray(z) && typeof z[0] === 'string')]));
+  const r = { dia: texto(x && x.dia), listas: l(x && x.listas) }; if (x && x.antes) r.antes = { dia: texto(x.antes.dia), listas: l(x.antes.listas) }; return r;
+};
+function ordenarInicio(x) { const r = ordenarDia(x), o = x && x.otras; if (o && typeof o === 'object') r.otras = Object.fromEntries(Object.entries(o).map(([k, y]) => [k, ordenarDia(y)])); return r; }
 let config = leer('config', null); if (!config || !config.p || !config.k) config = null;
 // El nombre que se ve lo elige el papá y llega en su link (&n=): acá no va ninguna marca.
 const limpiarNombre = s => String(s || '').replace(/[^\p{L}\p{N} .-]/gu, '').trim().slice(0, 20), nombreVisible = () => config && limpiarNombre(config.n) || 'Videos';
@@ -1001,8 +1026,7 @@ function ponerNombre() {
 let meta = Object.assign({ sello: '', ult: 0, dif: 0, faltan: 0, errClave: false, anduvo: false }, leer('meta', {}));
 let reglas = ordenarReglas(leer('reglas', null));
 let palabras = leer('palabras', null); if (!palabras || !palabras.d || !palabras.d.normalizacion) palabras = null;
-let pendientes = lista(leer('pendientes', [])), vistos = leer('vistos', {}), delInicio = leer('inicio', {}), fallosG = leer('fallos', {});
-if (!delInicio.listas) delInicio = { dia: '', listas: {} };
+let pendientes = lista(leer('pendientes', [])), vistos = limpio(leer('vistos', {}), x => Number.isFinite(x.u)), delInicio = ordenarInicio(leer('inicio', {})), fallosG = limpio(leer('fallos', {}), x => typeof x.dia === 'string');
 let cuentas = leer('cuentas', null), elegida = texto(leer('cuenta', '')); cuentas = cuentas ? { h: texto(cuentas.h), d: ordenarCuentas(cuentas.d) } : { h: '', d: [] };
 const guardarMeta = () => guardar('meta', meta);
 
@@ -1047,7 +1071,9 @@ function ponerCuentas(h, d) {
 
 // ---- IndexedDB. Si no anda, todo queda en memoria y se baja en cada apertura.
 let bd = null;
+const aLoSumo = (ms, p) => Promise.race([p, new Promise(listo => setTimeout(listo, ms, null))]); // si no contesta, se sigue sin eso
 const abrirBd = () => new Promise(listo => {
+  setTimeout(listo, 3 * SEG);
   try {
     const p = indexedDB.open('mis-videos', 1);
     p.onupgradeneeded = () => { ['canales', 'cola'].forEach((s, i) => { if (!p.result.objectStoreNames.contains(s)) p.result.createObjectStore(s, { keyPath: ['i', 'n'][i] }); }); };
@@ -1087,6 +1113,7 @@ function pasaFiltro(v, c) {
   return memo.get(v.id);
 }
 function sePuede(v) {
+  v = v && videos.get(v.id);                             // con los datos de hoy: a ese video le pueden haber cambiado el título, o ya no estar
   const c = v && canales.get(v.c);
   if (!c || !F || !(hora() - meta.fresco <= 30 * DIA)) return false;    // escrito así, si falta fresco también da false
   if (prohibido(v) || !temasPrendidos.has(c.d.t) || (v.m & 2) || fallos.has(v.id)) return false;
@@ -1162,7 +1189,7 @@ function refiltrar() { // rehace en tandas cortas el resultado guardado del filt
 const temaDe = id => (reglas ? reglas.temas : []).find(t => t.id === id), iconoDeTema = id => { const t = temaDe(id); return t && IC['t-' + t.ic] ? 't-' + t.ic : 't-estrella'; };
 const temaDelVideo = v => { const c = canales.get(v.c); return c ? c.d.t : v.t || ''; };
 const nombreDeCanal = id => { const c = canales.get(id); return c ? c.d.n : ''; }, fotoDeCanal = id => { const c = canales.get(id); return c ? c.d.f : ''; };
-const canalSeVe = c => c.vs.some(sePuede);
+const canalSeVe = c => c.vs.some(sePuede), vedado = id => FABRICA.c.includes(id) || sacados.c.has(id); // vedado: un canal sacado entero
 const temasALaVista = () => (reglas ? reglas.temas : []).filter(t => { for (const c of canales.values()) if (c.d.t === t.id && canalSeVe(c)) return true; return false; });
 function hayVideos() { for (const c of canales.values()) if (canalSeVe(c)) return true; return false; }
 function completo(v) { // el video con los datos de su canal: el canal puede irse del catálogo mientras lo mira
@@ -1183,6 +1210,10 @@ function listaDe(t) {
   const suyo = de ? otras[de.slice(1)] || { dia: '', listas: {} } : delInicio; // cada cuenta tiene sus listas y las conserva todo el día
   const op = k => ({ semilla: Mezcla.hash(hoy + '|' + (config ? config.ap : '') + '|' + k + de), tema: k === 'todo' ? '' : k, largo: k === 'todo' ? LARGO_TODO : LARGO_TEMA, sePuede });
   const poner = (k, l) => { if (l && l.length) suyo.listas[k] = l; else delete suyo.listas[k]; };
+  if (!meta.sello) return Mezcla.lista(b, op(clave)); // el catálogo todavía está llegando: la lista del día se arma y se guarda cuando esté entero
+  const fue = suyo.antes;
+  if (suyo.dia !== hoy) suyo.antes = { dia: suyo.dia, listas: Object.assign({}, suyo.listas) };
+  if (suyo.dia !== hoy && fue && fue.dia === hoy) { suyo.dia = hoy; suyo.listas = fue.listas; } // el reloj se adelantó un día y volvió: las de hoy ya estaban armadas
   if (suyo.dia !== hoy) {
     // Un canal que se apagó y se volvió a prender, o que se devolvió, también entra de nuevo: primero van los que agregó un papá, y de esos el último.
     const deLink = c => c.d.z === 'a_prueba' ? 1 : 0, nuevos = Array.from(canales.values()).filter(c => c.desde && hora() - c.desde < 7 * DIA).sort((x, y) => deLink(y) - deLink(x) || y.desde - x.desde).map(c => c.i);
@@ -1215,7 +1246,7 @@ function tocarCorazon(v) {
   const si = !tieneCorazon(v.id), antes = Array.from(cola.values()).find(x => x.ev.t === 'corazon' && x.ev.id === v.id);
   const n = antes ? antes.n : nuevoN(), r = antes ? antes.r + 1 : 1; // puesto y sacado sin señal: sale uno solo, con lo último
   encolar({ n, r, t: 'corazon', id: v.id, c: v.c, ti: v.ti, nc: v.nc || nombreDeCanal(v.c), ini: hora(), si });
-  clearTimeout(tCorazon); tCorazon = setTimeout(sincronizar, 3 * SEG);
+  clearTimeout(tCorazon); tCorazon = setTimeout(() => (enVuelta || Promise.resolve()).then(sincronizar), 3 * SEG); // si hay una vuelta en camino, sale en la que sigue
 }
 let tCorazon = 0;
 
@@ -1264,15 +1295,16 @@ function hayInternet() {
 }
 
 // Nunca más de dos pedidos a la vez: uno de la sincronización y, si hace falta, uno de lo que tocó una persona.
-const turnos = { sync: 0, persona: 0, espera: [] };
+const turnos = { sync: 0, persona: 0, despedida: 0, espera: [] };
+const enViaje = () => turnos.sync + turnos.persona + turnos.despedida;
 function pedirTurno(persona) {
-  const cabe = () => turnos.sync + turnos.persona < 2 && (persona || !turnos.sync);
+  const cabe = () => enViaje() < 2 && (persona || !turnos.sync);
   return new Promise(listo => {
     const probar = () => { if (!cabe()) return false; turnos[persona ? 'persona' : 'sync']++; listo(); return true; };
     if (!probar()) { if (persona) turnos.espera.unshift(probar); else turnos.espera.push(probar); }
   });
 }
-function dejarTurno(persona) { turnos[persona ? 'persona' : 'sync']--; turnos.espera = turnos.espera.filter(p => !p()); }
+function dejarTurno(cual) { turnos[cual]--; turnos.espera = turnos.espera.filter(p => !p()); }
 
 const armarPedido = (a, datos, k) => JSON.stringify(Object.assign({ v: 1, k: k || config.k, a, ap: config ? config.ap : '' }, datos));
 async function mandar(donde, cuerpo, op) {
@@ -1291,7 +1323,7 @@ let verPrograma = '';
 async function pedir(a, datos, op) { // op: { k: otra clave, persona: true }
   op = op || {};
   await pedirTurno(op.persona);
-  try { return await mandar(config.p, armarPedido(a, datos, op.k)); } finally { dejarTurno(op.persona); }
+  try { return await mandar(config.p, armarPedido(a, datos, op.k)); } finally { dejarTurno(op.persona ? 'persona' : 'sync'); }
 }
 
 // ---- la cola de lo que hizo
@@ -1325,13 +1357,14 @@ function anotados(r, ev) {
   });
   return algo;
 }
-async function mandarCola() {
-  while (cola.size) {
+async function mandarCola(tandas, persona) {
+  for (let i = 0; cola.size && i < tandas; i++) {
     const ev = tandaDeCola(90000).map(e => Object.assign({}, e)); if (!ev.length) return true;
-    const r = await pedir('anotar', { ev }); if (!anotados(r, ev)) return r.ok ? true : r;
+    const r = await pedir('anotar', { ev }, { persona }); if (!anotados(r, ev)) return r.ok ? true : r;
   }
   return true;
 }
+const vencerCola = () => cola.forEach(x => { if (hora() - x.cuando >= 30 * DIA) desencolar(x.n); }); // recién con la hora del programa: la del aparato puede estar mal
 
 // ---- lo que saca un papá: vale desde el primer momento y se manda hasta que el programa conteste que sí
 const guardarPendientes = () => guardar('pendientes', pendientes);
@@ -1351,6 +1384,7 @@ function aReglas(p) {
   if (p.a === 'prohibir') { if (d.alcance !== 'canal') suma(reglas.prohibidos.v, d.id); if (d.alcance !== 'video') suma(reglas.prohibidos.c, d.c); }
   if (p.a === 'sacarPalabra') suma(reglas.delPapa, d.palabra);
   if (p.a === 'sacarVideos') d.videos.forEach(x => suma(reglas.prohibidos.v, x.id));
+  meta.rehacer = true; guardarMeta(); // estas reglas ya no son las del último sello: la próxima vez se piden enteras, aunque el programa haya vuelto a como estaba
   guardar('reglas', reglas);
 }
 let mandando = null;
@@ -1377,34 +1411,35 @@ async function aflojar(n, soloVideo) {
   const p = pendientes.find(x => x.datos.n === n);
   if (p && !p.salio) {
     if (soloVideo) p.datos.alcance = 'video'; else pendientes = pendientes.filter(x => x !== p);
-    guardarPendientes(); cambiaronReglas(); if (soloVideo) mandarPendientes(); return { ok: true, minutos: 2 };
+    guardarPendientes(); cambiaronReglas(); if (soloVideo) mandarPendientes(); return { ok: true, minutos: 2, llego: true };
   }
   const r = soloVideo ? await pedirComoPapa('prohibir', Object.assign({}, soloVideo, { n, alcance: 'video' })) : await pedirComoPapa('deshacer', { n });
   if (!r.ok && !(r.err === 'no-encontrado' && !soloVideo)) return r;
   if (p) { aReglas(p); pendientes = pendientes.filter(x => x !== p); guardarPendientes(); }
   if (soloVideo) aReglas({ a: 'prohibir', datos: Object.assign({}, soloVideo, { alcance: 'video' }) });
-  cambios++; await novedades();
-  return { ok: true, minutos: r.minutos || 2 };
+  cambios++; const nov = await novedades();
+  return { ok: true, minutos: r.minutos || 2, llego: nov.ok };
 }
 
 // ---- traer el catálogo, por partes y solo lo que cambió
 let enNovedades = Promise.resolve(), progreso = null;
 function novedades(todo) { return enNovedades = enNovedades.then(() => traer(todo), () => traer(todo)); }
 async function traer(todo) {
-  const vacio = !canales.size || !meta.sello, llegaron = {}; let cta = todo ? '' : cuentas.h;
-  let falta = todo || !reglas || !palabras;
+  const vacio = !canales.size || !meta.sello, llegaron = {}; if (!canales.size && meta.sello) { meta.sello = ''; guardarMeta(); } // se perdió lo guardado: hasta que esté entero no se arma la lista del día
+  let cta = todo ? '' : cuentas.h;
+  let falta = todo || !reglas || !palabras, entro = true;
   for (let parte = 0; parte < 20; parte++) {
     const marca = cambios, tengo = {};
     if (todo) Object.assign(tengo, llegaron); else canales.forEach(c => { tengo[c.i] = c.h; });
-    const r = await pedir('novedades', { sello: falta ? '' : meta.sello || '', pal: palabras ? palabras.h : '', cta, tengo });
+    const r = await pedir('novedades', { sello: falta || meta.rehacer ? '' : meta.sello || '', pal: palabras ? palabras.h : '', cta, tengo });
     if (!r.ok) return r;
     if (marca !== cambios) continue; // mientras viajaba cambió algo: esta respuesta ya es vieja
     if (Number.isFinite(r.fresco)) meta.fresco = r.fresco;
     meta.faltan = numero(r.faltan); meta.ult = hora(); meta.errClave = false;
     if (r.cuentas && Array.isArray(r.cuentas.d)) { ponerCuentas(r.cuentas.h, r.cuentas.d); cta = cuentas.h; } // se ven al cambiar de pantalla: acá no se mueve nada
     if (r.igual) { meta.sello = texto(r.sello); guardarMeta(); return r; }
-    if (r.prohibidos) { reglas = ordenarReglas(r); guardar('reglas', reglas); }
-    if (r.palabras && r.palabras.d && r.palabras.d.normalizacion) { palabras = { h: texto(r.palabras.h), d: r.palabras.d }; guardar('palabras', palabras); }
+    if (r.prohibidos) { reglas = ordenarReglas(r); entro = guardar('reglas', reglas) && entro; }
+    if (r.palabras && r.palabras.d && r.palabras.d.normalizacion) { palabras = { h: texto(r.palabras.h), d: r.palabras.d }; entro = guardar('palabras', palabras) && entro; }
     falta = todo || !reglas || !palabras;
     aplicarReglas();
     const van = r.canales && typeof r.canales === 'object' ? Object.keys(r.canales) : [];
@@ -1412,12 +1447,16 @@ async function traer(todo) {
       const x = r.canales[id] || {}, d = ordenarPaquete(id, x.d), antes = canales.get(id);
       llegaron[id] = texto(x.h); if (!d) continue;
       const reg = { i: id, h: texto(x.h), cuando: hora(), desde: antes ? antes.desde : vacio ? 0 : hora(), con: '', ok: [], d };
-      ponerCanal(reg); guardarCanal(reg);
+      ponerCanal(reg);
+      if (antes && antes.con === base + '|' + antes.h && antes.d.z === d.z && JSON.stringify(antes.d.w) === JSON.stringify(d.w)) { // cada mañana cambian las vistas de todos: si el título y las etiquetas son los mismos, vale lo que dijo el filtro
+        const mira = v => JSON.stringify([v.ti, v.et]), era = new Map(antes.vs.map(v => [v.id, mira(v)])); reg.vs.forEach(v => { if (era.get(v.id) === mira(v)) memo.set(v.id, antes.ok.has(v.id)); });
+      }
+      guardarCanal(reg);
     }
     const chau = lista(r.borrar), quedan = numero(r.quedan);
     if (todo && !quedan) canales.forEach(c => { if (!(c.i in llegaron)) chau.push(c.i); });
     chau.forEach(id => { if (canales.has(id)) { sacarCanal(id); enBd('canales', s => s.delete(id)); } });
-    if (!quedan) meta.sello = texto(r.sello);
+    if (!quedan) { meta.sello = texto(r.sello); meta.rehacer = !entro; } // si no entraron en el aparato, la próxima vez se piden otra vez
     guardarMeta(); refiltrar();
     progreso = { van: canales.size, total: canales.size + quedan }; pintarProgreso();
     cambiaronReglas(true);
@@ -1433,17 +1472,18 @@ function sincronizar() {
   if (enVuelta) return enVuelta;
   clearTimeout(tVuelta); clearTimeout(tCorazon);
   enVuelta = (async () => {
-    let bien = true;
-    const p = pendientes.length ? await mandarPendientes() : true; if (p !== true) bien = p;
-    if (bien === true || !bien.red) {
-      actualizarMiro();
-      const c = await mandarCola(); if (c !== true) bien = c;
-      if (bien === true || !bien.red) { const r = await novedades(); if (!r.ok) bien = r; }
-    }
+    let bien = true; const sumar = r => { if (r !== true && !r.ok && (bien === true || r.err === 'clave')) bien = r; };
+    // Que no salga lo que hay para mandar no frena lo que hay que traer: ahí viene lo que un papá sacó desde su teléfono.
+    if (pendientes.length) sumar(await mandarPendientes());
+    actualizarMiro(); const c = await mandarCola(1); sumar(c);
+    const r = await novedades(); sumar(r);
+    if (r.ok) vencerCola();
+    if (r.ok && config.app !== VERSION_APP && (await pedir('hola', { tipo: config.tipo || tipoDeAparato(), app: VERSION_APP })).ok) { config.app = VERSION_APP; guardar('config', config); } // se actualizó: en Ajustes se ve con cuál anda cada aparato
+    if (c === true && r.ok && cola.size) sumar(await mandarCola(99));
     if (bien !== true && bien.err === 'clave') claveMala();
-    if (meta.fresco && hora() - meta.fresco > 30 * DIA && canales.size) { Array.from(canales.keys()).forEach(sacarCanal); await enBd('canales', s => s.clear()); }
+    if (meta.fresco && hora() - meta.fresco > 30 * DIA && canales.size) { Array.from(canales.keys()).forEach(sacarCanal); await enBd('canales', s => s.delete(IDBKeyRange.bound('UC', 'UD'))); }
     if (bien === true) fallasSeguidas = 0; else fallasSeguidas++;
-    intento = { bien: bien === true, internet: bien === true || !bien.red ? true : await hayInternet() };
+    intento = { bien: !!r.ok, internet: r.ok || !r.red ? true : await hayInternet() };
   })().catch(() => { intento = intento || { bien: false, internet: true }; }).finally(() => {
     enVuelta = null; programarVuelta(); terminoVuelta();
   });
@@ -1459,7 +1499,7 @@ function claveMala() { if (!meta.errClave) { meta.errClave = true; guardarMeta()
 // Al apagarse la pantalla: primero lo que sacó un papá y después lo anotado, sin pasar los 60.000 bytes. Todo sigue guardado hasta que lo confirmen.
 function despedida() {
   if (!config) return;
-  let lugar = 60000; const sale = cuerpo => { const l = bytes(cuerpo); if (l > lugar) return null; lugar -= l; return mandar(config.p, cuerpo, { keepalive: true }); };
+  let lugar = 60000; const sale = cuerpo => { const l = bytes(cuerpo); if (l > lugar || enViaje() > 1) return null; lugar -= l; turnos.despedida++; return mandar(config.p, cuerpo, { keepalive: true }).finally(() => dejarTurno('despedida')); };
   pendientes.slice().forEach(p => { const r = sale(armarPedido(p.a, p.datos)); if (r) { p.salio = true; r.then(x => { if (x.ok) confirmar(p); }); } });
   guardarPendientes();
   const ev = tandaDeCola(lugar).map(e => Object.assign({}, e));
@@ -1478,8 +1518,10 @@ let laApi = null;
 function api() {
   if (window.YT && window.YT.Player) return Promise.resolve();
   return laApi = laApi || new Promise((listo, mal) => {
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
-    window.onYouTubeIframeAPIReady = () => listo(); s.onerror = () => { laApi = null; s.remove(); mal(); };
+    // Son dos archivos, y el segundo lo pide el primero: si falta cualquiera de los dos se borra todo, así la próxima vez se piden de nuevo.
+    const s = document.createElement('script'), noLlego = () => { clearTimeout(t); laApi = null; document.querySelectorAll('script[src^="https://www.youtube.com/"]').forEach(x => x.remove()); window.YT = window.YTConfig = undefined; mal(); };
+    const t = setTimeout(noLlego, TARDA); s.src = 'https://www.youtube.com/iframe_api';
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(t); listo(); }; s.onerror = noLlego;
     document.head.append(s);
   });
 }
@@ -1496,14 +1538,20 @@ function armar(id, segundo) {
     enablejsapi: 1, origin: location.origin, autoplay: 1, playsinline: 1, rel: 0, controls: 1, fs: 0,
     disablekb: 1, iv_load_policy: 3, hl: 'es', start: Math.floor(segundo) });
   marco.replaceChildren(f);
+  const insistir = () => setTimeout(mio(() => api().then(mio(() => armar(id, R.seg || segundo)), mio(insistir))), 2.5 * SEG); // mientras espera; cuando llega, el marco se arma de nuevo: en el mismo corte se pudo perder
   api().then(mio(() => {
     J.p = new YT.Player(f, { events: {
       onReady: mio(() => { J.listo = true; if (llamar('getPlayerState') === 1) alCambiar(1); }),
       onStateChange: mio(e => alCambiar(e.data)), onError: mio(e => alFallar(String(e.data))),
       onAutoplayBlocked: mio(() => { if (R.estado === 'cargando') { apagarVigia(); ponerEstado('toca'); } })
     } });
-  }), () => {});
+  }), mio(insistir));
 }
+function repetirPedido() { // en un corte corto el pedido se pierde y YouTube no lo repite: se le pide otra vez lo mismo, si todavía no tiene nada
+  if (R.estado !== 'cargando' || !R.v) return;
+  if (!J.listo) { vigilar(); armar(R.v.id, R.seg); } else if (llamar('getPlayerState') !== 1 && !llamar('getDuration')) llamar('loadVideoById', { videoId: R.v.id, startSeconds: Math.floor(R.seg || 0) });
+}
+addEventListener('online', repetirPedido);
 function frenar() { if (J.p && J.listo) { llamar('stopVideo'); J.parado = true; } else soltar(); }
 function pausar() { if (J.p && J.listo) llamar('pauseVideo'); else soltar(); }
 
@@ -1562,7 +1610,9 @@ function tocarOtra() {
 const aSacado = () => { guardarSegundo(); cerrarMiro('dejo'); ponerEstado('sacado'); };
 function revisarVideo() { // cambiaron las reglas
   if (!R.v || R.estado === 'nada') return;
-  if (R.estado !== 'sacado') { if (cortarYa(R.v)) aSacado(); } else if (sePuede(R.v)) { R.v = completo(videos.get(R.v.id)); ponerEstado('pausa'); }
+  const hoy = videos.get(R.v.id), c = hoy && canales.get(hoy.c);
+  if (R.estado !== 'sacado') { if (cortarYa(R.v) || c && !pasaFiltro(hoy, c)) aSacado(); } // también si lo frena el título que tiene ahora
+  else if (sePuede(R.v)) { R.v = completo(hoy); if (R.dur && R.seg / R.dur >= .95) { R.seg = 0; pintarRaya(0); } ponerEstado('pausa'); }
 }
 
 // ---- lo que avisa el reproductor
@@ -1628,10 +1678,10 @@ function moverRaya() { if (R.estado === 'andando' && R.dur) { if (!dedo) pintarR
 const vigia = { turno: 0, relojes: [] };
 function apagarVigia() { vigia.turno++; vigia.relojes.forEach(t => { clearTimeout(t); clearInterval(t); }); vigia.relojes = []; }
 function vigilar() {
-  apagarVigia(); const turno = vigia.turno, sigue = () => turno === vigia.turno && R.estado === 'cargando';
+  apagarVigia(); const turno = vigia.turno, sigue = () => turno === vigia.turno && R.estado === 'cargando'; let repetido = false;
   vigia.relojes = [
     setTimeout(async () => { if (J.listo) return; const hay = await hayInternet(); if (!sigue() || J.listo) return; if (hay) aPermiso(); else ponerEstado('sininternet'); }, T.LISTO),
-    setInterval(async () => { if (!J.listo) return; const hay = await hayInternet(); if (sigue() && !hay) ponerEstado('sininternet'); }, T.ARRANQUE),
+    setInterval(async () => { if (!J.listo) return; const hay = await hayInternet(); if (!sigue()) return; if (!hay) ponerEstado('sininternet'); else if (!repetido) { repetido = true; repetirPedido(); } }, T.ARRANQUE),
     setTimeout(() => { if (sigue()) alFallar('noarranca'); }, T.LARGA)
   ];
 }
@@ -1648,8 +1698,8 @@ function aPermiso(muchos) {
 let malSeguidos = new Map(); // los que fallaron desde el último que anduvo: id → número en la cola (o '')
 function alFallar(cod) {
   if (R.estado === 'nada' || R.estado === 'sacado' || !R.v) return;
-  if (J.retoma && ['cargando', 'toca', 'pausa'].includes(R.estado)) { // no pudo seguir por la mitad: desde el principio, sin cartel y sin contarlo como falla
-    J.retoma = false; J.rehacer = true; if (R.estado === 'pausa') R.seg = 0; else arrancar(0, 'cargar'); return;
+  if (J.retoma && cod !== 'noarranca' && ['cargando', 'toca', 'pausa'].includes(R.estado)) { // no pudo seguir por la mitad: desde el principio, sin cartel y sin contarlo como falla
+    J.retoma = false; J.rehacer = true; if (R.estado === 'pausa') { R.seg = 0; pintarRaya(0); } else arrancar(0, 'cargar'); return;
   }
   guardarSegundo(); cerrarMiro('error'); R.cod = cod; const v = R.v;
   const n = REINTENTA.includes(cod) ? anotar('fallo', v, { cod }) : '';
@@ -1682,9 +1732,9 @@ function actualizarMiro(fin) {
 function cerrarMiro(fin) { if (miro) { actualizarMiro(fin); miro = null; } }
 
 // ---- la página se oculta, o vuelve
-let ocultaDesde = 0;
+let ocultaDesde = 0, ocultadas = 0;
 function alOcultar() {
-  if (ocultaDesde) return; ocultaDesde = Date.now();
+  if (ocultaDesde) return; ocultaDesde = Date.now(); ocultadas++;
   if (VIVOS.includes(R.estado)) aPausa('cerro'); else if (R.estado === 'pausa') guardarSegundo();
   guardarAltura(); terminarBusqueda(); clearTimeout(tVuelta);
   if (papas) salirPapas();
@@ -1693,7 +1743,7 @@ function alOcultar() {
 function alVolver() {
   if (!ocultaDesde) return; const rato = Date.now() - ocultaDesde; ocultaDesde = 0;
   if (rato > T.RECARGA) return location.reload();
-  sincronizar(); if (vista.p === 'papas') cargarSolapa();
+  sincronizar(); if (vista.p === 'papas') cargarSolapa(false, true);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') alOcultar(); else if (!ventanita) alVolver(); });
 addEventListener('pagehide', alOcultar);
@@ -1839,12 +1889,33 @@ function pintarNav() {
 }
 
 // ---- ir y volver: una sola página, y el botón "atrás" de Android vuelve a la pantalla de antes
-const nuevaVista = (p, id) => ({ p, id: id || '', y: 0, q: '', m: 0, n: nuevoN() });
-function guardarAltura() { const st = history.state; if (st && st.n === vista.n) history.replaceState(Object.assign({}, st, { y: scrollY, m: mostrados, q: busq.q }), ''); }
+const nuevaVista = (p, id) => ({ p, id: id || '', y: 0, q: '', m: 0, n: nuevoN(), t: p === 'inicio' ? tema : '' }); // t: el tema elegido
+function guardarAltura() { // también el tema, lo corrido de cada banda y al lado de qué tarjeta estaba, por si al volver la pantalla tiene otro ancho
+  const st = history.state; if (!st || st.n !== vista.n) return;
+  vista = Object.assign({}, st, { y: scrollY, m: mostrados, q: busq.q, t: st.p === 'inicio' ? tema : '', w: innerWidth, pa: conPapas(), a: ancla(), f: bandas().map(corridaDe), s: sigue.scrollTop }); history.replaceState(vista, '');
+}
+const enPantalla = q => { const s = seccion(actual); return s && s !== secVideo ? Array.from(s.querySelectorAll(q)) : []; };
+const puestos = () => enPantalla('[data-ranura],[data-prueba=canal]'), bandas = () => enPantalla('.tira .corre'), deQuien = e => e.ranura ? e.ranura.v ? e.ranura.v.id : '' : e.dataset.c;
+function ancla() { // la tarjeta que tocó o, si no, la primera que se ve entera: cuál es y a qué altura. Arriba de todo, ninguna: ahí se queda
+  const l = puestos(), r = e => e.getBoundingClientRect(), seVeE = e => r(e).bottom > 110 && r(e).top < innerHeight - 90, a = document.activeElement, mia = a && l.find(e => e.contains(a));
+  const e = mia && seVeE(mia) ? mia : scrollY ? l.find(x => r(x).top > 60 && seVeE(x)) || l.find(seVeE) : null; return e ? { i: l.indexOf(e), id: deQuien(e), d: Math.round(r(e).top), y: scrollY } : null;
+}
+function ponerAncla(a) { // con otro ancho las tarjetas miden distinto: se busca la misma y se la deja a la misma altura
+  if (!a) return; const l = puestos(), e = l[a.i] && deQuien(l[a.i]) === a.id ? l[a.i] : l.find(x => deQuien(x) === a.id) || l[a.i]; if (!e) return;
+  const r = e.getBoundingClientRect(); if (!a.y && r.top >= 0 && r.bottom <= innerHeight - 60) return; // estaba arriba de todo y se sigue viendo
+  scrollTo(0, scrollY + r.top - Math.max(Math.min(a.d, innerHeight - r.height - 90), 72));
+}
+function volverA(st) { scrollTo(0, st.y || 0); if (st.w && (st.w !== innerWidth || 'pa' in st && st.pa !== conPapas())) ponerAncla(st.a); } // con «Sacar» abajo, las tarjetas también miden distinto
+// Las filas de «Tú» se cuentan en tarjetas y no en puntos: al girar, la tarjeta cambia de ancho y tiene que quedar la misma.
+const pasoDe = f => f.children[1] && f.children[1].offsetLeft - f.children[0].offsetLeft || 1, corridaDe = f => f.scrollLeft / pasoDe(f), correrFila = (f, n) => { f.scrollLeft = (n || 0) * pasoDe(f); };
+let fija = null, tFija = 0; // lo mismo, para cuando gira el aparato con la pantalla a la vista
+const fijar = () => { if (!fija || fija.w !== innerWidth || fija.y !== scrollY) fija = { w: innerWidth, y: scrollY, a: ancla() }; }, fijarYa = () => { clearTimeout(tFija); tFija = setTimeout(fijar, 150); };
+addEventListener('scroll', fijarYa, { passive: true });
+addEventListener('resize', () => { bandas().forEach(f => correrFila(f, f.va)); if (!fija || fija.w === innerWidth) return; ponerAncla(fija.a); fija.w = innerWidth; fija.y = scrollY; fijarYa(); });
 let yendo = false; // un "atrás" por vez, aunque toquen dos veces
 function atras() { if (yendo) return; yendo = true; setTimeout(() => { yendo = false; }, SEG); history.back(); }
 let lugares = {}; // de cada solapa, hasta dónde había bajado y cuántos iban: con la barra vuelve ahí, igual que con la flecha
-function guardarLugar() { if (!vista.id && NAV.slice(0, 3).some(x => x[0] === vista.p) && actual === 'pantalla-' + vista.p) lugares[vista.p] = { y: scrollY, m: mostrados }; }
+function guardarLugar() { if (!vista.id && NAV.slice(0, 3).some(x => x[0] === vista.p) && actual === 'pantalla-' + vista.p) lugares[vista.p] = { y: scrollY, m: mostrados, w: innerWidth, pa: conPapas(), a: ancla() }; }
 function ir(p, id, op) { // op: { reemplazar, arranca, barra }
   op = op || {}; const st = nuevaVista(p, id), ahi = op.barra && lugares[p]; if (ahi) { Object.assign(st, ahi); op = { volver: true }; }
   if (op.reemplazar) { if (history.state && history.state.primera) st.primera = true; history.replaceState(st, ''); } else { guardarAltura(); history.pushState(st, ''); }
@@ -1859,14 +1930,20 @@ function ruta(st, op) {
   if (vista.p === 'buscar' && st.p !== 'buscar') clearTimeout(busq.t), terminarBusqueda(op.arranca || st.p === 'canal');
   if (!PINTAR[st.p] || st.p === 'papas' && !conPapas() || op.inicial && ['clave', 'link-viejo'].includes(st.p)) { const era = st; st = nuevaVista(enTelefonoDePapas() ? 'papas' : 'inicio'); if (era.primera) st.primera = true; history.replaceState(st, ''); }
   guardarLugar(); if (actual === 'pantalla-video') guardarSegundo(); // antes de dibujar lo que sigue, así su raya ya sale bien
-  vista = st; PINTAR[st.p](st, op);
-  scrollTo(0, op.volver || op.inicial ? st.y || 0 : 0);
+  if (st.p === 'inicio' && op.volver && typeof st.t === 'string') tema = st.t;
+  if (st.p === 'inicio' && op.inicial && (st.t || st.y)) { st = Object.assign({}, st, { t: '', y: 0, m: 0, a: null }); history.replaceState(st, ''); } // al abrir la app vuelve a «Todo», y desde arriba
+  vista = st; PINTAR[st.p](st, op); if (vista !== st) return; // eso ya no está y se fue a otra
+  if (op.volver || op.inicial) { if (Array.isArray(st.f)) bandas().forEach((x, i) => correrFila(x, st.f[i])); volverA(st); } else scrollTo(0, 0);
+  fija = null; fijarYa();
 }
 addEventListener('popstate', e => {
-  const st = e.state && e.state.p ? e.state : nuevaVista('inicio');
   if (hoja) quitarHoja();
-  yendo = false; if (!config || link && link.pantalla) return despuesDelLink();
-  if (st.n !== vista.n || st.p === 'papas' && !conPapas()) ruta(st, { volver: true });
+  if (!e.state && location.hash.length > 1) { vista = Object.assign({}, vista, { doble: true }); history.replaceState(vista, ''); return; } // no es un "atrás": pegaron un link arriba, y de eso se ocupa hashchange
+  const st = e.state && e.state.p ? e.state : nuevaVista('inicio'), deLink = !!link && !!link.pantalla;
+  yendo = false; if (!config || deLink && ['bienvenida', 'clave', 'instalar', 'samsung'].includes(actual)) return despuesDelLink();
+  if (!deLink && vista.doble && !st.doble && st.n === vista.n && !st.primera) { vista = st; return history.back(); } // ese link dejó la misma pantalla dos veces: un solo "atrás" alcanza
+  if (deLink) link = null; // el link no anduvo y prefirió volver
+  if (deLink || st.n !== vista.n || st.p === 'papas' && !conPapas()) ruta(st, { volver: true });
   const f = despues; despues = null; if (f) f();
 });
 
@@ -1895,11 +1972,12 @@ function ranura(v, tipo, op) { // el lugar de un video: si no se puede ver, qued
   else e = el('div', { cl: (tipo === 'sug' ? 'sug' : claseDe(tipo, op)) + ' hueco', p: 'hueco' }, el('span', { cl: 'abrir' }, min(v, { hueco: true, tema: op.tema }), letrasDe(tipo, '\u00a0', el('span', { cl: 'nc' }, '\u00a0'))));
   e.ranura = { v, tipo, op }; e.dataset.ranura = ''; return e;
 }
-const liso = () => el('div', { cl: 'hueco', p: 'hueco' }, el('span', { cl: 'min' }));
-function repasar() { // con la pantalla a la vista no entra ni sale nada: lo que ya no se puede ver pasa a ser un hueco, y al revés
+const liso = tipo => el('div', { cl: 'tarjeta ' + tipo + ' hueco', p: 'hueco' }, el('span', { cl: 'abrir' }, el('span', { cl: 'min' }), letrasDe(tipo, '\u00a0', el('span', { cl: 'nc' }, '\u00a0')))); // con el lugar de las letras: cuando ahí haya un video, nada se corre
+function repasar() { // con la pantalla a la vista no entra ni sale nada: lo que ya no se puede ver pasa a ser un hueco, y al revés. Un título que cambió, se lee como es ahora
   const s = seccion(actual); if (!s) return;
-  s.querySelectorAll('[data-ranura]').forEach(e => { const x = e.ranura, hueco = e.dataset.prueba === 'hueco'; if (!!(x.v && sePuede(x.v)) === hueco) e.replaceWith(ranura(x.v, x.tipo, x.op)); });
+  s.querySelectorAll('[data-ranura]').forEach(e => { const x = e.ranura, hueco = e.dataset.prueba === 'hueco', si = !!(x.v && sePuede(x.v)); if (si === hueco || si && videos.get(x.v.id).ti !== x.v.ti) e.replaceWith(ranura(x.v && Object.assign({}, x.v, videos.get(x.v.id)), x.tipo, x.op)); });
   QT('canal', s).forEach(b => { const c = canales.get(b.dataset.c), si = !!c && canalSeVe(c); if (b.disabled === si) { b.disabled = !si; b.replaceChildren(...caraDeCanal(b.dataset.c, si)); } });
+  if (actual === 'pantalla-canal') { const c = canales.get(vista.id), si = !!c && canalSeVe(c); s.querySelectorAll('.ficha .foto, .ficha .datos').forEach(x => { x.style.visibility = si ? '' : 'hidden'; }); } // ni la foto, ni el nombre, ni el usuario
   if (actual === 'pantalla-papas') repasarZona();
   pintarBotones();
 }
@@ -1921,27 +1999,39 @@ function grillaConMas(l, ver, alCambiarVer, op) { // l = [[video, tema]]: de a 2
 // ---- inicio: los temas arriba, fijos, y la grilla
 const ULTIMO = '*ultimo', CORAZON = '*corazon'; // las dos listas propias, al lado de los temas
 const losCorazones = () => corazones().map(x => videos.get(x.id)).filter(sePuede), loUltimo = () => ultimos().filter(sePuede);
-const conTema = l => l.map(v => [v, temaDelVideo(v)]), vacia = () => el('div', { cl: 'grilla', p: 'grilla' }, liso(), liso(), liso());
-const masLargo = l => l.concat(conTema(conOtros(l.map(x => x[0]), 'mas ' + tema, MUCHOS, tema).slice(l.length))); // detrás de la lista del día, para que pueda bajar mucho más
+const conTema = l => l.map(v => [v, temaDelVideo(v)]), vacia = () => el('div', { cl: 'grilla', p: 'grilla' }, liso('grande'), liso('grande'), liso('grande'));
+const restos = new Map(); // lo de atrás de la lista del día, para que pueda bajar mucho más: por día, cuenta y tema. Queda quieto; solo se cambia, en su lugar, el que ya no se puede
+function masLargo(l) {
+  const k = dia(hora()) + colaDeCuenta() + '|' + tema, ya = new Set(l.map(x => x[0] && x[0].id)), largo = MUCHOS - l.length, nuevos = () => conOtros(l.map(x => x[0]), 'mas ' + tema, MUCHOS, tema).slice(l.length).map(v => v.id);
+  const malo = id => { const v = videos.get(id); return !v || ya.has(id) || seSabe(v) && !sePuede(v); }; let r = restos.get(k);
+  if (!r) r = nuevos();
+  else if (r.length < largo || r.some(malo)) { const estan = new Set(r), cola = nuevos().filter(id => !estan.has(id)); r = r.map(id => malo(id) ? cola.shift() || id : id).filter(id => videos.has(id) && !ya.has(id)).concat(cola).slice(0, largo); }
+  if (meta.sello) restos.set(k, r); // con el catálogo a medias todavía no se guarda
+  return l.concat(conTema(r.map(id => Object.assign({}, videos.get(id), { otro: true }))));
+}
 let corridas = {}; // cuánto se deslizó cada fila (la de temas, la de canales y las de «Tú»): al volver sigue igual
-function recordarFila(fila, clave) { fila.scrollLeft = corridas[clave] || 0; fila.addEventListener('scroll', () => { if (fila.isConnected) corridas[clave] = fila.scrollLeft; }, { passive: true }); }
+function recordarFila(fila, clave, deATarjetas) {
+  if (deATarjetas) correrFila(fila, fila.va = corridas[clave]); else fila.scrollLeft = corridas[clave] || 0;
+  fila.addEventListener('scroll', () => { if (fila.isConnected) corridas[clave] = fila.va = deATarjetas ? corridaDe(fila) : fila.scrollLeft; }, { passive: true });
+}
 function pintarInicio(st, op) {
   if (faltaCatalogo()) return;
   const temas = temasALaVista(); if (tema && tema !== ULTIMO && tema !== CORAZON && !temas.some(t => t.id === tema)) tema = '';
-  mostrados = op.volver && st.m ? st.m : TANDA;
+  mostrados = (op.volver || op.inicial) && st.m ? st.m : TANDA;
   const lugar = el('div', {}), armarGrilla = () => {
     const l = tema === ULTIMO ? conTema(conOtros(loUltimo(), 'ultimo', ALGUNOS)) : tema === CORAZON ? conTema(conOtros(losCorazones(), 'corazon', ALGUNOS)) : masLargo(listaDe(tema).map(x => [videos.get(x[0]), x[1]]));
     lugar.replaceChildren(...l.length ? grillaConMas(l, mostrados, n => { mostrados = n; }) : [vacia()]);
   };
   const boton = (id, icono, palabra) => el('button', { cl: 'tema', p: 'tema-' + (id.replace('*', '') || 'todo'), 'aria-pressed': String(tema === id), toca: ev => {
-    tema = id; mostrados = TANDA; Array.from(fila.children).forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); armarGrilla(); scrollTo(0, 0);
+    if (id && id !== ULTIMO && id !== CORAZON && !temasALaVista().some(t => t.id === id)) { tema = ''; return ir('inicio', '', { reemplazar: true }); } // lo apagaron con la pantalla a la vista
+    tema = id; mostrados = TANDA; Array.from(fila.children).forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); armarGrilla(); scrollTo(0, 0); guardarAltura();
   } }, icono && PARECIDO.dibujosEnTemas ? ic(icono) : null, palabra);
   const fila = el('div', { cl: 'temas corre', p: 'temas' }, boton('', '', DICE.todos), temas.map(t => boton(t.id, iconoDeTema(t.id), t.n)), boton(ULTIMO, 'reloj', DICE.vistos), boton(CORAZON, 'gusta', DICE.gusta));
   armarGrilla(); mostrar('pantalla-inicio', fila, lugar);
   recordarFila(fila, 'temas'); const b = fila.querySelector('[aria-pressed=true]'); if (b.offsetLeft < fila.scrollLeft || b.offsetLeft + b.offsetWidth > fila.scrollLeft + fila.clientWidth) fila.scrollLeft = b.offsetLeft - 20;
 }
 function banda(p, icono, palabra, vs, alTocar) {
-  return el('div', { cl: 'tira', p }, el('button', { toca: alTocar }, ic(icono), el('span', { cl: 'dice' }, palabra), el('span', { cl: 'ver' }, DICE.verTodo)), el('div', { cl: 'corre' }, vs.map(v => ranura(v, 'banda')), Array.from({ length: Math.max(0, 5 - vs.length) }, liso)));
+  return el('div', { cl: 'tira', p }, el('button', { toca: alTocar }, ic(icono), el('span', { cl: 'dice' }, palabra), el('span', { cl: 'ver' }, DICE.verTodo)), el('div', { cl: 'corre' }, vs.map(v => ranura(v, 'banda')), Array.from({ length: Math.max(0, 5 - vs.length) }, () => liso('banda'))));
 }
 
 // ---- los canales, un canal y los corazones
@@ -1949,7 +2039,7 @@ function pintarCanales(st, op) { // arriba, todos los canales; abajo, lo más nu
   if (faltaCatalogo()) return;
   const todos = Array.from(canales.values()).filter(canalSeVe).sort((a, b) => a.d.n.localeCompare(b.d.n, 'es'));
   if (st.id !== 'todos') {
-    mostrados = op.volver && st.m ? st.m : TANDA;
+    mostrados = (op.volver || op.inicial) && st.m ? st.m : TANDA;
     const nuevos = todos.map(c => c.vs.slice().sort((a, b) => b.dia - a.dia).find(sePuede)).sort((a, b) => b.dia - a.dia); // se para en el primero que se puede: con el filtro sin hacer, mirarlos todos traba. Si empatan, queda el orden por nombre
     const fila = el('div', { cl: 'corre', p: 'fila-canales' }, todos.map(c => botonCanal(c.i)));
     mostrar('pantalla-canales', el('div', { cl: 'sus' }, fila, el('button', { cl: 'sus-todos', p: 'canales-todos', toca: () => ir('canales', 'todos') }, DICE.todos)), grillaConMas(nuevos.map(v => [v, temaDelVideo(v)]), mostrados, n => { mostrados = n; }));
@@ -1962,7 +2052,7 @@ function volver() { if (history.length > 1 && history.state && !history.state.pr
 function pintarCanal(st, op) {
   if (faltaCatalogo()) return;
   const c = canales.get(st.id); if (!c || !canalSeVe(c)) return ir('inicio', '', { reemplazar: true });
-  mostrados = op.volver && st.m ? st.m : TANDA;
+  mostrados = (op.volver || op.inicial) && st.m ? st.m : TANDA;
   mostrar('pantalla-canal', el('div', { cl: 'ficha' }, botonVolver(), foto(c.d.f, c.i), el('div', { cl: 'datos' }, el('h1', { p: 'canal-nombre' }, c.d.n), c.d.u ? el('p', { cl: 'gris', p: 'canal-usuario' }, '@' + c.d.u.replace(/^@/, '')) : null)),
     grillaConMas(c.vs.filter(sePuede).sort((a, b) => b.dia - a.dia).map(v => [v, c.d.t]), mostrados, n => { mostrados = n; }, { sinCanal: true }));
 }
@@ -1970,50 +2060,64 @@ function pintarTu(st, op) { // la cuenta elegida, lo que miró y los corazones; 
   if (faltaCatalogo()) return;
   const listas = { historial: ['banda-ultimo', 'reloj', DICE.historial, conOtros(loUltimo(), 'ultimo', ALGUNOS)], corazon: ['banda-corazon', 'gusta', DICE.gustan, conOtros(losCorazones(), 'corazon', ALGUNOS)] }, x = listas[st.id], c = cuentaActual();
   if (x) {
-    mostrados = op.volver && st.m ? st.m : TANDA;
+    mostrados = (op.volver || op.inicial) && st.m ? st.m : TANDA;
     return mostrar('pantalla-corazon', el('div', { cl: 'ficha entera' }, botonVolver(), ic(x[1]), el('h1', { p: 'tu-lista' }, x[2])), x[3].length ? grillaConMas(conTema(x[3]), mostrados, n => { mostrados = n; }) : vacia());
   }
   mostrar('pantalla-corazon', el('div', { cl: 'perfil', p: 'perfil' }, retrato(c), el('div', { cl: 'datos' }, el('h1', { p: 'perfil-nombre' }, c ? c.n : DICE.tu), c && c.s ? el('p', { cl: 'gris', p: 'perfil-renglon' }, c.s) : null),
     cuentas.d.length > 1 ? el('button', { cl: 'cambiar', p: 'cambiar-cuenta', toca: abrirCuentas }, ic('personas'), 'Cambiar de cuenta') : null),
     Object.keys(listas).map(k => banda(...listas[k].slice(0, 3), listas[k][3].slice(0, 24), () => ir('corazon', k))));
-  Object.keys(listas).forEach(k => recordarFila(Q(listas[k][0]).querySelector('.corre'), k));
+  Object.keys(listas).forEach(k => recordarFila(Q(listas[k][0]).querySelector('.corre'), k, true));
 }
 
 // ---- buscar, solo adentro de lo guardado
 // El teclado sale solo si se lo pide adentro del mismo toque: por eso se llama desde la lupa y no al dibujar la pantalla.
 function escribirYa() { const c = Q('buscar-campo'); if (!c) return; c.focus({ preventScroll: true }); c.setSelectionRange(c.value.length, c.value.length); }
-const busq = { q: '', hecha: '', reg: null, larga: null, t: 0, t5: 0 }; // larga: lo que había escrito antes de empezar a borrar letra por letra
+const busq = { q: '', hecha: '', reg: null, larga: null, st: null, t: 0, t5: 0, tF: 0 }; // larga: lo que había escrito antes de empezar a borrar letra por letra; st: a dónde volver cuando estén los resultados
 function pintarBuscar(st, op) {
   if (faltaCatalogo()) return;
-  if ((op.volver || op.inicial) && st.q && !busq.q) busq.q = st.q;
+  busq.st = op.volver || op.inicial ? st : null;
+  if (busq.st && (st.q || '') !== busq.q) { busq.q = st.q || ''; if (op.volver) { busq.hecha = Mezcla.limpiar(busq.q); busq.reg = busq.larga = null; } } // cada pantalla con lo que tenía escrito; esa búsqueda ya se anotó
   const campo = el('input', { p: 'buscar-campo', type: 'search', enterkeyhint: 'search', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Buscar', placeholder: 'Buscar en ' + nombreVisible(), maxlength: 80 }); campo.value = busq.q;
   const salida = el('div', {}), borrar = el('button', { cl: 'volver cruz', p: 'buscar-borrar', 'aria-label': 'Borrar', toca: () => { campo.value = ''; escribir(); scrollTo(0, 0); escribirYa(); } }, ic('cruz'));
   const escribir = () => {
-    clearTimeout(busq.t); clearTimeout(busq.t5); busq.q = campo.value; borrar.disabled = !busq.q;
+    clearTimeout(busq.t); clearTimeout(busq.t5); clearTimeout(busq.tF); busq.st = null; busq.q = campo.value; borrar.disabled = !busq.q;
     if (Mezcla.limpiar(busq.q).length < 2) { terminarBusqueda(); busq.reg = null; resultados(salida); } else busq.t = setTimeout(() => resultados(salida), 400); // seguir escribiendo no termina la búsqueda; borrar todo, sí
   };
   borrar.disabled = !busq.q;
   campo.addEventListener('input', escribir);
   campo.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); clearTimeout(busq.t); resultados(salida); campo.blur(); });
-  salida.addEventListener('touchmove', () => campo.blur(), { passive: true }); // al deslizar los videos, el teclado se va
+  salida.addEventListener('touchmove', () => { busq.st = null; campo.blur(); }, { passive: true }); // al deslizar los videos, el teclado se va; y si ya bajó solo, no se lo mueve
   mostrar('pantalla-buscar', el('div', { cl: 'campo' }, botonVolver(), el('label', {}, campo), borrar), salida); // la cruz queda adentro del campo, a la derecha
   resultados(salida);
 }
+const HALLADOS = 60; // los que muestra una búsqueda
+const seSabe = v => { const c = canales.get(v.c); return !c || !F || c.con === base + '|' + c.h || memo.has(v.id); }; // el filtro ya lo miró
+function deAPoco(l, sigue) { // con las palabras recién cambiadas hay miles sin mirar: en tandas cortas, así la pantalla no se queda dura, y hasta tener los que se muestran
+  let i = 0, bien = 0; const tanda = () => { const fin = Date.now() + 12; while (i < l.length && bien < HALLADOS) { if (Date.now() > fin) { busq.tF = setTimeout(tanda, 0); return; } const v = l[i++]; if (!seSabe(v)) pasaFiltro(v, canales.get(v.c)); if (sePuede(v)) bien++; } sigue(); };
+  busq.tF = setTimeout(tanda, 0);
+}
 function resultados(salida) {
   const q = Mezcla.limpiar(busq.q), temas = () => el('div', { cl: 'temas-grandes' }, temasALaVista().map(t => el('button', { p: 'buscar-tema', 'data-t': t.id, toca: () => { tema = t.id; ir('inicio'); } }, ic(iconoDeTema(t.id)), t.n)));
-  clearTimeout(busq.t5);
+  clearTimeout(busq.t5); clearTimeout(busq.tF);
   const otros = (l, t) => { const o = conOtros(l, 'buscar', TANDA, t).slice(l.length); return o.length ? el('div', { cl: 'grilla arriba', p: 'buscar-otros' }, o.map((v, i) => ranura(v, 'grande', { tarde: i >= 12 }))) : null; }; // nunca queda sin videos
-  if (q.length < 2) { busq.hecha = ''; salida.replaceChildren(...[temas(), otros([])].filter(Boolean)); return; }
-  const r = Mezcla.buscar(laMezcla(), busq.q, sePuede, 60), hay = r.videos.length || r.canales.length;
+  if (q.length < 2) { if (busq.hecha) scrollTo(0, 0); busq.hecha = ''; busq.st = null; salida.replaceChildren(...[temas(), otros([])].filter(Boolean)); return; }
+  let van = 0; const faltan = [], r = Mezcla.buscar(laMezcla(), busq.q, (v, delCanal) => { // vienen en orden: con los primeros 60 alcanza. delCanal: está viendo si ese canal tiene alguno, y para en el primero
+    if (delCanal !== undefined) return sePuede(v); if (seSabe(v)) return sePuede(v) && !!++van;
+    if (van < HALLADOS) faltan.push(v); return false;
+  }, HALLADOS), hay = r.videos.length || r.canales.length;
+  if (faltan.length) { if (!salida.childElementCount) salida.append(otros([]) || ''); return deAPoco(faltan, () => { if (salida.isConnected) resultados(salida); }); } // mientras tanto, otros: vacía no queda
   if (busq.hecha !== q) {
     const era = busq.reg; busq.larga = era && !era.r && Mezcla.limpiar(era.q).startsWith(q) ? busq.larga || era : null;
-    busq.hecha = q; busq.reg = conPapas() ? null : { n: nuevoN(), r: 0, q: busq.q.trim(), ini: hora(), hay: r.total || r.canales.length, toco: false };
+    scrollTo(0, 0); busq.hecha = q; busq.reg = conPapas() ? null : { n: nuevoN(), r: 0, q: busq.q.trim(), ini: hora(), hay: r.total || r.canales.length, toco: false };
   }
   busq.t5 = setTimeout(mandarBusqueda, 5 * SEG);
+  const vuelve = busq.st; busq.st = null;
   if (!hay) return salida.replaceChildren(otros([]) || el('div', { cl: 'nada', p: 'buscar-nada' }, lupaVacia(), 'No hay')); // no estaba lo que escribió: se le ofrecen otros
-  salida.replaceChildren(...[r.canales.length ? el('div', { cl: 'canales', p: 'buscar-canales' }, r.canales.map(c => botonCanal(c.id))) : null,
+  const pone = QT('canal', salida).map(e => e.dataset.c).concat(Array.from(salida.querySelectorAll('[data-prueba="buscar-videos"] [data-ranura]'), e => e.dataset.id)).join();
+  if (pone !== r.canales.concat(r.videos).map(x => x.id).join()) salida.replaceChildren(...[r.canales.length ? el('div', { cl: 'canales', p: 'buscar-canales' }, r.canales.map(c => botonCanal(c.id))) : null,
     r.videos.length ? el('div', { cl: 'grilla arriba', p: 'buscar-videos' }, r.videos.map((v, i) => ranura(v, 'grande', { tarde: i >= 12 }))) : null,
     otros(r.videos, r.videos.length ? temaDelVideo(r.videos[0]) : '')].filter(Boolean));
+  if (vuelve) volverA(vuelve);
 }
 function mandarBusqueda(toco) { // una sola vez por búsqueda terminada; si después abre algo, se corrige la misma
   const b = busq.reg; toco = toco === true; if (!b || conPapas() || b.r && (!toco || b.toco)) return;
@@ -2043,6 +2147,10 @@ function pintarBotones() {
   bOtra.disabled = !R.v || ['nada', 'cargando', 'toca', 'sacado'].includes(e) || errorSinVuelta();
   const si = !!R.v && tieneCorazon(R.v.id); cara(bCorazon, si ? 's' : 'n', ic('gusta', si ? 'lleno' : ''), palabraDe(DICE.gusta)); bCorazon.setAttribute('aria-pressed', String(si)); bCorazon.disabled = !R.v || e === 'nada' || e === 'sacado';
   bGrande.disabled = e === 'nada' || e === 'sacado' || errorSinVuelta();
+  // Si lo sacaron no queda ni el título, ni el canal. Los lugares no se mueven.
+  const h = Q('titulo', vtitulo), t = R.v && e !== 'sacado' ? R.v.ti : '', b = Q('video-canal', vtitulo); if (h && h.textContent !== t) { h.style.minHeight = t ? '' : h.offsetHeight + 'px'; h.textContent = t; }
+  const g = vtitulo.querySelector('.nc'); if (g) g.style.visibility = R.v && (e === 'sacado' || prohibido(R.v)) ? 'hidden' : '';
+  if (b) { const c = R.v && canales.get(R.v.c); b.style.visibility = R.v && (prohibido(R.v) || e === 'sacado' && !(c && canalSeVe(c))) ? 'hidden' : ''; }
   let s = Q('boton-sacar', vbotones);
   if (!conPapas()) { if (s) s.remove(); } else { if (!s) { s = el('button', { cl: 'vsacar', p: 'boton-sacar', 'aria-label': 'Sacar', toca: () => { if (R.v) sacarVideo(R.v); } }, ic('sacar'), palabraDe('Sacar')); bGrande.before(s); } s.disabled = !R.v || prohibido(R.v); }
 }
@@ -2060,14 +2168,14 @@ const suDedo = e => { if (!dedo || e.pointerId !== dedo.id) return false; if (ra
 [raya, gRaya].forEach(r => {
   [['role', 'slider'], ['aria-label', 'Por dónde va'], ['aria-valuemin', 0], ['aria-valuemax', 100], ['aria-valuenow', 0]].forEach(x => r.setAttribute(...x));
   r.addEventListener('pointerdown', e => {
-    if (dedo || !e.isPrimary || !rayaAnda() || Math.abs(Date.now() - cambio) < T.TOQUES) return;
+    if (dedo || !rayaAnda() || Math.abs(Date.now() - cambio) < T.TOQUES) return;
     dedo = { id: e.pointerId, v: R.v, r, x: e.clientX, y: e.clientY }; try { r.setPointerCapture(e.pointerId); } catch (x) { /* ya lo soltó */ } pintarRaya(parteDe(e));
   });
   r.addEventListener('pointermove', e => { if (suDedo(e)) pintarRaya(parteDe(e)); });
   r.addEventListener('pointerup', e => { if (suDedo(e)) { const p = parteDe(e); dedo = null; irA(p); } });
   r.addEventListener('pointercancel', e => { if (dedo && e.pointerId === dedo.id) soltarRaya(); });
   r.addEventListener('touchmove', e => { // sin esto, al soltar en movimiento Chrome se traga el toque que sigue, y Pausa no responde. Para arriba o para abajo, la página se sigue deslizando
-    const t = e.touches[0]; if (dedo && e.cancelable && (r === gRaya || Math.abs(t.clientX - dedo.x) > Math.abs(t.clientY - dedo.y))) e.preventDefault();
+    const t = e.targetTouches[0]; if (dedo && e.cancelable && (r === gRaya || Math.abs(t.clientX - dedo.x) > Math.abs(t.clientY - dedo.y))) e.preventDefault();
   }, { passive: false });
 });
 document.addEventListener('fullscreenchange', () => { cambio = Date.now(); }); // agrandar y achicar también cambian lo que hay abajo del dedo
@@ -2075,10 +2183,10 @@ function pintarVideo(st, op) {
   if (faltaCatalogo()) return;
   const v = completo(videos.get(st.id)), id = st.id, a = Mezcla.abajoDe(laMezcla(), v || { id, c: '', ti: '', dia: 0 }, { semilla: Mezcla.hash(dia(hora()) + '|' + id + colaDeCuenta()), tema: v ? v.t : '', sePuede });
   const sacado = !v || !sePuede(v);
-  vtitulo.replaceChildren(botonVolver(), v && !prohibido(v) ? el('button', { cl: 'vcanal', p: 'video-canal', 'data-c': v.c, 'aria-label': v.nc, toca: () => { const c = canales.get(v.c); if (c && canalSeVe(c)) ir('canal', v.c); } }, foto(v.f, v.c)) : '', el('div', { cl: 'vletras' }, el('h1', { p: 'titulo' }, sacado ? '' : v.ti), sacado ? null : gris(v)));
+  vtitulo.replaceChildren(botonVolver(), v ? el('button', { cl: 'vcanal', p: 'video-canal', 'data-c': v.c, 'aria-label': v.nc, toca: () => { const c = canales.get(v.c); if (c && canalSeVe(c)) ir('canal', v.c); } }, foto(v.f, v.c)) : '', el('div', { cl: 'vletras' }, el('h1', { p: 'titulo' }, sacado ? '' : v.ti), v ? gris(v) : null));
   sigue.classList.toggle('grande', PARECIDO.listaGrande); sigue.replaceChildren(...[a.canal, a.tema, a.otra].flat().map((x, i) => ranura(x, 'fila', { tarde: i >= 4 }))); // sin encabezados: son una sola lista
   const nota = secVideo.querySelector('.prueba'); if (nota) nota.remove();
-  R.sigue = [a.canal, a.tema, a.otra]; mostrar('pantalla-video'); sigue.scrollTop = 0;
+  R.sigue = [a.canal, a.tema, a.otra]; mostrar('pantalla-video'); sigue.scrollTop = (op.volver || op.inicial) && st.s || 0;
   if (op.arranca && !sacado) ponerVideo(v); else restaurarVideo(v);
 }
 function tresSugeridos() { // el primero de cada grupo; si un grupo quedó vacío, completan los otros
@@ -2089,15 +2197,16 @@ function tresSugeridos() { // el primero de cada grupo; si un grupo quedó vací
 function sugerido(v) { return el('button', { cl: 'sug', p: 'propia-sugerido', 'data-id': v.id, 'aria-label': v.ti, toca: () => { if (Math.abs(Date.now() - R.aparecio) >= T.TOQUES) tocarVideo(v); } }, min(v), el('span', { cl: 'tt' }, v.ti)); }
 function pintarPropia() {
   const e = R.estado, tres = () => el('div', { cl: 'p-tres' }, tresSugeridos().map(v => ranura(v, 'sug')));
-  const negro = (p, icono, palabra, toca) => el('button', { cl: 'negro', p, 'aria-label': palabra, toca }, ic(icono));
+  const aTiempo = f => () => { if (Math.abs(Date.now() - R.aparecio) >= T.TOQUES) f(); }; // recién apareció: ese toque era para lo de antes
+  const negro = (p, icono, palabra, toca) => el('button', { cl: 'negro', p, 'aria-label': palabra, toca: aTiempo(toca) }, ic(icono));
   propia.replaceChildren(); R.aparecio = Date.now(); if (!PROPIAS.includes(e)) { propia.style.backgroundImage = ''; return; }
   const conFoto = e === 'pausa' || e === 'fin' || e === 'error' && !errorSinVuelta();
   propia.style.backgroundImage = conFoto && R.v ? 'url("' + miniatura(R.v.id, true) + '")' : '';
   if (e === 'pausa') propia.append(negro('propia-seguir', 'seguir', DICE.seguir, tocarSeguir));
-  else if (conFoto) propia.append(el('div', { cl: 'p-fin' }, e === 'fin' ? negro('propia-otra', 'otra', DICE.otra, tocarOtra) : el('button', { cl: 'redondo', p: 'propia-otra', toca: tocarOtra }, ic('otra'), DICE.otra), tres()));
+  else if (conFoto) propia.append(el('div', { cl: 'p-fin' }, e === 'fin' ? negro('propia-otra', 'otra', DICE.otra, tocarOtra) : el('button', { cl: 'redondo', p: 'propia-otra', toca: aTiempo(tocarOtra) }, ic('otra'), DICE.otra), tres()));
   else if (e === 'error' || e === 'sacado') propia.append(el('div', { cl: 'p-solo' }, tres()));
   else propia.append(el('div', { cl: 'p-aviso', p: e === 'permiso' ? 'estado-permiso' : null }, e === 'permiso' ? mano() : ic('sinwifi'), e === 'permiso' ? 'Con papá' : 'Sin internet',
-    el('button', { cl: 'pastilla', p: 'propia-reintentar', toca: tocarOtra }, ic('otra'), DICE.otra), e === 'permiso' ? el('p', {}, R.aviso) : null));
+    el('button', { cl: 'pastilla', p: 'propia-reintentar', toca: aTiempo(tocarOtra) }, ic('otra'), DICE.otra), e === 'permiso' ? el('p', {}, R.aviso) : null));
 }
 
 // ---- el panel para cambiar de cuenta. Cambia la foto, el nombre y el orden de las listas; nada más.
@@ -2119,9 +2228,10 @@ async function achicarFoto(archivo) { // recorta al centro y la deja en 96 × 96
   for (const q of [.9, .8, .7, .6, .5, .4, .3, .2]) { const f = c.toDataURL('image/jpeg', q); if (esRetrato(f)) return f; }
   throw new Error('no entra');
 }
+let borrador = null; // lo que cambió en las cuentas y todavía no guardó: dura mientras la app esté abierta
 function cuadroCuentas() {
-  let l = null, para = null; const decir = el('div', {}), cuerpo = el('div', { cl: 'cu-edita' });
-  const archivo = el('input', { type: 'file', accept: 'image/*', p: 'cuenta-archivo', hidden: true, 'aria-label': 'Foto' }), falta = () => avisar(decir, 'Falta tocar Guardar.');
+  let l = null, para = null; const sinGuardar = el('p', { cl: 'ambar', p: 'cuentas-falta', hidden: true }, 'Falta tocar Guardar.'), decir = el('div', {}), cuerpo = el('div', { cl: 'cu-edita' });
+  const archivo = el('input', { type: 'file', accept: 'image/*', p: 'cuenta-archivo', hidden: true, 'aria-label': 'Foto' }), falta = () => { borrador = l; sinGuardar.hidden = false; decir.replaceChildren(); };
   archivo.addEventListener('change', async () => {
     const f = archivo.files[0], c = para; archivo.value = ''; if (!f || !c) return;
     try { c.f = await achicarFoto(f); pintar(); falta(); } catch (e) { avisar(decir, 'No pude abrir esa foto. Probá con otra.'); }
@@ -2134,18 +2244,18 @@ function cuadroCuentas() {
     el('div', { cl: 'cu-botones' }, el('button', { cl: 'chico', p: 'cuenta-cambiar-foto', toca: () => { para = c; archivo.click(); } }, 'Foto'),
       el('button', { cl: 'chico', p: 'cuenta-subir', 'aria-label': 'Subir', disabled: !i, toca: () => mover(i, i - 1) }, ic('subir')), el('button', { cl: 'chico', p: 'cuenta-bajar', 'aria-label': 'Bajar', disabled: i === l.length - 1, toca: () => mover(i, i + 1) }, ic('bajar')),
       el('button', { cl: 'chico', p: 'cuenta-borrar', toca: () => { l.splice(i, 1); pintar(); falta(); } }, 'Borrar')));
-  const pintar = () => cuerpo.replaceChildren(...l.map(fila), el('div', { cl: 'botones' },
+  const pintar = () => cuerpo.replaceChildren(...l.map(fila), el('div', { cl: 'botones' }, sinGuardar,
     el('button', { cl: 'chico', p: 'cuenta-agregar', disabled: l.length >= MAX_CUENTAS, toca: () => { l.push({ id: nuevoN(8, 'abcdefghijklmnopqrstuvwxyz0123456789'), n: '', s: '', f: '' }); pintar(); const c = QT('cuenta-nombre', cuerpo).pop(); if (c) c.focus(); } }, 'Agregar una cuenta'),
     el('button', { cl: 'corto', p: 'cuentas-guardar', toca: () => mandarlas() }, 'Guardar')));
   const mandarlas = async () => {
     const van = l.map(c => ({ id: c.id, n: c.n.trim().slice(0, 40), s: c.s.trim().slice(0, 60), f: c.f })); if (van.some(c => !c.n)) return avisar(decir, 'Falta el nombre de una cuenta.');
     if (document.activeElement) document.activeElement.blur();
     const r = await esperando(decir, () => pedirComoPapa('guardarCuentas', { cuentas: van }), mandarlas); if (!r.ok) return;
-    ponerCuentas(r.cuentas ? r.cuentas.h : '', van); cambios++; if (r.vale) avisar(decir, 'Guardadas. En la tablet se ven en unos 2 minutos, al cambiar de pantalla.');
+    borrador = null; sinGuardar.hidden = true; ponerCuentas(r.cuentas ? r.cuentas.h : '', van); cambios++; if (r.vale) avisar(decir, 'Guardadas. En la tablet se ven en unos 2 minutos, al cambiar de pantalla.');
   };
   const traerlas = async () => { // nunca se edita sobre una lista que todavía no llegó: al guardar se perdería lo que ya había
     if (!cuentas.h) { const r = await esperando(decir, () => novedades(), traerlas); if (!r.ok) return; }
-    l = cuentas.d.map(c => Object.assign({}, c)); pintar();
+    l = borrador || cuentas.d.map(c => Object.assign({}, c)); sinGuardar.hidden = !borrador; pintar();
   };
   traerlas();
   return el('div', { cl: 'cuadro', p: 'cuentas-editar' }, el('h2', {}, 'Cuentas que se ven'), el('p', { cl: 'gris' }, 'No se conectan con Google. Es para que se vea igual.'), cuerpo, decir, archivo);
@@ -2154,7 +2264,7 @@ function cuadroCuentas() {
 // ---- modo papás: el pase vive solo en esta variable, nunca se guarda
 const cinta = el('div', { cl: 'cinta', p: 'cinta' });
 function entrarPapas(r) {
-  const ya = Date.now();
+  if (papas) clearInterval(papas.reloj); const ya = Date.now();
   papas = { pase: r.pase, hasta: numero(r.hasta), entro: ya, ultimo: ya, sacados: new Set() };
   papas.reloj = setInterval(vigilarPapas, 500); solapa = 'hoy'; catalogo = null;
 }
@@ -2165,10 +2275,11 @@ function vigilarPapas() {
 ['pointerdown', 'keydown'].forEach(x => document.addEventListener(x, () => { if (papas) papas.ultimo = Date.now(); }, true));
 function salirPapas() { // sin cartel: queda la pantalla del chico
   if (!papas) return;
+  const nota = secVideo.querySelector('.prueba'); if (nota) nota.remove(); R.avisar = null;
   clearInterval(papas.reloj); papas = null; catalogo = null; despues = null; secPapas.replaceChildren();
   if (hoja) { quitarHoja(); atras(); } // "atrás" saca la hoja de la historia; si detrás estaba la zona, de ahí sale al inicio
   else if (vista.p === 'papas' || vista.p === 'clave') return ir('inicio', '', { reemplazar: true });
-  QT('tarjeta', seccion(actual)).forEach(a => ponerSacar(a)); pintarBotones(); pintarNav();
+  const a0 = ancla(); QT('tarjeta', seccion(actual)).forEach(a => ponerSacar(a)); pintarBotones(); pintarNav(); ponerAncla(a0); // sin «Sacar» las tarjetas son más bajas
 }
 function pintarCinta() {
   const enZona = vista.p === 'papas', va = !!papas || enTelefonoDePapas() && !nav.hidden;
@@ -2212,14 +2323,15 @@ function pintarClave(st, op) {
   const pintar = () => { Array.from(puntos.children).forEach((p, i) => p.classList.toggle('si', i < mia.n.length)); teclas.querySelectorAll('button').forEach(b => { b.disabled = mia.ocupada; }); };
   const conTeclado = t => { cuerpo.replaceChildren(el('div', { cl: 'c-arriba' }, el('h1', {}, 'Papás'), puntos, msj), teclas); msj.textContent = t || ''; pintar(); };
   const conEspera = hasta => {
-    const manana = diaCivil(hasta) !== diaCivil(hora()) ? 'mañana a ' : '';
-    cuerpo.replaceChildren(el('div', { cl: 'c-espera', p: 'clave-espera' }, ic('reloj'), el('p', {}, 'Esperá hasta ' + manana + 'las ' + hhmm(hasta) + ', o cambiá la clave desde tu teléfono y entrás ahora.'), el('button', { cl: 'chico', p: 'clave-igual', toca: () => { cambio = Date.now(); conTeclado(); } }, 'Probar igual')));
+    const manana = diaCivil(hasta) !== diaCivil(hora()) ? 'mañana a ' : '', salida = { papas: ', o cambiá la clave desde tu teléfono y entrás ahora.', telefono: ', o cambiá la clave en Ajustes, “Clave de 4 números”.', link: '. Si te la olvidaste, pedí un link nuevo: viene con 4 números nuevos.' }[modo];
+    cuerpo.replaceChildren(el('div', { cl: 'c-espera', p: 'clave-espera' }, ic('reloj'), el('p', {}, 'Esperá hasta ' + manana + 'las ' + hhmm(hasta) + salida), el('button', { cl: 'chico', p: 'clave-igual', toca: () => { cambio = Date.now(); conTeclado(); } }, 'Probar igual')));
   };
   async function probar() {
-    mia.ocupada = true; pintar(); msj.textContent = 'Un momento…'; const t = setTimeout(() => { msj.textContent = 'Google está tardando. Esperá.'; }, TARDA);
+    const era = ocultadas; mia.ocupada = true; pintar(); msj.textContent = 'Un momento…'; const t = setTimeout(() => { msj.textContent = 'Google está tardando. Esperá.'; }, TARDA);
     const r = modo === 'link' ? await mandar(link.p, pedidoDeLink('entrar', { pin: mia.n })) : await pedir('entrar', { pin: mia.n }, { persona: true });
     clearTimeout(t); if (cl !== mia || actual !== 'clave') return;
     mia.ocupada = false; mia.n = '';
+    if (r.ok && modo === 'papas' && (era !== ocultadas || !seVe())) { guardar('espera', null); msj.textContent = ''; return pintar(); } // se apagó la pantalla mientras contestaba: ya puede tenerla el chico
     if (r.ok || r.err === 'sin-pin' && modo !== 'papas') { guardar('espera', null); return bien(r); }
     if (r.err === 'espera') { guardar('espera', { hasta: numero(r.hasta) }); return conEspera(numero(r.hasta)); }
     if (r.err === 'clave') { if (modo === 'link') return linkMalo(); claveMala(); if (modo === 'papas') ir('link-viejo', '', { reemplazar: true }); return; }
@@ -2264,23 +2376,29 @@ function cerrarHoja(sigue) { despues = sigue || null; atras(); }
 function sacarVideo(v0) {
   if (!conPapas() || hoja) return;
   const v = completo(v0), nc = v0.nc || v.nc, base = { id: v.id, c: v.c, ti: texto(v.ti), nc }, n = nuevoN();
-  const cor = corazones().filter(x => x.c === v.c), desdeZona = vista.p === 'papas', yo = hoja = { nodo: null, pintar: null, t: 0 };
-  const e = { modo: 'todo', ocupada: false, msj: '', cuando: Date.now(), palabras: [], pars: [], marcados: new Set(), nP: '' };
+  const estaba = canales.has(v.c), cor = corazones().filter(x => x.c === v.c), desdeZona = vista.p === 'papas', yo = hoja = { nodo: null, pintar: null, t: 0 };
+  const e = { modo: 'todo', ocupada: false, msj: '', cuando: Date.now(), palabras: [], par: null, llego: true, marcados: new Set() };
   const nTexto = el('p', { cl: 'principal-texto', p: 'hoja-texto' }), nEstado = el('p', { cl: 'gris', p: 'hoja-estado', 'aria-live': 'polite' });
   const bDeshacer = el('button', { cl: 'chico', p: 'hoja-deshacer', toca: () => soltarlo() }, 'Deshacer'), bSolo = el('button', { cl: 'chico', p: 'hoja-solo-video', toca: () => soltarlo(true) });
   const nBotones = el('div', { cl: 'botones' }, bDeshacer, bSolo), nPalabras = el('div', { cl: 'botones', hidden: true }), nPars = el('div', { hidden: true }), resto = el('div', { style: 'display:contents' }, nPalabras, nPars);
+  const volvio = siguen => { // lo que se sacó aparte (parecidos o una palabra) sigue sacado hasta que lo deshagan, y se dice
+    const van = siguen.length ? ' ' + siguen.map(x => x.sigue()).join(' ') : '';
+    if (sePuede(v)) return van ? 'Volvió este video y su canal.' + van : 'Listo, volvió todo.';
+    if (!estaba && !prohibido(v)) return 'Lo devolví. No se ve porque el canal está apagado: se prende ' + (enTelefonoDePapas() ? '' : 'desde el teléfono de papá o mamá, ') + 'en Canales.' + van;
+    return (e.llego && (prohibido(v) || canales.has(v.c)) ? 'Lo devolví, pero sigue afuera por otra cosa que sacaste.' : 'Lo devolví. Vuelve en unos 2 minutos.') + van;
+  };
   const pintar = () => {
-    if (hoja !== yo) return; const vuelto = e.modo === 'nada';
-    nTexto.textContent = vuelto ? sePuede(videos.get(v.id)) ? 'Listo, volvió todo.' : 'Lo devolví, pero sigue afuera por otra cosa que sacaste.' : e.modo === 'video' ? 'Saqué solo este video. Su foto puede aparecer en “Más videos” del reproductor: para que no se vea más, sacá también el canal.' : 'Saqué este video y todo el canal' + (nc ? ' ' + nc : '') + '.';
-    nEstado.textContent = vuelto ? '' : e.msj || enQueQuedo(n, e.cuando); nBotones.hidden = resto.hidden = vuelto; resto.style.display = vuelto ? 'none' : 'contents';
+    if (hoja !== yo) return; const vuelto = e.modo === 'nada', filas = e.palabras.concat(e.par || []), siguen = filas.filter(x => x.n), nada = vuelto && !siguen.length;
+    nTexto.textContent = vuelto ? volvio(siguen) : e.modo === 'video' ? 'Saqué solo este video. Su foto puede aparecer en “Más videos” del reproductor: para que no se vea más, sacá también el canal.' : 'Saqué este video y todo el canal' + (nc ? ' ' + nc : '') + '.';
+    nEstado.textContent = vuelto ? '' : e.msj || enQueQuedo(n, e.cuando); nBotones.hidden = vuelto; resto.hidden = nada; resto.style.display = nada ? 'none' : 'contents';
     bSolo.textContent = e.modo === 'video' ? 'También el canal' : 'Solo este video'; bDeshacer.disabled = bSolo.disabled = e.ocupada;
-    e.palabras.forEach(x => x.pintar()); if (e.pintarPars) e.pintarPars();
+    filas.forEach(x => { x.pintar(); x.nodo.hidden = vuelto && !x.n; }); if (nPalabras.firstChild) nPalabras.firstChild.hidden = vuelto;
   };
   const mirarEn8 = () => { clearTimeout(yo.t); yo.t = setTimeout(pintar, TARDA + 50); };
   async function soltarlo(solo) {
     if (solo && e.modo === 'video') { e.modo = 'todo'; e.msj = ''; e.cuando = Date.now(); sacarYa('prohibir', Object.assign({ n, alcance: 'todo' }, base)); mirarEn8(); return pintar(); }
     e.ocupada = true; e.msj = 'Un momento…'; pintar(); const t = setTimeout(() => { e.msj = 'Google está tardando. Esperá.'; pintar(); }, TARDA), r = await aflojar(n, solo ? base : null);
-    clearTimeout(t); e.ocupada = false; e.msj = r.ok ? '' : r.red ? 'No se pudo. Probá de nuevo.' : textoDeError(r); if (r.ok) { e.modo = solo ? 'video' : 'nada'; e.cuando = Date.now(); mirarEn8(); } pintar();
+    clearTimeout(t); e.ocupada = false; e.msj = r.ok ? '' : r.red ? 'No se pudo. Probá de nuevo.' : textoDeError(r); if (r.ok) { e.modo = solo ? 'video' : 'nada'; e.llego = r.llego; e.cuando = Date.now(); mirarEn8(); } pintar();
   }
   // un renglón que saca algo más y se puede deshacer ahí mismo
   function masCosas(armar, alPintar) {
@@ -2295,15 +2413,16 @@ function sacarVideo(v0) {
       const c = ids && !x.n ? loQueSaca(ids) : null; if (c) x.dijo = c.n ? ' · ' + cuantos(c.n, 'video', 'videos') + enteros(c.enteros) : ', de ahora en más';
       dice.textContent = x.msj || 'Todo lo que diga “' + sinAst + '”' + (x.dijo || ''); fichaSacar.textContent = x.n ? 'Sacado' : 'Sacar'; b.disabled = !!x.n; otra.disabled = x.ocupada; if (x.n) x.nodo.append(otra); else otra.remove();
     });
-    x.nodo = el('div', { cl: 'palabra', style: 'width:100%' }, b); x.contar = C => { ids = C.cuenta(frase).videos; x.pintar(); }; return x;
+    x.nodo = el('div', { cl: 'palabra', style: 'width:100%' }, b); x.sigue = () => 'La palabra “' + sinAst + '” sigue sacada.'; x.contar = C => { ids = C.cuenta(frase).videos; x.pintar(); }; return x;
   }
   function renglonParecidos(l) {
     l.forEach(v2 => e.marcados.add(v2.id)); const son = l.map(v2 => el('button', { p: 'hoja-parecido', 'data-id': v2.id, 'aria-pressed': 'true', 'aria-label': v2.ti, toca: ev => { if (x.n) return; const b = ev.currentTarget, si = !e.marcados.has(v2.id); if (si) e.marcados.add(v2.id); else e.marcados.delete(v2.id); b.setAttribute('aria-pressed', String(si)); x.pintar(); } }, min(v2, { sinRaya: true }), el('span', { cl: 'marca' }, ic('listo')), el('span', { cl: 'tt' }, v2.ti)));
     const b = el('button', { cl: 'chico ambar', p: 'hoja-sacar-marcados', toca: () => x.sacar() }), otra = el('button', { cl: 'chico', toca: () => x.volver() }, 'Deshacer'), pie = el('div', { cl: 'botones' }, b), dice = el('span', { cl: 'gris' });
     const x = masCosas(num => ['sacarVideos', { n: num, de: n, videos: l.filter(v2 => e.marcados.has(v2.id)).map(v2 => ({ id: v2.id, c: v2.c, ti: v2.ti })) }], () => {
-      b.textContent = x.n ? 'Sacados' : 'Sacar los ' + e.marcados.size + ' marcados'; b.disabled = !!x.n || !e.marcados.size; son.forEach(s => { s.disabled = !!x.n; }); otra.disabled = x.ocupada; if (x.n) pie.append(otra); else otra.remove(); dice.textContent = x.msj; if (x.msj) pie.append(dice); else dice.remove();
+      b.textContent = x.n ? 'Sacados' : e.marcados.size === 1 ? 'Sacar el marcado' : 'Sacar los ' + e.marcados.size + ' marcados'; b.disabled = !!x.n || !e.marcados.size; son.forEach(s => { s.disabled = !!x.n; }); otra.disabled = x.ocupada; if (x.n) pie.append(otra); else otra.remove(); dice.textContent = x.msj; if (x.msj) pie.append(dice); else dice.remove();
     });
-    nPars.replaceChildren(el('h2', { style: 'font-size:18px;margin-bottom:12px' }, 'Se parecen a este'), el('div', { cl: 'minis' }, son), el('div', { style: 'height:14px' }), pie); nPars.hidden = false; e.pintarPars = x.pintar; x.pintar();
+    nPars.replaceChildren(el('h2', { style: 'font-size:18px;margin-bottom:12px' }, 'Se parecen a este'), el('div', { cl: 'minis' }, son), el('div', { style: 'height:14px' }), pie);
+    x.nodo = nPars; x.sigue = () => e.marcados.size === 1 ? 'El parecido sigue sacado.' : 'Los ' + e.marcados.size + ' parecidos siguen sacados.'; e.par = x; cambio = Date.now(); pintar();
   }
   const enZonaOFuera = desdeZona || !papas;
   yo.nodo = el('div', { cl: 'velo' }, el('div', { cl: 'hoja', p: 'hoja-sacado', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sacado' }, nTexto, nEstado,
@@ -2316,7 +2435,7 @@ function sacarVideo(v0) {
   const paso = f => setTimeout(() => { if (hoja === yo && F) f(); }, 30);
   if (base.ti) paso(() => { const C = elCatalogo(); paso(() => {
     e.palabras = C.ofrecer(base.ti, nc, v.c, v.id, 4).filter(x => F.palabraValida(x.palabra)).map(x => renglonPalabra(x.palabra));
-    if (e.palabras.length) { nPalabras.replaceChildren(el('h2', { style: 'font-size:18px;width:100%' }, '¿Sacamos los parecidos?'), ...e.palabras.map(x => x.nodo)); nPalabras.hidden = false; pintar(); }
+    if (e.palabras.length) { nPalabras.replaceChildren(el('h2', { style: 'font-size:18px;width:100%' }, '¿Sacamos los parecidos?'), ...e.palabras.map(x => x.nodo)); nPalabras.hidden = false; cambio = Date.now(); pintar(); } // lo que aparece no recibe el toque que iba a otro lado
     const cola2 = e.palabras.slice(), sigue = () => { const x = cola2.shift(); if (x) { x.contar(C); return paso(sigue); }
       const fuera = new Set([v.id]); videos.forEach(y => { if (!sePuede(y)) fuera.add(y.id); });
       const l = C.parecidos(base.ti, nc, 0.30, fuera).slice(0, 12).map(x2 => x2.v); if (l.length) renglonParecidos(l); };
@@ -2330,7 +2449,8 @@ const SOLAPAS = [['hoy', 'Hoy'], ['canales', 'Canales'], ['sacados', 'Sacados'],
 const tituloDe = x => el('span', { cl: 'tt' }, texto(x.ti)), mini = (x, p) => el('div', { p, 'data-id': x.id }, min({ id: ES_VIDEO.test(x.id) ? x.id : '', c: x.c, seg: numero(x.dur) }, { sinRaya: true, tarde: true }), tituloDe(x));
 function pintarPapas(st, op) {
   if (op.volver && zona && secPapas.childElementCount) return mostrar('pantalla-papas'); // vuelve de los 4 números: sigue como estaba
-  zona = { dia: diaCivil(hora()), hoy: diaCivil(hora()), estado: null, cuerpo: el('div', { cl: 'z-cuerpo' }), turno: 0 };
+  zona = { dia: diaCivil(hora()), hoy: diaCivil(hora()), estado: null, cuerpo: el('div', { cl: 'z-cuerpo' }), turno: 0, version: '' };
+  if (op.inicial && st.v) { solapa = 'ajustes'; zona.version = st.v === VERSION_APP ? 'Ya tenés la última.' : 'Lista la versión nueva.'; delete st.v; history.replaceState(st, ''); } // vuelve de «Buscar versión nueva»
   const botones = SOLAPAS.map(x => el('button', { p: 'solapa-' + x[0], role: 'tab', toca: () => { solapa = x[0]; scrollTo(0, 0); marcar(); cargarSolapa(true); } }, x[1]));
   const marcar = () => botones.forEach((b, i) => b.setAttribute('aria-selected', String(SOLAPAS[i][0] === solapa)));
   marcar();
@@ -2338,10 +2458,12 @@ function pintarPapas(st, op) {
     el('div', { cl: 'solapas', role: 'tablist' }, botones), zona.cuerpo));
   cargarSolapa(true);
 }
-function cargarSolapa(nueva) {
+function cargarSolapa(nueva, sola) { // sola: nadie la pidió (volvió a la app); el «Un momento…» sale encima y lo que está a la vista no se corre
   if (!zona) return; const turno = ++zona.turno, z = zona;
   if (nueva) { z.msj = el('div', {}); z.datos = el('div', { style: 'display:contents' }); z.cuerpo.replaceChildren(z.msj, z.datos); }
-  const vale = () => zona === z && z.turno === turno && z.cuerpo.isConnected, otra = () => cargarSolapa();
+  z.msj.className = sola && z.datos.childElementCount ? 'encima' : '';
+  const vale = () => zona === z && z.turno === turno && z.cuerpo.isConnected && llego(), otra = () => cargarSolapa();
+  const llego = () => { cambio = Date.now(); z.msj.className = ''; return true; }; // se rehace la lista: el toque que venía en camino era para la de antes
   ({ hoy: cargarHoy, canales: cargarCanales, sacados: cargarSacados, ajustes: cargarAjustes })[solapa](z, vale, otra, nueva);
 }
 function repasarZona() { if (zona && solapa === 'hoy') QT('hoy-video', secPapas).forEach(r => { if (r.pie) r.pie(); }); }
@@ -2373,7 +2495,7 @@ async function cargarHoy(z, vale, otra) {
   const selector = el('div', { cl: 'selector' }, el('button', { p: 'hoy-antes', 'aria-label': 'Día anterior', disabled: atras30, toca: () => mover(-1) }, ic('antes')), el('b', { p: 'hoy-dia' }, nombreDia(z.dia)), el('button', { p: 'hoy-despues', 'aria-label': 'Día siguiente', disabled: z.dia >= hoy, toca: () => mover(1) }, ic('despues')));
   if (!z.sel || !z.sel.isConnected) z.cuerpo.prepend(z.sel = selector); else { z.sel.replaceWith(selector); z.sel = selector; }
   let est = null; const dia = z.dia;
-  const r = await esperando(z.msj, async () => { const [a, b] = await Promise.all([pedirComoPapa('hoy', { dia }), pedirComoPapa('estado', {})]); if (b.ok) est = z.estado = b; return a.ok && !b.ok ? Object.assign({}, b, { hoy: a }) : a; }, otra);
+  const r = await esperando(z.msj, async () => { if (cola.size && dia === hoy) await mandarCola(9, true); const [a, b] = await Promise.all([pedirComoPapa('hoy', { dia }), pedirComoPapa('estado', {})]); if (b.ok) est = z.estado = b; return a.ok && !b.ok ? Object.assign({}, b, { hoy: a }) : a; }, otra);
   if (!vale()) return; const h = r.ok ? r : r.hoy;
   if (!h) { if (!z.datos.childElementCount) z.datos.replaceChildren(avisoViejo(null) || ''); return; }
   const porId = new Map(); lista(h.vistos).forEach(m => { if (!ES_VIDEO.test(m.id)) return; if (!porId.has(m.id)) porId.set(m.id, []); porId.get(m.id).push(m); });
@@ -2396,15 +2518,20 @@ async function cargarHoy(z, vale, otra) {
 }
 
 // ---- Canales
-function llave(p, dato, id, si, nombre, mandar1, decir) { // cambia en el momento; si el programa contesta mal, vuelve atrás
+function llave(p, dato, id, si, nombre, mandar1, decir, noSeVe) { // cambia en el momento; si el programa contesta mal, vuelve atrás
   const poner = x => { b.setAttribute('aria-checked', String(x)); }; let ocupada = false;
   const b = el('button', { cl: 'llave', p, [dato]: id, role: 'switch', 'aria-checked': String(si), 'aria-label': nombre, toca: () => { if (!ocupada) { if (b.getAttribute('aria-checked') === 'true') cambiar(false); else conClave(() => cambiar(true)); } } }, el('i', {}));
   async function cambiar(x) {
-    ocupada = true; poner(x); const r = await esperando(decir, () => mandar1(x), () => { if (!ocupada) cambiar(x); }); ocupada = false;
+    ocupada = true; poner(x); const r = await esperando(decir, () => mandar1(x), () => { if (!ocupada) if (x) conClave(() => cambiar(true)); else cambiar(false); }); ocupada = false;
     if (!r.ok) return poner(!x);
-    cambios++; novedades(); if (r.vale) avisar(decir, x ? 'Vuelve en unos ' + (r.minutos || 2) + ' minutos.' : 'Desaparece en unos 2 minutos. Si lo está mirando, ese video termina.'); if (alCambiar1) alCambiar1(x);
+    cambios++; novedades(); if (r.vale) avisar(decir, x ? x && noSeVe && noSeVe() ? 'Prendido, pero ' + noSeVe() + ': prendelo para que se vea.' : 'Vuelve en unos ' + (r.minutos || 2) + ' minutos.' : 'Desaparece en unos 2 minutos. Si lo está mirando, ese video termina.'); if (alCambiar1) alCambiar1(x);
   }
   let alCambiar1 = null; b.alCambiar = f => { alCambiar1 = f; }; return b;
+}
+const temaApagado = (temas, id) => { const t = temas.find(x => x.id === id); return t && !t.si ? 'el tema ' + texto(t.n) + ' está apagado' : ''; };
+async function queApaga(c) { // por qué un canal devuelto no se va a ver, si es por una llave apagada
+  if (!c || canales.has(c)) return ''; const r = await pedirComoPapa('canales', {}), x = lista(r.canales).find(y => y.c === c);
+  return !x ? '' : !x.si ? 'el canal está apagado' : temaApagado(lista(r.temas), x.t);
 }
 const filaFrenado = x => el('p', { p: 'frenado' }, texto(x[1]), el('span', { cl: 'gris' }, ' · ' + texto(x[2])));
 async function cargarCanales(z, vale, otra) {
@@ -2418,41 +2545,52 @@ async function cargarCanales(z, vale, otra) {
       const x = await esperando(decir, () => pedirComoPapa('frenados', { c: c.c }), () => { abierto = false; verFrenados(); }); if (!x.ok || !abierto) return;
       fr.replaceChildren(el('p', { cl: 'gris' }, 'Estos no se pueden dejar pasar de a uno. Los que dicen “palabra sacada” vuelven si devolvés esa palabra en Sacados.'), ...lista(x.frenados).map(filaFrenado));
     };
-    const ll = tel ? llave('llave-canal', 'data-c', c.c, !!c.si, texto(c.n), si => pedirComoPapa('cambiarCanal', { c: c.c, si }), decir) : null; if (ll) ll.alCambiar(si => { c.si = si; f2.contar(); });
+    const ll = tel ? llave('llave-canal', 'data-c', c.c, !!c.si, texto(c.n), si => pedirComoPapa('cambiarCanal', { c: c.c, si }), decir, () => temaApagado(temas, c.t)) : null; if (ll) ll.alCambiar(si => { c.si = si; f2.contar(); });
     const nodo = el('div', { cl: 'renglon centro', 'data-c': c.c }, foto(f, c.c, true), el('div', { cl: 'datos' }, el('span', { style: 'font-weight:600' }, texto(c.n)), el('span', { cl: 'gris' }, cuantos(numero(c.videos), 'video', 'videos') + conCor(mios[c.c]) + (tel || c.si ? '' : ' · apagado')),
       c.frenados ? el('button', { cl: 'enlace', p: 'ver-frenados', toca: verFrenados }, cuantos(c.frenados, 'frenado', 'frenados')) : null, c.problema ? el('span', { cl: 'ambar' }, texto(c.problema)) : null, decir, fr), ll);
     fr.className = 'frenados'; const f2 = { nodo, contar: () => {} }; return f2;
   };
   const grupo = (t, cs) => {
     if (!cs.length && !t.id) return null; const decir = el('div', {}), dice = el('span', { cl: 'gris' }), cor = cs.reduce((s, c) => s + (mios[c.c] || 0), 0), contar = () => { dice.textContent = cs.filter(c => c.si).length + ' de ' + cuantos(cs.length, 'canal', 'canales') + conCor(cor) + (tel || t.si ? '' : ' · apagado'); };
+    const llt = tel && t.id ? llave('llave-tema', 'data-t', t.id, !!t.si, texto(t.n), si => pedirComoPapa('cambiarTema', { t: t.id, si }), decir) : null; if (llt) llt.alCambiar(si => { t.si = si; });
     contar(); const filas = cs.map(c => { const f = fila(c); f.contar = contar; return f.nodo; });
-    return el('div', { cl: 'cuadro' }, el('div', { cl: 'renglon centro' }, ic(IC['t-' + t.ic] ? 't-' + t.ic : 't-estrella', 'gr'), el('div', { cl: 'datos' }, el('h2', { style: 'margin:0' }, t.n), dice), tel && t.id ? llave('llave-tema', 'data-t', t.id, !!t.si, t.n, si => pedirComoPapa('cambiarTema', { t: t.id, si }), decir) : null), decir, filas);
+    return el('div', { cl: 'cuadro' }, el('div', { cl: 'renglon centro' }, ic(IC['t-' + t.ic] ? 't-' + t.ic : 't-estrella', 'gr'), el('div', { cl: 'datos' }, el('h2', { style: 'margin:0' }, texto(t.n)), dice), llt), decir, filas);
   };
   const orden = cs => cs.sort((a, b) => texto(a.n).localeCompare(texto(b.n), 'es'));
-  z.datos.replaceChildren(...[tel ? z.agregar && z.agregar.isConnected ? z.agregar : z.agregar = cajaAgregar(temas, otra) : el('p', { cl: 'aviso quieto' }, 'Esto se cambia desde el teléfono de papá o mamá.'),
-    ...temas.map(t => grupo({ id: t.id, n: texto(t.n), ic: texto(t.ic), si: t.si }, orden(todos.filter(c => c.t === t.id)))), grupo({ n: 'Sin tema', ic: '', si: true }, orden(todos.filter(c => !temas.some(t => t.id === c.t))))].filter(Boolean));
+  z.temas = temas; z.datos.replaceChildren(...[tel ? z.agregar && z.agregar.isConnected ? z.agregar : z.agregar = cajaAgregar(() => z.temas, () => cargarSolapa(false, true)) : el('p', { cl: 'aviso quieto' }, 'Esto se cambia desde el teléfono de papá o mamá.'),
+    ...temas.map(t => grupo(t, orden(todos.filter(c => c.t === t.id)))), grupo({ n: 'Sin tema', ic: '', si: true }, orden(todos.filter(c => !temas.some(t => t.id === c.t))))].filter(Boolean));
 }
 function cajaAgregar(temas, recargar) {
   const decir = el('div', {}), vista1 = el('div', { style: 'display:contents' }), campo = el('input', { p: 'agregar-link', type: 'url', placeholder: 'Pegá el link del canal o de un video', 'aria-label': 'Link del canal o de un video', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 300 });
   const mirar = async () => {
     const t = campo.value.trim(); vista1.replaceChildren(); if (!t) return avisar(decir, 'Pegá primero el link.'); campo.blur();
-    const r = await esperando(decir, () => pedirComoPapa('revisarCanal', { texto: t }), mirar); if (r.ok && r.vale && ES_CANAL.test(r.c)) mostrarlo(r);
+    const r = await esperando(decir, () => pedirComoPapa('revisarCanal', { texto: t }), mirar); if (r.ok && r.vale && ES_CANAL.test(r.c)) mostrarlo(r, t);
   };
-  const mostrarlo = r => {
+  const listo = t => { vista1.replaceChildren(); campo.value = ''; scrollTo(0, 0); avisar(decir, t); recargar(); }; // la caja es lo primero de la solapa: arriba se lee cómo terminó
+  const mostrarlo = (r, t) => { // lo que pasa con el botón de acá abajo se dice al lado del botón
+    const abajo = el('div', {}), temas1 = temas();
     const h = r.hechos || {}, hechos = 'Miré los últimos ' + cuantos(numero(h.mirados), 'video', 'videos') + '. Frené ' + numero(h.frenados) + '.' + (h.solo_mayores ? ' Solo para mayores: ' + h.solo_mayores + '.' : '') + ' Sube ' + (h.por_semana >= 1 ? Math.round(h.por_semana) : 'menos de 1') + ' por semana.' + (h.ultimo ? ' El último es del ' + ddmm(h.ultimo) + '.' : '');
     const pie = el('div', { style: 'display:contents' }), muestras = lista(r.muestras).filter(m => ES_VIDEO.test(m[0])).slice(0, 12), fren = lista(r.frenados).slice(0, 12); let elegido = '';
-    if (r.esta === 'prohibido') pie.replaceChildren(el('p', { cl: 'ambar' }, r.n_sacado ? 'Este canal lo sacaste.' : 'Viene bloqueado de fábrica.'), r.n_sacado ? el('button', { cl: 'chico ambar', p: 'agregar-devolver', toca: () => conClave(async () => { const x = await esperando(decir, () => aflojar(r.n_sacado)); if (x.ok) mirar(); }) }, 'Devolverlo') : '');
+    const devolverlo = async () => { // si ya tenía tema no se pregunta de nuevo
+      const x = await esperando(abajo, () => aflojar(r.n_sacado), () => conClave(devolverlo)); if (!x.ok || !x.vale) return;
+      const y = await esperando(abajo, () => pedirComoPapa('revisarCanal', { texto: t }), mirar); if (!y.ok || !y.vale) return;
+      if (y.esta === 'prohibido' && y.n_sacado && y.n_sacado !== r.n_sacado) { r = y; return devolverlo(); } // estaba sacado dos veces: vuelven las dos
+      if (y.esta !== 'prendido' && y.esta !== 'apagado') { mostrarlo(y, t); return avisar(decir, 'Lo devolví.'); }
+      const no = await queApaga(r.c); listo(no ? 'Lo devolví, pero ' + no + '.' : 'Lo devolví. Vuelve en unos ' + x.minutos + ' minutos.');
+    };
+    if (r.esta === 'prohibido') pie.replaceChildren(el('p', { cl: 'ambar' }, r.n_sacado ? 'Este canal lo sacaste.' : 'Viene bloqueado de fábrica.'), r.n_sacado ? el('button', { cl: 'chico ambar', p: 'agregar-devolver', toca: () => conClave(devolverlo) }, 'Devolverlo') : '', abajo);
     else {
       const si = el('button', { cl: 'corto', p: 'agregar-si', disabled: true, toca: () => conClave(agregar) }, 'Agregar');
-      const agregar = async () => { si.disabled = true; const x = await esperando(decir, () => pedirComoPapa('agregarCanal', { c: r.c, t: elegido }), agregar); si.disabled = false; if (!x.ok || !x.vale) return; vista1.replaceChildren(); campo.value = ''; cambios++; novedades(); avisar(decir, 'Agregado: ' + cuantos(numero(x.videos), 'video', 'videos') + '. En unos 2 minutos está en la tablet, en Canales. En el inicio aparece mañana.'); recargar(); };
+      const agregar = async () => { si.disabled = true; const x = await esperando(abajo, () => pedirComoPapa('agregarCanal', { c: r.c, t: elegido }), () => conClave(agregar)); si.disabled = false; if (!x.ok || !x.vale) return; cambios++; novedades(); const no = temaApagado(temas1, elegido);
+        listo(no ? 'Agregado, pero ' + no + ': prendelo para que se vea.' : 'Agregado: ' + cuantos(numero(x.videos), 'video', 'videos') + '. En unos 2 minutos está en la tablet, en ' + DICE.canales + '.' + (r.esta === 'prendido' ? '' : ' Mañana aparece también arriba, en ' + DICE.inicio + '.')); };
       pie.replaceChildren(...[r.esta === 'prendido' ? el('p', { cl: 'ambar' }, 'Este canal ya está en la app.') : r.esta === 'apagado' ? el('p', { cl: 'ambar' }, 'Este canal ya está, pero apagado.') : null, el('p', { style: 'font-weight:600' }, '¿En qué tema va?'),
-        el('div', { cl: 'elegir' }, temas.map(t => el('button', { p: 'agregar-tema', 'data-t': t.id, 'aria-pressed': 'false', toca: ev => { elegido = t.id; QT('agregar-tema', pie).forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); si.disabled = false; } }, ic(IC['t-' + t.ic] ? 't-' + t.ic : 't-estrella'), texto(t.n)))), si].filter(Boolean));
+        el('div', { cl: 'elegir' }, temas1.map(t => el('button', { p: 'agregar-tema', 'data-t': t.id, 'aria-pressed': 'false', toca: ev => { elegido = t.id; QT('agregar-tema', pie).forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); si.disabled = false; } }, ic(IC['t-' + t.ic] ? 't-' + t.ic : 't-estrella'), texto(t.n) + (t.si ? '' : ' · apagado')))), si, abajo].filter(Boolean));
     }
     vista1.replaceChildren(el('div', { p: 'agregar-vista', cl: 'agregar-vista' }, el('div', { cl: 'renglon centro' }, foto(ES_FOTO.test(r.f) ? r.f : '', r.c), el('div', { cl: 'datos' }, el('span', { style: 'font-weight:700;font-size:18px' }, texto(r.n)), el('span', { cl: 'gris' }, texto(r.u)))), el('p', {}, hechos),
       muestras.length ? [el('p', { style: 'font-weight:600' }, 'Así se vería:'), el('div', { cl: 'minis' }, muestras.map(m => mini({ id: m[0], ti: m[1], dur: m[2], c: r.c })))] : null, fren.length ? [el('p', { style: 'font-weight:600' }, 'Esto quedaría afuera:'), fren.map(filaFrenado)] : null, pie));
   };
   campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); mirar(); } });
-  return el('div', { cl: 'cuadro' }, el('h2', {}, 'Agregar un canal'), el('div', { cl: 'linea-campo' }, campo, el('button', { cl: 'corto', p: 'agregar-mirar', toca: mirar }, 'Mirar')), decir, vista1);
+  return el('div', { cl: 'cuadro' }, el('h2', {}, 'Agregar un canal'), el('div', { cl: 'linea-campo larga' }, campo, el('button', { cl: 'corto', p: 'agregar-mirar', toca: mirar }, 'Mirar')), decir, vista1);
 }
 
 // ---- Sacados
@@ -2463,38 +2601,44 @@ async function cargarSacados(z, vale, otra, nueva) {
   const r = await esperando(z.msj, () => pedirComoPapa('sacados', {}), otra); if (!vale() || !r.ok) return;
   const l = lista(r.sacados).filter(s => s && QUE[s.que]), fab = lista(r.sacados).filter(s => s.que === 'fabrica').length, vivos = new Map(l.map(s => [s.n, s]));
   const puede = s => tel || !!papas && papas.sacados.has(s.n), nodos = new Map();
-  const devolver = async (s, decir) => {
-    const x = await esperando(decir, () => aflojar(s.n), () => devolver(s, decir)); if (!x.ok) return; vivos.delete(s.n); if (papas) papas.sacados.delete(s.n);
-    const nodo = nodos.get(s.n), aviso1 = el('div', { cl: 'msj' }), quedan = Array.from(vivos.values());
-    const otro = s.que === 'palabra' ? null : quedan.find(o => (o.que === 'todo' || o.que === 'canal') && o.c && o.c === s.c) || quedan.find(o => o.que === 'palabra' && loDice(o.palabra, s));
-    aviso1.append(el('span', {}, !otro ? 'Vuelve en unos ' + (x.minutos || 2) + ' minutos.' : otro.que === 'palabra' ? 'Sigue afuera por la palabra “' + texto(otro.palabra).replace(/\*$/, '') + '”.' : 'Sigue afuera por otro video del mismo canal.'));
-    if (otro && puede(otro)) { const d2 = el('div', {}); aviso1.append(el('button', { cl: 'chico', p: 'devolver-tambien', toca: () => conClave(() => { if (vivos.has(otro.n)) devolver(otro, d2); }) }, 'Devolver también eso'), d2); }
-    if (nodo) nodo.replaceWith(el('div', { cl: 'renglon' }, aviso1));
+  const contar = (s, nodo, vuelve) => { // cuándo vuelve o por qué sigue afuera: se dice otra vez si después devuelve también eso
+    const aviso1 = el('div', { cl: 'msj' }), quedan = Array.from(vivos.values());
+    const otro = s.que === 'palabra' ? quedan.find(o => o.que === 'palabra' && Mezcla.limpiar(o.palabra) === Mezcla.limpiar(s.palabra)) : quedan.find(o => (o.que === 'todo' || o.que === 'canal') && o.c && o.c === s.c) || quedan.find(o => o.que === 'palabra' && loDice(o.palabra, s));
+    aviso1.append(el('span', {}, !otro ? vuelve : s.que === 'palabra' ? 'Esa palabra estaba sacada dos veces: sigue sacada.' : otro.que === 'palabra' ? 'Sigue afuera por la palabra “' + texto(otro.palabra).replace(/\*$/, '') + '”.' : 'Sigue afuera por otro video del mismo canal.'));
+    if (otro && puede(otro)) { const d2 = el('div', {}); aviso1.append(el('button', { cl: 'chico', p: 'devolver-tambien', toca: () => conClave(() => { if (vivos.has(otro.n)) devolver(otro, d2, () => contar(s, nodo, vuelve)); }) }, 'Devolver también eso'), d2); }
+    nodo.replaceChildren(aviso1); return !otro;
+  };
+  const devolver = async (s, decir, despues1) => {
+    const x = await esperando(decir, () => aflojar(s.n), () => conClave(() => devolver(s, decir, despues1))); if (!x.ok) return; vivos.delete(s.n); if (papas) papas.sacados.delete(s.n);
+    const viejo = nodos.get(s.n), nodo = el('div', { cl: 'renglon' }); if (viejo) viejo.replaceWith(nodo);
+    if (contar(s, nodo, 'Vuelve en unos ' + (x.minutos || 2) + ' minutos.')) { const no = await queApaga(s.c); if (no) contar(s, nodo, 'Lo devolví, pero ' + no + '.'); }
+    if (despues1) despues1();
   };
   const filas = l.map(s => {
     const decir = el('div', {}), n = el('div', { cl: 'renglon', p: 'sacado', 'data-n': s.n }, ES_VIDEO.test(s.id) ? min({ id: s.id, c: s.c }, { sinRaya: true, tarde: true }) : null, el('div', { cl: 'datos' }, el('span', { style: 'font-weight:700' }, QUE[s.que](s)), s.ti ? tituloDe(s) : null, s.nc ? el('span', { cl: 'gris' }, texto(s.nc)) : null, el('span', { cl: 'gris' }, (s.desde === 'inicial' ? 'Vino puesto' : cuandoFue(numero(s.cuando)).replace(/^./, c => c.toUpperCase()))), decir),
       puede(s) ? el('button', { cl: 'chico lado', p: 'devolver', toca: () => conClave(() => devolver(s, decir)) }, 'Devolver') : null);
     nodos.set(s.n, n); return n;
   });
-  if (!z.palabra) z.palabra = cajaPalabra(otra);
+  if (!z.palabra) z.palabra = cajaPalabra(() => cargarSolapa(false, true));
   const cuadro = l.length || fab ? el('div', { cl: 'cuadro' }, filas, fab ? el('p', { cl: 'gris', style: 'padding-top:6px' }, cuantos(fab, 'bloqueado de fábrica', 'bloqueados de fábrica')) : null) : el('p', { cl: 'resumen gris', style: 'padding:32px 0' }, 'No sacaste nada todavía.');
   z.datos.replaceChildren(...[...avisosDeAparatos(z.estado, true), z.palabra, tel ? null : el('p', { cl: 'aviso quieto' }, 'Lo demás se devuelve desde el teléfono de papá o mamá.'), cuadro].filter(Boolean));
   if (!z.estado) { const e = await pedirComoPapa('estado', {}); if (e.ok) { z.estado = e; if (vale()) z.datos.prepend(...avisosDeAparatos(e, true).filter(Boolean)); } }
 }
 function cajaPalabra(recargar) {
-  let t = 0; const decir = el('p', { cl: 'gris', p: 'palabra-cuantos', 'aria-live': 'polite' }), campo = el('input', { p: 'palabra-campo', type: 'text', 'aria-label': 'Palabra', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 40 });
+  let t = 0, contada = ''; const decir = el('p', { cl: 'gris', p: 'palabra-cuantos', 'aria-live': 'polite' }), campo = el('input', { p: 'palabra-campo', type: 'text', 'aria-label': 'Palabra', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 40 });
   const b = el('button', { cl: 'corto', p: 'palabra-sacar', disabled: true, toca: () => sacar() }, 'Sacar'), leer1 = () => campo.value.trim().toLowerCase().replace(/\s+/g, ' ');
   const mirar = () => {
     const w = leer1(); b.disabled = true; if (!w) { decir.textContent = ''; return; } if (!F) { decir.textContent = 'Todavía no llegaron los videos. Probá en un rato.'; return; }
     if (!F.palabraValida(w)) { decir.textContent = 'Esa palabra es muy común o muy corta.'; return; }
-    const c = loQueSaca(elCatalogo().cuenta(w).videos); decir.textContent = c.n ? 'Saca ' + cuantos(c.n, 'video', 'videos') + ' de los que hay ahora' + enteros(c.enteros) : 'Hoy no saca ningún video. Vale para los que vengan.'; b.disabled = false;
+    if (palabrasDelPapa.some(x => Mezcla.limpiar(x) === Mezcla.limpiar(w) && (x.endsWith('*') || !w.endsWith('*')))) { decir.textContent = 'Esa palabra ya está sacada.'; return; }
+    const c = loQueSaca(elCatalogo().cuenta(w).videos); contada = w; decir.textContent = c.n ? 'Saca ' + cuantos(c.n, 'video', 'videos') + ' de los que hay ahora' + enteros(c.enteros) : 'Hoy no saca ningún video. Vale para los que vengan.'; b.disabled = false;
   };
   const sacar = () => {
-    clearTimeout(t); mirar(); if (b.disabled) return; const w = leer1(), n = nuevoN(), ya = Date.now(); sacarYa('sacarPalabra', { n, palabra: w, de: '' }); campo.value = ''; campo.blur(); b.disabled = true;
+    clearTimeout(t); mirar(); if (b.disabled) return; contada = ''; const w = leer1(), n = nuevoN(), ya = Date.now(); sacarYa('sacarPalabra', { n, palabra: w, de: '' }); campo.value = ''; campo.blur(); b.disabled = true;
     const ver = () => { decir.textContent = 'Saqué “' + w + '”. ' + enQueQuedo(n, ya); const esta = pendientes.some(p => p.datos.n === n); if (!esta) recargar(); else if (Date.now() - ya < TARDA + SEG) t = setTimeout(ver, 400); }; ver();
   };
-  campo.addEventListener('input', () => { clearTimeout(t); b.disabled = true; t = setTimeout(mirar, 400); });
-  campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sacar(); } });
+  campo.addEventListener('input', () => { clearTimeout(t); contada = ''; b.disabled = true; t = setTimeout(mirar, 400); });
+  campo.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (contada && contada === leer1()) return sacar(); clearTimeout(t); mirar(); }); // primero dice cuántos saca; recién después, con el botón o con otro Enter, la saca
   return el('div', { cl: 'cuadro' }, el('h2', {}, 'Agregar una palabra'), el('p', { cl: 'gris' }, 'Se va todo video que la diga en el título o en sus etiquetas, ahora y después.'), el('div', { cl: 'linea-campo' }, campo, b), decir);
 }
 
@@ -2514,18 +2658,29 @@ async function cargarAjustes(z, vale, otra, nueva) {
   if (z.sinPin) z.sinPin.textContent = e.pin && !e.pin.puesto ? 'Todavía no hay clave: sin ella no se puede entrar desde la tablet.' : '';
 }
 function armarAjustes(z, tel) {
-  const cuadro = (t, ...x) => el('div', { cl: 'cuadro' }, el('h2', {}, t), ...x), dPin = el('div', {}), dVer = el('div', {}), campo = el('input', { p: 'pin-campo', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 4, autocomplete: 'off', 'aria-label': 'Los 4 números nuevos' });
+  const cuadro = (t, ...x) => el('div', { cl: 'cuadro' }, el('h2', {}, t), ...x), dPin = el('div', {}), dVer = el('div', {}), dTraer = el('div', {}), campo = el('input', { p: 'pin-campo', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 4, autocomplete: 'off', 'aria-label': 'Los 4 números nuevos' });
   const guardarPin = async () => { const pin = campo.value.trim(); if (!/^\d{4}$/.test(pin)) return avisar(dPin, 'Tienen que ser 4 números.'); campo.blur(); const r = await esperando(dPin, () => pedirComoPapa('cambiarPin', { pin }), guardarPin); if (r.ok) { campo.value = ''; z.sinPin.textContent = ''; guardar('espera', null); if (r.vale) avisar(dPin, 'Guardada. Ya vale en la tablet.'); } };
   z.catalogo = el('div', {}); z.sinPin = el('p', { cl: 'ambar' }); const linea = el('p', { cl: 'gris' }), aps = el('div', { cl: 'gris' });
   z.pie = e => {
     linea.textContent = 'Videos: ' + miles(e ? numero(e.videos) : videos.size) + ' · Última actualización: ' + (e ? e.actualizado ? cuandoFue(e.actualizado) : 'todavía ninguna' : meta.fresco ? cuandoFue(meta.fresco) : '—') + ' · App ' + VERSION_APP + (e || verPrograma ? ' · Programa ' + (verPrograma || texto(e.ver)) : '');
     aps.replaceChildren(...lista(e && e.aparatos).map(a => el('p', {}, (a.quien === 'papas' ? 'Teléfono de papás' : a.tipo === 'celular' ? 'Celular' : 'Tablet') + (config && a.ap === config.ap ? ' (este)' : '') + ': ' + (a.visto ? cuandoFue(a.visto) : 'nunca') + ' · App ' + texto(a.app))));
   }; z.pie(null);
+  const traerTodo = async () => { const r = await esperando(dTraer, () => novedades(true), traerTodo); if (r.ok && r.vale) avisar(dTraer, 'Listo: ' + miles(videos.size) + ' videos.'); };
+  if (z.version) { avisar(dVer, z.version); z.version = ''; }
   const boton = (p, t, toca) => el('button', { cl: 'chico', p, toca }, t), link1 = u => tel ? el('a', { href: 'https://' + u, target: '_blank', rel: 'noopener noreferrer' }, u) : u;
   return [cuadro('Clave de 4 números', ...(tel ? [z.sinPin, el('div', { cl: 'linea-campo' }, campo, el('button', { cl: 'corto', p: 'pin-guardar', toca: guardarPin }, 'Guardar')), dPin, el('p', { cl: 'gris' }, 'En la tablet: mantené apretado dos segundos el ícono de arriba a la izquierda y poné estos 4 números.')] : [el('p', { cl: 'gris' }, 'Se cambia desde el teléfono de papá o mamá.')])), ...(tel ? [cuadroCuentas()] : []),
-    cuadro('Los videos', z.catalogo, linea, el('div', { cl: 'elegir' }, boton('traer-todo', 'Volver a traer todo', async () => { const r = await esperando(dVer, () => novedades(true)); if (r.ok && r.vale) avisar(dVer, 'Listo: ' + miles(videos.size) + ' videos.'); }))),
-    cuadro('Este aparato', el('div', { cl: 'elegir' }, boton('probar-reproductor', 'Probar el reproductor', () => probarReproductor(dVer)), boton('version-nueva', 'Buscar versión nueva', async () => { avisar(dVer, 'Un momento…'); try { const g = await navigator.serviceWorker.getRegistration(); if (g) await g.update(); } catch (x) { /* sin internet: se recarga la guardada */ } location.reload(); }), boton('instalar-boton', 'Instalar la app', () => instalar(t => avisar(dVer, t)))), dVer, aps),
+    cuadro('Los videos', z.catalogo, linea, el('div', { cl: 'elegir' }, boton('traer-todo', 'Volver a traer todo', traerTodo)), dTraer),
+    cuadro('Este aparato', el('div', { cl: 'elegir' }, boton('probar-reproductor', 'Probar el reproductor', () => probarReproductor(dVer)), boton('version-nueva', 'Buscar versión nueva', () => buscarVersion(dVer, tel)), boton('instalar-boton', 'Instalar la app', () => instalar(t => avisar(dVer, t)))), dVer, aps),
     cuadro('Qué se guarda', el('p', { cl: 'gris' }, 'Lo que mira y busca queda 30 días en tu planilla de Google y después se borra.'), el('p', { cl: 'gris', p: 'atribucion' }, 'Los videos son de YouTube y se ven con su reproductor. Esta app no es de YouTube ni de Google. Usarla es aceptar las Condiciones de YouTube (', link1('youtube.com/t/terms'), ') y la Política de Privacidad de Google (', link1('policies.google.com/privacy'), ').'))];
+}
+async function buscarVersion(decir, tel) { // se recarga recién cuando la nueva terminó de bajar: antes, saldría otra vez la vieja
+  avisar(decir, 'Un momento…'); let g = null; const mal = 'No se pudo. Probá de nuevo.';
+  try { g = await navigator.serviceWorker.getRegistration(); if (g) await g.update(); } catch (x) { return avisar(decir, mal); }
+  const n = g && (g.installing || g.waiting), termino1 = () => !n || ['activated', 'redundant'].includes(n.state);
+  if (!termino1()) await aLoSumo(BAJADA, new Promise(f => n.addEventListener('statechange', () => { if (termino1()) f(); })));
+  if (!termino1()) return avisar(decir, 'Se está bajando. Entra la próxima vez que abras la app.'); if (n && n.state === 'redundant') return avisar(decir, mal);
+  if (!n && !tel && await caches.has('mis-videos-' + VERSION_APP).catch(() => false)) return avisar(decir, 'Ya tenés la última.'); // en la tablet, recargar sale del modo papás
+  if (tel) history.replaceState(Object.assign({}, history.state, { v: VERSION_APP, y: scrollY }), ''); location.reload();
 }
 function probarReproductor(decir) {
   const l = listaDe('').map(x => videos.get(x[0])), v = l.find(sePuede); if (!v) return avisar(decir, 'No hay ningún video para probar.');
@@ -2571,7 +2726,7 @@ function terminoVuelta() {
   if (!config || link && link.pantalla) return;
   if (['cargando', 'estado-vacio', 'estado-sin-internet'].includes(actual) && queFalta() !== faltaba) ruta(vista, { volver: true });
   if (hoja) hoja.pintar();
-  if (zona && vista.p === 'papas' && actual === 'pantalla-papas' && zona.hoy !== diaCivil(hora())) cargarSolapa();
+  if (zona && vista.p === 'papas' && actual === 'pantalla-papas' && zona.hoy !== diaCivil(hora())) cargarSolapa(false, true);
 }
 
 // ---- el link: lo que va después de # no viaja al servidor de la página
@@ -2597,7 +2752,7 @@ async function saludar() {
   if (!r.ok || r.quien !== 'chico' && r.quien !== 'papas') return linkMalo();
   l.quien = r.quien;
   if (config && config.q === r.quien) { // clave renovada: se cambia sin preguntar
-    if (config.p !== l.p) meta.sello = ''; config.p = l.p; config.k = l.k; if (l.n) config.n = l.n; guardar('config', config); ponerNombre(); meta.errClave = false; guardarMeta(); const visto = l.pantalla; link = null;
+    if (config.p !== l.p) meta.sello = ''; config.p = l.p; config.k = l.k; config.app = VERSION_APP; if (l.n) config.n = l.n; guardar('config', config); ponerNombre(); meta.errClave = false; guardarMeta(); const visto = l.pantalla; link = null;
     if (visto || vista.p === 'link-viejo') { if (config.q === 'papas' || !history.state || history.state.primera) ir(enTelefonoDePapas() ? 'papas' : 'inicio', '', { reemplazar: true }); else if (vista.p === 'link-viejo') atras(); else ruta(vista, { volver: true }); }
     intento = null; return sincronizar();
   }
@@ -2615,7 +2770,7 @@ function pantallaBienvenida() {
 }
 function quedarse(q) { // recién acá el aparato queda configurado
   const otroPrograma = !config || config.p !== link.p, l = link;
-  config = Object.assign({ v: 1, p: l.p, k: l.k, q, ap: miAp(), tipo: tipoDeAparato(), desde: hora() }, l.n ? { n: l.n } : {}); guardar('config', config); ponerNombre();
+  config = Object.assign({ v: 1, p: l.p, k: l.k, q, ap: miAp(), tipo: tipoDeAparato(), app: VERSION_APP, desde: hora() }, l.n ? { n: l.n } : {}); guardar('config', config); ponerNombre();
   meta.errClave = false; if (otroPrograma) meta.sello = ''; guardarMeta(); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* no se puede: sigue igual */ }
   if (matchMedia('(display-mode: standalone)').matches) return empezar();
   // Con nombre propio se vuelve a abrir la página antes de instalar: Chrome ya había leído el otro.
@@ -2637,6 +2792,7 @@ const despuesDelLink = () => { if (link && link.pantalla) link.pantalla(); else 
 // ---- nada de menús al mantener apretado, salvo para pegar en los campos de los papás
 document.addEventListener('contextmenu', e => { if (!(e.target instanceof HTMLInputElement) || e.target.dataset.prueba === 'buscar-campo') e.preventDefault(); });
 document.addEventListener('dragstart', e => e.preventDefault());
+['dragenter', 'dragover', 'drop'].forEach(x => addEventListener(x, e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'none'; })); // soltar acá algo arrastrado de otra app abriría otra página
 
 // ---- arranque
 history.scrollRestoration = 'manual';
@@ -2644,9 +2800,12 @@ function sacarHash() { const h = location.hash; if (h || location.href.endsWith(
 addEventListener('hashchange', () => { const h = sacarHash(); if (h) tomarLink(h); });
 (async () => {
   const h = sacarHash(); await abrirBd();
-  const guardados = await enBd('canales', s => s.getAll(), 'readonly'), enCola = await enBd('cola', s => s.getAll(), 'readonly');
+  const guardados = await aLoSumo(5 * SEG, enBd('canales', s => s.getAll(), 'readonly')), enCola = await aLoSumo(5 * SEG, enBd('cola', s => s.getAll(), 'readonly'));
+  const copia = {}; lista(guardados).forEach(r => { if (/^mv_/.test(r.i)) { copia[r.i.slice(3)] = r.valor; enCopia.add(r.i.slice(3)); } }); // hay copia solo si lo último no entró en localStorage: vale la copia
+  if (copia.config && copia.config.p && copia.config.k) config = copia.config; if (copia.meta) Object.assign(meta, copia.meta);
+  if (copia.reglas) reglas = ordenarReglas(copia.reglas); if (copia.palabras && copia.palabras.d && copia.palabras.d.normalizacion) palabras = copia.palabras; if (copia.pendientes) pendientes = lista(copia.pendientes);
   lista(guardados).forEach(r => { const d = ordenarPaquete(r.i, r.d); if (d) ponerCanal(Object.assign({}, r, { d, ok: lista(r.ok) })); });
-  lista(enCola).sort((a, b) => a.cuando - b.cuando).forEach(x => { if (x && x.ev && hora() - x.cuando < 30 * DIA) cola.set(x.n, x); else if (x) desencolar(x.n); });
+  lista(enCola).sort((a, b) => a.cuando - b.cuando).forEach(x => { if (x && x.ev) cola.set(x.n, x); else if (x) desencolar(x.n); });
   pendientes = pendientes.filter(p => p && p.datos && ['prohibir', 'sacarPalabra', 'sacarVideos'].includes(p.a));
   aplicarReglas();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -2661,7 +2820,8 @@ addEventListener('hashchange', () => { const h = sacarHash(); if (h) tomarLink(h
   let st = history.state && history.state.p ? history.state : null;
   if (enTelefonoDePapas() && meta.errClave) st = nuevaVista('link-viejo');
   if (!st) { st = nuevaVista(enTelefonoDePapas() ? 'papas' : 'inicio'); st.primera = true; }
-  history.replaceState(st, ''); ruta(st, { inicial: st.p !== 'link-viejo' });
+  const abrir = () => { history.replaceState(st, ''); ruta(st, { inicial: st.p !== 'link-viejo' }); };
+  try { abrir(); } catch (e) { delInicio = ordenarInicio(null); guardar('inicio', null); try { abrir(); } catch (e2) { sinInternet(); } } // algo guardado está roto: sin las listas del día, y si ni así, igual hay algo para tocar
   if (h) tomarLink(h);
   sincronizar();
 })();
