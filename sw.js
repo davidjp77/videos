@@ -1,7 +1,7 @@
 // La página se pide PRIMERO a internet (sin copias viejas) y, si en 4 segundos no llegó, sale la guardada: así una versión
 // nueva se ve la primera vez que se abre la app con señal. Lo demás (íconos) sale de la copia guardada.
 // El número tiene que ser igual al de VERSION_APP en index.html: se suben juntos en cada publicación.
-const PREFIJO = 'mis-videos-'; const VERSION = PREFIJO + '1.2.0';
+const PREFIJO = 'mis-videos-'; const VERSION = PREFIJO + '1.3.0';
 const ESPERA = 4000, ARCHIVOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png'];
 
 // Guarda sin usar la copia del navegador (la publicación deja usarla 10 minutos) y nunca una respuesta redirigida.
